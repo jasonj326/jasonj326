@@ -1139,7 +1139,7 @@ function officeCover() {
 }
 
 const officeNotices=[
-  '可以法式離場。',
+  '可以法式離場：悄悄的我走了，正如我悄悄的來',
   '今天活動免費，會陸續上菜。',
   '想吃、想喝的品項，請自己跟老闆點餐。',
   '影像只做活動紀錄，不想公開的可以私訊我。'
@@ -1165,7 +1165,7 @@ function drawOfficeNotices() {
   ctx.fillText('3.',76,737);
   ctx.fillStyle='#222b39';
   ctx.font='700 45px '+B_B;
-  ctx.fillText(officeNotices[0],132,398);
+  ctx.fillText(officeNotices[0],132,398,990);
   ctx.fillText(officeNotices[1],132,548);
   ctx.fillText(officeNotices[3],132,737,990);
   ctx.font='38px '+B_B;
@@ -2840,8 +2840,8 @@ const originSubtitles=[
 ];
 const SC=[
 {title:'活動須知',stops:[0],hold:[10],
- zh:[officeNotices.join('')],en:['Feel free to slip out quietly. The event is free, and food will be served throughout. For anything else you’d like to eat or drink, please order directly with the café. Photos and video are for documenting the event. Please message me privately if you don’t want footage of you shared publicly.'],
- notes:['「先講三件事。大家可以法式離場。今天活動免費，會陸續上菜。想吃、想喝的品項，請直接跟老闆點餐。影像只做活動紀錄，不想公開的可以私訊我。」'],
+ zh:[officeNotices.join(' ')],en:['Feel free to slip out quietly: Quietly I leave, just as quietly I came. The event is free, and food will be served throughout. For anything else you’d like to eat or drink, please order directly with the café. Photos and video are for documenting the event. Please message me privately if you don’t want footage of you shared publicly.'],
+ notes:['「先講三件事。'+officeNotices[0]+'。今天活動免費，會陸續上菜。想吃、想喝的品項，請直接跟老闆點餐。影像只做活動紀錄，不想公開的可以私訊我。」'],
  draw:drawOfficeNotices},
 {title:'年度成果報告暨未來展望',stops:[0],hold:[8],
  zh:['PIF12 第一年度聚會，年度成果報告暨未來展望。'],en:['PIF12 Year One Gathering: Annual Results and Outlook.'],
