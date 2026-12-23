@@ -84,7 +84,7 @@ The very idea of writing quarterly reviews to run my life like a company was wro
 
 Still, writing the review has value and meaning in itself: keeping a record, practicing my command of words and creative writing, and being transparent.
 
-It's just that the original 55-item format went in the wrong direction. And my five weeks in Japan showed me how foolish the arbitrary, fixed schedule of quarterly and semiannual reports is. Life is a continuous, living thing; experiences and core memories don't arrive at regular intervals. Companies, too, operate on the going concern assumption, yet they keep cutting themselves into quarters. They call it expediency. Put plainly, it's a routine of slicing time up and going through the motions.
+It's just that the original 55-item format went in the wrong direction. And my five weeks in Japan showed me how foolish the arbitrary, fixed schedule of quarterly and semiannual reports is. Life grows organically, not on a schedule; experiences and core memories don't arrive at regular intervals. Companies, too, operate on the going concern assumption, yet they keep cutting themselves into quarters. They call it expediency. Put plainly, it's a routine of slicing time up and going through the motions.
 
 ## 3. I Built a Japanese School to Learn Japanese {#s3}
 
