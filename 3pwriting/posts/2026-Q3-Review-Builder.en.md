@@ -28,19 +28,19 @@ This review was originally drafted in Chinese and subsequently translated with a
 
 **Contents**
 
-· [First, a Few Things I Didn't Keep Up](#s1)
+· [1. First, a Few Things I Didn't Keep Up](#s1)
 
-· [What Went Wrong?](#s2)
+· [2. What Went Wrong?](#s2)
 
-· [I Built a Japanese School to Learn Japanese](#s3)
+· [3. I Built a Japanese School to Learn Japanese](#s3)
 
-· [ETHTaipei & ETHTokyo](#s4)
+· [4. ETHTaipei & ETHTokyo](#s4)
 
-· [Three Kinds of Recommendations](#s5)
+· [5. Three Kinds of Recommendations](#s5)
 
-· [Epilogue](#s6)
+· [6. Epilogue](#s6)
 
-## First, a Few Things I Didn't Keep Up {#s1}
+## 1. First, a Few Things I Didn't Keep Up {#s1}
 
 The first is the livestream diary. I did it for 140 days in a row. As I recall, it was early August, after I came back from Vietnam and thought it over, that I decided to stop.
 
@@ -50,7 +50,7 @@ The list also includes my hand-drawn daily habit tracker, the habit of listening
 
 This list can go on and on, and of course, the highlight of the quarter is my Japanese, which started with a bang and ended with a whimper: "Built a Japanese school, but never went to class."
 
-## What Went Wrong? {#s2}
+## 2. What Went Wrong? {#s2}
 
 I've long lived by a maxim from the _Analects_: "Aim for the highest and you'll reach the middle; aim for the middle and you'll end up at the bottom." So I always set grand goals, figuring that even if I missed, I wouldn't miss by much.[^1]
 
@@ -64,13 +64,13 @@ Back to the quarterly review itself. Its original spirit was "run your life like
 
 At the same time, the need for output forces me to take in input, to filter, to carve out quiet time to write, to absorb new knowledge, to step outside my comfort zone by meeting new people, to observe, to take notes, and to consolidate memory by producing something. All of which leads to choice paralysis and anxiety, and if any single link jams, the whole plan blows up.
 
-Take this very review. I should have written my ETHTaipei retrospective in mid-September, right when the event ended. Instead, a stupid oversight left me stuck at the airport for a whole night for nothing, and I was completely drained.
+Take this very review. I should have written my ETHTaipei retro in mid-September, right when the event ended and my memory was fresh. Instead, my stupid oversight left me stuck at the airport for a whole night for nothing, and I was completely drained.
 
 Then I was in Japan and had to prepare for ETHTokyo/Ethereum Institutional Summit, and I didn't write a word about ETHTaipei until now.
 
 The retrospective I kept meaning to write was still lodged in my head. ETHTokyo ended, and before I could write that one up either, I took the JR line to Fukuoka to start the Colive 14-day Builder Program, while also hosting the September BlogBlog Party in between.
 
-By the time I got back to Taiwan in mid-October, the Debate Class Wars: 1v1 Showdown (宮燈盃黑白辯士單挑賽) was looming and I had a Taipei Club of English (TCE) session to run. So I split the difference: I prepared for the debate while introducing TCE to what debate is. In trying to cook one fish two ways, I ruined the fish. But that's a story for Q4.
+By the time I got back to Taiwan in mid-October, the Debate Class Wars: 1v1 Showdown (宮燈盃黑白辯士單挑賽) was looming and I had a Taipei Club of English (TCE) session to run. So I split the difference: I prepared for the debate while introducing TCE to what debate is. In trying to cook one fish two ways, I ruined the fish.[^2] But that's a story for Q4. 
 
 Here is the problem with quarterly reviews in one picture:
 
@@ -82,9 +82,11 @@ I also saw the blind spot in "run your life like a company": Probably 99.99% of 
 
 The very idea of writing quarterly reviews to run my life like a company was wrong. A corporation is a legal fiction. I want to live a genuinely human life. Why, then, should I model my life on a fictional person?
 
-Still, writing the review has value and meaning in itself: keeping a record, practicing my command of words and creative writing, and being transparent. It's just that the original 55-item format went in the wrong direction. And my five weeks in Japan showed me how foolish the arbitrary, fixed schedule of quarterly and semiannual reports is. Life is a continuous rhythm; experiences and core memories don't arrive at regular intervals. Companies, too, operate on the going concern assumption, yet they have to keep slicing time up and going through the motions, all in the fine name of expediency.
+Still, writing the review has value and meaning in itself: keeping a record, practicing my command of words and creative writing, and being transparent.
 
-## I Built a Japanese School to Learn Japanese {#s3}
+It's just that the original 55-item format went in the wrong direction. And my five weeks in Japan showed me how foolish the arbitrary, fixed schedule of quarterly and semiannual reports is. Life is a continuous, living thing; experiences and core memories don't arrive at regular intervals. Companies, too, operate on the going concern assumption, yet they keep cutting themselves into quarters. They call it expediency. Put plainly, it's a routine of slicing time up and going through the motions.
+
+## 3. I Built a Japanese School to Learn Japanese {#s3}
 
 I spent most of Q3 <del>learning Japanese</del> building a Japanese school.
 
@@ -122,7 +124,7 @@ The core idea of the book echoes the system I want to build: it is precisely bec
 
 Say one sentence of Japanese a day. When one sentence weighs nothing, make it two, then three, five, eight. As long as I keep at it, I'm building that muscle a little every day. Make it fun. 
 
-## ETHTaipei & ETHTokyo {#s4}
+## 4. ETHTaipei & ETHTokyo {#s4}
 
 It started early this year, when I spoke about blockchain law and community at an ETHTaipei Meetup and introduced the prototype of PIF12 in public for the first time. I gradually got to know the ETHTaipei crew, and one thing led to another: I applied to volunteer for ETHTaipei 2026, helping with speaker invitations and partnership talks. It was my first field test after reading [Talk Less Win More: How Lawyers in Business Development Roles Can Turn Meetings Into Revenue](https://www.amazon.com/dp/B0H24FYXH1?th=1) in Q2.
 
@@ -170,7 +172,7 @@ The most embarrassing part is that I seem to have spent about as much time styli
 
 Synthesis of ETHTokyo and ETHTaipei: Two themes drew the most attention: privacy and institutional adoption. These two aren't separate but two sides of the same coin. Individuals want to use blockchain finance for privacy and autonomy, whereas institutional adoption needs a customizable compliance toolkit for regulatory oversight. My take: privacy for individual use and transparency for institutional adoption. 
 
-## Three Kinds of Recommendations: One Book, Two Places to Eat and Drink, Three Things to Watch {#s5}
+## 5. Three Kinds of Recommendations: One Book, Two Places to Eat and Drink, Three Things to Watch {#s5}
 
 ### One book: _Protocols_ by Andrew Huberman
 
@@ -218,7 +220,7 @@ The making of the film deserves appreciation too. Just as a work of art needs a 
 
 For the third pick, I was torn between _Bloodhounds_ and _Human Vapor_, and decided on _Bloodhounds_. The only note I kept on the plot is "S2E5, in the same boat & turning someone to our side." I've already forgotten some of it, which is a bit of a shame, though it wasn't so good that I'd watch it twice. My impression is of a tight, very satisfying action series. Maybe this, too, echoes why I started writing these reviews: to record and share life, not just binge shows mindlessly.
 
-## Epilogue {#s6}
+## 6. Epilogue {#s6}
 
 The moment the Q3 review is done, the Q4 review begins. I hope to finish it by 2027/1/10.
 
@@ -242,3 +244,5 @@ Jason Lai*
 [^bullshit]: Tim Loughran & Bill McDonald (2017), "[The Use of EDGAR Filings by Investors](https://doi.org/10.1080/15427560.2017.1308945)," _Journal of Behavioral Finance_ 18(2), 231–248; Omri Ben-Shahar & Carl E. Schneider (2014), _More Than You Wanted to Know: The Failure of Mandated Disclosure_ (Princeton University Press); David Graeber (2018), _Bullshit Jobs: A Theory_ (Simon & Schuster)
 
 [^1]: For years I thought it was from the _Analects_. But AI told me I'm wrong. It's from the Emperor Taizong of Tang's writings on governance and personal development. 
+
+[^2]: Literally "one fish, two ways" (_yī yú liǎng chī_): getting two uses out of one effort, much like "killing two birds with one stone." See the [Ministry of Education entry (in Chinese)](https://pedia.cloud.edu.tw/Entry/Detail?title=%E4%B8%80%E9%AD%9A%E5%85%A9%E5%90%83).
