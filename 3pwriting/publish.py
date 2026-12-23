@@ -1207,9 +1207,17 @@ def main():
     for p in raw_posts:
         lang_families.setdefault(p["family_stem"], {})[p["final_lang"]] = p
 
-    all_links_json = json.dumps([p["link"] for p in raw_posts])
+    # Older, newer and random stay in the language of the current page.
+    posts_by_lang = {
+        zh: [p for p in raw_posts if is_zh(p["final_lang"]) == zh]
+        for zh in (True, False)
+    }
+    links_json_by_lang = {
+        zh: json.dumps([p["link"] for p in group])
+        for zh, group in posts_by_lang.items()
+    }
 
-    for i, p in enumerate(raw_posts):
+    for p in raw_posts:
         body = p["body"]
         ui_lang = "zh-Hant" if is_zh(p["final_lang"]) else "en"
         L = UI_LABELS[ui_lang]
@@ -1236,8 +1244,10 @@ def main():
             article_tags_html_parts.append(f'<a href="{tag_link}" class="inline-flex items-center gap-1 uppercase hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors"><span class="w-2 h-2 rounded-full {color_class}"></span>{t}</a>')
         article_tags_html = ' <span class="mx-2 text-slate-300 dark:text-slate-700">|</span> '.join(article_tags_html_parts)
 
-        older_post = raw_posts[i+1] if i + 1 < len(raw_posts) else None
-        newer_post = raw_posts[i-1] if i - 1 >= 0 else None
+        same_lang = posts_by_lang[is_zh(p["final_lang"])]
+        i = same_lang.index(p)
+        older_post = same_lang[i+1] if i + 1 < len(same_lang) else None
+        newer_post = same_lang[i-1] if i - 1 >= 0 else None
         prev_btn_html = f'<a href="{older_post["link"]}" class="inline-flex items-center gap-2 text-slate-500 hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors group" title="{escape(older_post["title"])}"><i data-lucide="arrow-left" class="w-4 h-4 shrink-0 group-hover:-translate-x-1 transition-transform"></i><span class="truncate max-w-[120px] sm:max-w-[200px]">{escape(older_post["title"])}</span></a>' if older_post else '<span></span>'
         next_btn_html = f'<a href="{newer_post["link"]}" class="inline-flex items-center gap-2 text-slate-500 hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors justify-end group" title="{escape(newer_post["title"])}"><span class="truncate max-w-[120px] sm:max-w-[200px]">{escape(newer_post["title"])}</span><i data-lucide="arrow-right" class="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform"></i></a>' if newer_post else '<span></span>'
 
@@ -1316,7 +1326,7 @@ def main():
                 .replace("{site_author_desc}", escape(SITE_AUTHOR_DESC))
                 .replace("{prev_button}", prev_btn_html)
                 .replace("{next_button}", next_btn_html)
-                .replace("{all_links_array}", all_links_json)
+                .replace("{all_links_array}", links_json_by_lang[is_zh(p["final_lang"])])
                 .replace("{hreflang_tags}", hreflang_html)
                 .replace("{lang_switcher}", switcher_html)
                 .replace("{nav_html}", nav_html)

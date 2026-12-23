@@ -128,7 +128,7 @@
   </url>
   <url>
     <loc>https://jasonjlai.net/contribute/</loc>
-    <lastmod>2026-05-11</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -170,13 +170,13 @@
   </url>
   <url>
     <loc>https://jasonjlai.net/3pwriting/partnership/</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://jasonjlai.net/zh/3pwriting/partnership/</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -206,13 +206,13 @@
   </url>
   <url>
     <loc>https://jasonjlai.net/3pwriting/quarterly-review/</loc>
-    <lastmod>2026-07-14</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://jasonjlai.net/zh/3pwriting/quarterly-review/</loc>
-    <lastmod>2026-07-14</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -242,15 +242,27 @@
   </url>
   <url>
     <loc>https://jasonjlai.net/3pwriting/y2026/</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://jasonjlai.net/zh/3pwriting/y2026/</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jasonjlai.net/3pwriting/keep-going.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jasonjlai.net/zh/3pwriting/keep-going.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://jasonjlai.net/zh/3pwriting/Debrief-BlogParty.html</loc>
