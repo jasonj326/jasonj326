@@ -7,16 +7,22 @@
 
 ## Quest Objective
 
-> Header card. Edit the value cells; each page (EN/zh) picks its language. `Challenge Accepted` stays a fixed label in the HTML.
+> Header card, three steps: `past` (done) → `objective` + `status` (in progress) → `next`. Edit the value cells; each page (EN/zh) picks its language. The step labels (`Cured`, `Challenge Accepted`, `Up next`) are fixed in the HTML.
 
 | key          | value                                                                      |
 | ------------ | -------------------------------------------------------------------------- |
+| past_en      | Afflicted: Poisoned by tech isolation. |
+| past_zh      | 狀態異常：被科技孤立所毒。 |
 | objective_en | Help people and get rich: Looking for wonderfully odd people with stories. |
 | objective_zh | 助人、變富足：找奇特有故事的靈魂                                                            |
 | status_en    | Irrationally optimistic                                                    |
 | status_zh    | 非理性樂觀者                                                                     |
+| next_en      | Dive into AI safety research |
+| next_zh      | 投入 AI 安全研究 |
 
 ## Wayfarer axes
+
+> Archived 2026-12-30: the page no longer reads this section. The Three Roles cards are frozen at the 2026-07-14 values.
 
 > `lv` auto-derived from `value` via per-axis ceiling thresholds (see ladder block in `/long-game/`). You only edit `value`.
 
@@ -32,6 +38,8 @@ note:
 	2. Rest: 16+6/2 
 2. last manually check-in: May 11 = 68
 ## Storyteller inputs
+
+> Archived 2026-12-30: the page no longer reads this section. The Three Roles cards are frozen at the 2026-07-14 values.
 
 | key               | value |
 |-------------------|-------|
@@ -51,9 +59,9 @@ note: speakings include TEM, BLF Academy, TCE (negotiation, storytelling, lawyer
 
 | key     | value                                                                                                         |
 | ------- | ------------------------------------------------------------------------------------------------------------- |
-| fillPct | 30                                                                                                            |
-| hero_en | 12 years of commitment to a tribe of curious, grateful minds — Mainnet goes live June 21st, share your story! |
-| hero_zh | 12 年的承諾，建立一個好奇博學者、樂於助人者的部落——6/21 上 mainnet，歡迎分享你的故事                                                           |
+| fillPct | 80                                                                                                            |
+| hero_en | 12 years of commitment to a tribe of curious, grateful minds — live on Ethereum mainnet since June 21st, share your story! |
+| hero_zh | 12 年的承諾，建立一個好奇博學者、樂於助人者的部落——6/21 起在以太坊主網上線，歡迎分享你的故事                                                           |
 
 ## PIF12 milestones
 
@@ -61,11 +69,13 @@ note: speakings include TEM, BLF Academy, TCE (negotiation, storytelling, lawyer
 | ----------- | ----- | --------------- | -------- | ---------------------- | ------------ | ----------------------------------------------------- | ------------------------ |
 | sketch      | done  | Sketch          | 構想       |                        |              | High-level design + landing page (EN/zh) shipped      | 設計概念與雙語 landing page 已上線 |
 | onchain     | done  | Onchain         | 上鏈       | testnet → mainnet 6/21 | 測試 → 主網 6/21 | mainnet on 6/21                                       | 智能合約 6/21 上主網            |
-| find-twelve | doing | Find Twelve     | 找到核心成員   | 10 of 12+              | 10 of 12+    | Find the first 12+ core members willing to hold SBTs  | 找到願意持有 SBT 的前 12+ 位核心成員  |
-| year-end    |       | Year-End Gather | 年終聚會     | late 2026              | 2026 年底      | Year-end IRL gathering of the first twelve, late 2026 | 2026 年底十二人實體聚會           |
-| y2-sbt      |       | Y2 SBT          | 第二年 SBT  | 2027                   | 2027         | Design and ship the Year-2 SBT (2027 cycle)           | 設計並推出 Y2 SBT（2027 週期）    |
+| find-twelve | done  | Find Twelve     | 找到核心成員   | Done                   | 完成           | Find the first 12+ core members willing to hold SBTs  | 找到願意持有 SBT 的前 12+ 位核心成員  |
+| year-end    | done  | Year-End Gather | 年終聚會     | Dec 12, 2026           | 2026/12/12   | Year-end IRL gathering, held Dec 12, 2026             | 年終實體聚會，2026/12/12 舉行     |
+| y2-sbt      | doing | Y2 SBT          | 第二年 SBT  | 2027                   | 2027         | Design and ship the Year-2 SBT (2027 cycle)           | 設計並推出 Y2 SBT（2027 週期）    |
 
 ## Meta
+
+> Archived 2026-12-30: the page no longer reads this section. The Three Roles cards are frozen at the 2026-07-14 values.
 
 > `lastUpdate`: bump to today's date (YYYY-MM-DD) whenever you hand-edit numbers here (Wayfarer axes, Storyteller inputs, YouTube). The Three Roles "Last update" label shows the most recent of this date, the newest builder seed, and the newest published essay — so auto-driven changes surface even without a manual bump.
 >

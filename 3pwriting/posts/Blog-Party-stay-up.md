@@ -15,7 +15,7 @@ tags:
   - partnership
   - y2026
   - blog
-pinned: true
+pinned: false
 image:
 summary: 九月 BlogBlog 同樂會主題：晚上不睡覺。那段偷來的、借來的時間裡，你都在做什麼？徵稿至 9 月 30 日。
 ---

@@ -50,3 +50,9 @@ Thumbs.db
 seeds-audit.md
 Pasted image *.png
 __pycache__/
+
+# 根目錄的照片原檔與截圖（只留本機；網站用的壓縮版放 assets/images/）
+# 已追蹤的 headshot、favicon、og-cover 不受影響；之後要在根目錄新增圖片，用 git add -f
+/*.jpg
+/*.jpeg
+/*.png

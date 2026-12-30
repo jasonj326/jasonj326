@@ -1,0 +1,55 @@
+/* Homepage (EN + ZH): hero focus chips, call-to-action buttons, Shipped catalog cards.
+   Shared by /index.html and /zh/index.html so both languages stay identical. */
+
+/* === Hero: focus chips, call-to-action buttons === */
+.hero-chip {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700; font-size: 15px; line-height: 1;
+    padding: 7px 12px; border-radius: 9999px;
+    border: 2px solid #0f172a; background: #fff; color: #0f172a;
+}
+.dark .hero-chip { border-color: #cbd5e1; background: #1e293b; color: #e2e8f0; }
+.hero-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700; font-size: 18px;
+    padding: 10px 18px; border-radius: 12px;
+    border: 2px solid #0f172a; background: #fff; color: #0f172a;
+    box-shadow: 4px 4px 0 0 rgba(15,23,42,1);
+    transition: transform .15s, box-shadow .15s;
+}
+.hero-cta:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 0 rgba(15,23,42,1); }
+.hero-cta-primary { background: #4f46e5; border-color: #0f172a; color: #fff; }
+.dark .hero-cta { border-color: #cbd5e1; background: #1e293b; color: #e2e8f0; box-shadow: 4px 4px 0 0 rgba(203,213,225,1); }
+.dark .hero-cta:hover { box-shadow: 5px 5px 0 0 rgba(203,213,225,1); }
+.dark .hero-cta-primary { background: #34d399; color: #022c22; }
+
+/* === Shipped catalog cards (game "loot" look) === */
+.loot-card {
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 22px; border-radius: 16px;
+    border: 2px solid #0f172a; background: #fff;
+    box-shadow: 6px 6px 0 0 rgba(15,23,42,1);
+}
+.dark .loot-card { border-color: #cbd5e1; background: #1e293b; box-shadow: 6px 6px 0 0 rgba(203,213,225,1); }
+.loot-badge {
+    align-self: flex-start;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 6px;
+    background: #eef2ff; color: #4338ca;
+}
+.dark .loot-badge { background: rgba(52,211,153,.15); color: #6ee7b7; }
+.loot-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 22px; font-weight: 700; line-height: 1.25; }
+.loot-title a:hover { color: #4f46e5; }
+.dark .loot-title a:hover { color: #34d399; }
+.loot-body { font-size: 17px; line-height: 1.6; color: #475569; flex: 1; }
+.dark .loot-body { color: #94a3b8; }
+.loot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.loot-links a {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 16px;
+    color: #4f46e5;
+}
+.loot-links a:hover { text-decoration: underline; }
+.dark .loot-links a { color: #34d399; }

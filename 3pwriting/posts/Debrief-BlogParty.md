@@ -12,7 +12,7 @@ tags:
   - partnership
   - y2026
   - blog
-pinned: true
+pinned: false
 image:
 summary: 九月 BlogBlog 同樂會「晚上不睡覺」回顧：84 篇投稿逐篇回應、八條閱讀路線。
 ---

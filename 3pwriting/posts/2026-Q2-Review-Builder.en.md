@@ -14,7 +14,7 @@ tags:
   - playgrounds
   - y2026
   - quarterly-review
-pinned: true
+pinned: false
 summary: "Quarter two, laid bare: twin wins, three rain checks, seven fast failures, nine comfort-zone tests, and tenfold thanks — a fifty-five-item exercise in staying transparent."
 ---
 TL;DR:

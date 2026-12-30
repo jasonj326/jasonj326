@@ -15,7 +15,7 @@ tags:
   - playgrounds
   - partnership
   - y2026
-pinned: false
+pinned: true
 summary: A living doc to strengthen our partnership
 ---
 This is a living document inspired by the transparent culture of open-source communities. My goal is to be upfront about my communication style, professional philosophy, quirks, and values — so we can accelerate our working relationship.

@@ -350,9 +350,10 @@ def build_nav(ui_lang, active=None, lang_switch_url=None):
                       else "text-slate-500 hover:text-indigo-600 dark:hover:text-emerald-400")
         return (
             f'<a href="{href}" class="flex items-center gap-1.5 font-mono font-bold tracking-tight transition-colors {active_cls}">'
-            f'<i data-lucide="{lucide}" class="w-4 h-4 sm:w-5 sm:h-5"></i>'
-            f'<span class="hidden sm:inline">{full}</span>'
-            f'<span class="sm:hidden text-sm">{mobile}</span>'
+            # 768-1023px: full labels without icons, so the bar stays on one line.
+            f'<i data-lucide="{lucide}" class="w-4 h-4 sm:w-5 sm:h-5 md:hidden lg:block"></i>'
+            f'<span class="hidden md:inline">{full}</span>'
+            f'<span class="md:hidden text-sm">{mobile}</span>'
             f'</a>'
         )
 

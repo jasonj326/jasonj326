@@ -48,6 +48,33 @@
       border: 1px solid;
     }
 
+    /* Quest log: vertical progress list in the header card (past / now / next) */
+    .quest-step { position: relative; padding: 0 0 1.75rem 2.25rem; }
+    .quest-step:last-child { padding-bottom: 0; }
+    .quest-step p { text-wrap: balance; }
+    .quest-step::before {
+      content: ''; position: absolute; left: 0; top: 0.3rem;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: rgb(226 232 240); border: 2px solid rgb(15 23 42); z-index: 1;
+    }
+    .quest-step:not(:last-child)::after {
+      content: ''; position: absolute; left: 6px; top: 0.3rem; bottom: -0.3rem;
+      width: 4px; background: rgb(226 232 240);
+    }
+    .dark .quest-step::before { background: rgb(15 23 42); border-color: rgb(203 213 225); }
+    .dark .quest-step:not(:last-child)::after { background: rgb(51 65 85); }
+    .quest-step.done::before, .quest-step.done::after { background: rgb(99 102 241); border-color: rgb(99 102 241); }
+    .dark .quest-step.done::before, .dark .quest-step.done:not(:last-child)::after { background: rgb(52 211 153); border-color: rgb(52 211 153); }
+    .quest-step.done:not(:last-child)::after { background: rgb(99 102 241); }
+    .quest-step.doing::before, .dark .quest-step.doing::before { background: rgb(251 191 36); border-color: rgb(251 191 36); }
+    .quest-label {
+      display: flex; align-items: center; gap: 0.375rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em;
+      color: rgb(100 116 139);
+    }
+    .dark .quest-label { color: rgb(148 163 184); }
+
     /* Milestone bar (PIF12) */
     .milestone-track {
       position: relative;
@@ -161,12 +188,13 @@
       .milestone-track { display: none; }
       .milestone-dots {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         grid-auto-rows: auto;
         gap: 1.75rem 0.75rem;
         margin-top: 0;
       }
       .milestone-dot { width: auto; }
+      .milestone-dot .label, .milestone-dot .sub { white-space: normal; text-align: center; }
       .milestone-dot:nth-child(1) { grid-row: 1; grid-column: 1; }
       .milestone-dot:nth-child(2) { grid-row: 1; grid-column: 2; }
       .milestone-dot:nth-child(3) { grid-row: 1; grid-column: 3; }
@@ -233,7 +261,7 @@
 
     details > summary { list-style: none; cursor: pointer; }
     details > summary::-webkit-details-marker { display: none; }
-    details[open] summary .chev { transform: rotate(180deg); }
+    details[open] > summary .chev { transform: rotate(180deg); }
     .chev { transition: transform 0.2s; display: inline-block; }
   </style>
   <link rel="stylesheet" href="/assets/fab-subscribe.css">
@@ -245,19 +273,19 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 min-h-[4rem] py-2 flex flex-wrap items-center justify-between gap-y-2 gap-x-4">
       <div class="flex flex-wrap items-center gap-3 sm:gap-5">
         <a href="/" class="flex items-center gap-1.5 font-mono font-bold tracking-tight transition-colors text-slate-500 hover:text-indigo-600 dark:hover:text-emerald-400">
-          <i data-lucide="terminal" class="w-4 h-4 sm:w-5 sm:h-5"></i><span class="hidden sm:inline">Jason_Lai</span><span class="sm:hidden text-sm">Jason</span>
+          <i data-lucide="terminal" class="w-4 h-4 sm:w-5 sm:h-5 md:hidden lg:block"></i><span class="hidden md:inline">Jason_Lai</span><span class="md:hidden text-sm">Jason</span>
         </a>
         <a href="/long-game/" class="flex items-center gap-1.5 font-mono font-bold tracking-tight transition-colors text-indigo-600 dark:text-emerald-400">
-          <i data-lucide="target" class="w-4 h-4 sm:w-5 sm:h-5"></i><span class="hidden sm:inline">Long Game</span><span class="sm:hidden text-sm">Game</span>
+          <i data-lucide="target" class="w-4 h-4 sm:w-5 sm:h-5 md:hidden lg:block"></i><span class="hidden md:inline">Long Game</span><span class="md:hidden text-sm">Game</span>
         </a>
         <a href="/3pwriting/" class="flex items-center gap-1.5 font-mono font-bold tracking-tight transition-colors text-slate-500 hover:text-indigo-600 dark:hover:text-emerald-400">
-          <i data-lucide="book-open" class="w-4 h-4 sm:w-5 sm:h-5"></i><span class="hidden sm:inline">Writing on 3P</span><span class="sm:hidden text-sm">3P</span>
+          <i data-lucide="book-open" class="w-4 h-4 sm:w-5 sm:h-5 md:hidden lg:block"></i><span class="hidden md:inline">Writing on 3P</span><span class="md:hidden text-sm">3P</span>
         </a>
         <a href="/qualia/" class="flex items-center gap-1.5 font-mono font-bold tracking-tight transition-colors text-slate-500 hover:text-indigo-600 dark:hover:text-emerald-400">
-          <i data-lucide="cpu" class="w-4 h-4 sm:w-5 sm:h-5"></i><span class="hidden sm:inline">Qualia</span><span class="sm:hidden text-sm">AI</span>
+          <i data-lucide="cpu" class="w-4 h-4 sm:w-5 sm:h-5 md:hidden lg:block"></i><span class="hidden md:inline">Qualia</span><span class="md:hidden text-sm">AI</span>
         </a>
         <a href="/seeds/" class="flex items-center gap-1.5 font-mono font-bold tracking-tight transition-colors text-slate-500 hover:text-indigo-600 dark:hover:text-emerald-400">
-          <i data-lucide="sprout" class="w-4 h-4 sm:w-5 sm:h-5"></i><span class="hidden sm:inline">Seeds</span><span class="sm:hidden text-sm">Seeds</span>
+          <i data-lucide="sprout" class="w-4 h-4 sm:w-5 sm:h-5 md:hidden lg:block"></i><span class="hidden md:inline">Seeds</span><span class="md:hidden text-sm">Seeds</span>
         </a>
       </div>
       <div class="flex items-center gap-3 sm:gap-4 ml-auto">
@@ -295,25 +323,28 @@
         <i data-lucide="target" class="w-10 h-10 text-indigo-600 dark:text-emerald-400"></i>
         Long Game
       </h1>
+      <!-- Quest log: past / now / next. SoT: /data/long-game.md "Quest Objective"; text below is fallback. -->
       <div class="p-6 sm:p-8 border-2 border-slate-900 dark:border-slate-300 rounded-xl bg-white dark:bg-slate-800 game-shadow">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-          <div>
-            <span class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-              <i data-lucide="flag" class="w-3.5 h-3.5"></i> Quest Objective
-            </span>
-            <p class="text-xl sm:text-2xl font-bold mt-1 text-slate-900 dark:text-slate-100" id="quest-objective">Help people and get rich: Looking for wonderfully odd people with stories.</p>
-          </div>
-          <div class="inline-flex items-center text-sm font-mono font-bold text-indigo-600 dark:text-emerald-400 shrink-0">
-            <i data-lucide="swords" class="w-4 h-4 mr-1.5"></i> Challenge Accepted
-          </div>
-        </div>
-        <div class="h-px w-full bg-slate-200 dark:bg-slate-700 my-1"></div>
-        <div class="mt-5">
-          <span class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Current Status</span>
-          <p class="text-sm font-mono font-bold text-purple-600 dark:text-purple-400 mt-1 flex items-center gap-1.5">
-            <i data-lucide="sparkles" class="w-4 h-4"></i> <span id="quest-status">Irrationally optimistic</span>
-          </p>
-        </div>
+        <ol>
+          <li class="quest-step done">
+            <span class="quest-label"><i data-lucide="check" class="w-4 h-4"></i> Cured</span>
+            <p class="text-lg text-slate-500 dark:text-slate-400 leading-snug mt-1" id="quest-past">Afflicted: Poisoned by tech isolation.</p>
+          </li>
+          <li class="quest-step doing">
+            <span class="quest-label"><i data-lucide="flag" class="w-4 h-4"></i> Quest Objective</span>
+            <p class="text-xl sm:text-2xl font-bold leading-snug mt-1 text-slate-900 dark:text-slate-100" id="quest-objective">Help people and get rich: Looking for wonderfully odd people with stories.</p>
+            <p class="flex items-center gap-1.5 text-base font-mono font-bold text-indigo-600 dark:text-emerald-400 mt-3">
+              <i data-lucide="swords" class="w-5 h-5 shrink-0"></i> Challenge Accepted (in progress)
+            </p>
+            <p class="flex items-center gap-1.5 text-base font-mono font-bold text-purple-600 dark:text-purple-400 mt-1.5">
+              <i data-lucide="sparkles" class="w-5 h-5 shrink-0"></i> <span>Current status: <span id="quest-status">Irrationally optimistic</span></span>
+            </p>
+          </li>
+          <li class="quest-step">
+            <span class="quest-label"><i data-lucide="chevrons-right" class="w-4 h-4"></i> Up next</span>
+            <p class="text-lg font-bold text-slate-700 dark:text-slate-300 leading-snug mt-1" id="quest-next">Dive into AI safety research</p>
+          </li>
+        </ol>
       </div>
     </div>
 
@@ -326,221 +357,22 @@
       </div>
 
       <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-6" id="pif12-hero">
-        A 12-year commitment to a tribe of curious polymaths — testnet now, mainnet 6/21, invite open.
+        A 12-year commitment to a tribe of curious polymaths — live on Ethereum mainnet since June 21, invite open.
       </p>
 
       <!-- Milestone bar: SoT in /data/long-game.md → "PIF12 milestones" table -->
       <!-- HTML below is fallback; JS overrides state/label/sub/tooltip on load -->
       <div class="px-2">
         <div class="milestone-track">
-          <div class="milestone-fill" id="pif12-fill" style="width: 30%"></div>
+          <div class="milestone-fill" id="pif12-fill" style="width: 80%"></div>
         </div>
         <div class="milestone-dots">
           <span class="milestone-dot done"  data-key="sketch"      data-tooltip="High-level design + landing page (EN/zh) shipped"><span class="dot"></span><span class="label">Sketch</span></span>
           <span class="milestone-dot done"  data-key="onchain"     data-tooltip="mainnet on 6/21"><span class="dot"></span><span class="label">Onchain</span><span class="sub">testnet → mainnet 6/21</span></span>
-          <span class="milestone-dot doing" data-key="find-twelve" data-tooltip="Find the first 12+ core members willing to hold SBTs"><span class="dot"></span><span class="label">Find Twelve</span><span class="sub">10 of 12+</span></span>
-          <span class="milestone-dot"       data-key="year-end"    data-tooltip="Year-end IRL gathering of the first twelve, late 2026"><span class="dot"></span><span class="label">Year-End Gather</span><span class="sub">late 2026</span></span>
-          <span class="milestone-dot"       data-key="y2-sbt"      data-tooltip="Design and ship the Year-2 SBT (2027 cycle)"><span class="dot"></span><span class="label">Y2 SBT</span><span class="sub">2027</span></span>
+          <span class="milestone-dot done" data-key="find-twelve" data-tooltip="Find the first 12+ core members willing to hold SBTs"><span class="dot"></span><span class="label">Find Twelve</span><span class="sub">Done</span></span>
+          <span class="milestone-dot done" data-key="year-end"    data-tooltip="Year-end IRL gathering, held Dec 12, 2026"><span class="dot"></span><span class="label">Year-End Gather</span><span class="sub">Dec 12, 2026</span></span>
+          <span class="milestone-dot doing" data-key="y2-sbt"      data-tooltip="Design and ship the Year-2 SBT (2027 cycle)"><span class="dot"></span><span class="label">Y2 SBT</span><span class="sub">2027</span></span>
         </div>
-      </div>
-    </section>
-
-    <!-- ============================================== -->
-    <!-- 3. Three Roles                                  -->
-    <!-- ============================================== -->
-    <section class="mb-16">
-      <h2 class="text-xl font-bold font-mono border-b-2 border-slate-900 dark:border-slate-300 pb-2 mb-6 flex items-baseline gap-2 flex-wrap">
-        <i data-lucide="users" class="w-5 h-5 text-slate-500 self-center"></i>
-        Three Roles
-        <span class="text-base font-sans font-medium text-slate-500 dark:text-slate-400 ml-2">— How I show up and build in public</span>
-        <span id="three-roles-updated" class="ml-auto self-center text-sm font-sans font-medium text-slate-400 dark:text-slate-500 whitespace-nowrap">Last update · 2026-07-14</span>
-      </h2>
-
-      <div class="grid grid-cols-1 gap-5">
-
-        <!-- ───────────────────────────────────────── -->
-        <!-- 🛠️ Builder — bio-evolution ladder         -->
-        <!-- Driver: shipped tools (HTML below) + builder-tagged seeds (auto from seeds.json) -->
-        <!-- ───────────────────────────────────────── -->
-        <div class="p-5 border-2 border-slate-900 dark:border-slate-300 rounded-xl bg-white dark:bg-slate-800 game-shadow flex flex-col">
-          <h3 class="role-chip text-indigo-700 dark:text-indigo-300 bg-indigo-100 dark:bg-indigo-900/30 border-indigo-200 dark:border-indigo-800 self-start mb-3">
-            🛠️ Builder
-          </h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 italic mb-4 leading-relaxed">
-            Tools that solve real problems — starting with my own. This site and PIF12 began that way;
-            now I'm learning by building in legal tech, in the open.
-            <a href="/long-game/builder/" class="font-bold text-indigo-600 dark:text-emerald-400 hover:underline not-italic">See the plan — and send me a problem worth solving</a>.
-          </p>
-
-          <!-- Current level (JS-updated; defaults are SSR fallback) -->
-          <div class="flex items-baseline gap-2 mb-2">
-            <span class="text-xl" id="builder-emoji">🦖</span>
-            <span class="font-bold font-mono text-base text-slate-900 dark:text-slate-100" id="builder-lv-name">Lv.1 T-Rex</span>
-          </div>
-
-          <div class="lv-bar mb-1.5"><div class="bg-indigo-600 dark:bg-indigo-400" id="builder-progress" style="width: 0%"></div></div>
-          <div class="flex justify-between text-sm font-mono text-slate-500 dark:text-slate-400 mb-3">
-            <span><a href="/seeds/" class="hover:text-indigo-600 dark:hover:text-emerald-400 underline decoration-dotted decoration-slate-400 underline-offset-2"><span id="builder-total">…</span> builder seeds</a></span>
-            <span>→ <span id="builder-next">11</span></span>
-          </div>
-
-          <!-- Ladder (toggle; current Lv highlighted via JS) -->
-          <details class="mt-auto pt-2 border-t border-slate-200 dark:border-slate-700">
-            <summary class="text-xs font-mono text-slate-500 dark:text-slate-400 select-none flex items-center gap-1">
-              <i data-lucide="info" class="w-3 h-3"></i> Full ladder
-              <i data-lucide="chevron-down" class="w-3 h-3 chev ml-auto"></i>
-            </summary>
-            <ul class="text-sm font-mono space-y-0.5 mt-3 text-slate-500 dark:text-slate-400" id="builder-ladder">
-              <li data-lv="1" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.1 🦖 T-Rex</span><span class="opacity-60">0–10</span></li>
-              <li data-lv="2" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.2 🔥 Prometheus</span><span class="opacity-60">11–25</span></li>
-              <li data-lv="3" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.3 ☢️ Curie</span><span class="opacity-60">26–50</span></li>
-              <li data-lv="4" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.4 🔢 Neumann</span><span class="opacity-60">51–100</span></li>
-              <li data-lv="5" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.5 🌞 Apollo</span><span class="opacity-60">101–200</span></li>
-              <li data-lv="6" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.6 🧪 Rick &amp; Morty</span><span class="opacity-60">201+</span></li>
-            </ul>
-            <p class="text-sm text-slate-400 dark:text-slate-500 italic mt-2">
-              Driver: <a href="/seeds/" class="underline decoration-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400">builder-tagged seeds</a>
-            </p>
-          </details>
-        </div>
-
-        <!-- ───────────────────────────────────────── -->
-        <!-- 🎙️ Storyteller — craftsman ladder         -->
-        <!-- ───────────────────────────────────────── -->
-        <div class="p-5 border-2 border-slate-900 dark:border-slate-300 rounded-xl bg-white dark:bg-slate-800 game-shadow flex flex-col">
-          <h3 class="role-chip text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-900/30 border-amber-200 dark:border-amber-800 self-start mb-3">
-            🎙️ Storyteller
-          </h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 italic mb-4 leading-relaxed">
-            Speaking, writing, broadcasting — putting work where people see it. <a href="/communication/" class="font-bold text-indigo-600 dark:text-emerald-400 hover:underline not-italic">Open to all forms of invitation</a>.
-          </p>
-
-          <!-- Current level (JS-updated; SSR fallback shown) -->
-          <div class="flex items-baseline gap-2 mb-2">
-            <span class="text-xl" id="storyteller-emoji">🖼️</span>
-            <span class="font-bold font-mono text-base text-slate-900 dark:text-slate-100" id="storyteller-lv-name">Lv.3 Craftsman</span>
-          </div>
-
-          <div class="lv-bar mb-1.5"><div class="bg-amber-500 dark:bg-amber-400" id="storyteller-progress" style="width: 0%"></div></div>
-          <div class="flex justify-between text-sm font-mono text-slate-500 dark:text-slate-400 mb-3">
-            <span><span id="storyteller-total">…</span> score</span>
-            <span>→ <span id="storyteller-next">41</span></span>
-          </div>
-
-          <!-- Sub-axes -->
-          <div class="text-sm font-mono space-y-1 mb-4 text-slate-600 dark:text-slate-300">
-            <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">📝 Essays <span class="opacity-60">(3p)</span></span><span id="storyteller-essays">…</span></div>
-            <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">🎤 Speaking</span><span id="storyteller-speakings">…</span></div>
-            <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">📅 Diary livestream</span><span id="storyteller-diary">…</span></div>
-            <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">🎙️ Special livestream <span class="opacity-60">(×10)</span></span><span id="storyteller-special">…</span></div>
-          </div>
-
-          <!-- Ladder (toggle; current Lv highlighted) -->
-          <details class="mt-auto pt-2 border-t border-slate-200 dark:border-slate-700">
-            <summary class="text-xs font-mono text-slate-500 dark:text-slate-400 select-none flex items-center gap-1">
-              <i data-lucide="info" class="w-3 h-3"></i> Full ladder
-              <i data-lucide="chevron-down" class="w-3 h-3 chev ml-auto"></i>
-            </summary>
-            <ul class="text-sm font-mono space-y-0.5 mt-3 text-slate-500 dark:text-slate-400" id="storyteller-ladder">
-              <li data-lv="1" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.1 ✏️ Apprentice</span><span class="opacity-60">0–10</span></li>
-              <li data-lv="2" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.2 🎨 Creator</span><span class="opacity-60">11–20</span></li>
-              <li data-lv="3" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.3 🖼️ Craftsman</span><span class="opacity-60">21–40</span></li>
-              <li data-lv="4" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.4 👂 Orator</span><span class="opacity-60">41–80</span></li>
-              <li data-lv="5" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.5 🪄 Master</span><span class="opacity-60">81–160</span></li>
-              <li data-lv="6" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.6 🎶 Realm-maker</span><span class="opacity-60">161+</span></li>
-            </ul>
-            <p class="text-sm text-slate-400 dark:text-slate-500 italic mt-2">
-              Score = essays + speakings + (diary + 10×special) / 5
-            </p>
-          </details>
-        </div>
-
-        <!-- ───────────────────────────────────────── -->
-        <!-- 🏄🏻‍♂️ Wayfarer — athlete ladder + 木桶板        -->
-        <!-- ───────────────────────────────────────── -->
-        <div class="p-5 border-2 border-slate-900 dark:border-slate-300 rounded-xl bg-white dark:bg-slate-800 game-shadow flex flex-col">
-          <h3 class="role-chip text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/30 border-emerald-200 dark:border-emerald-800 self-start mb-3">
-            🏄🏻‍♂️ Wayfarer
-          </h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 italic mb-4 leading-relaxed">
-            Mind & body in balance. Min-axis basis.
-          </p>
-
-          <!-- Current level: weakest-link (min Lv across axes); JS-updated from /data/long-game.md -->
-          <div class="flex items-baseline gap-2 mb-2">
-            <span class="text-xl" id="wf-emoji">👟</span>
-            <span class="font-bold font-mono text-base text-slate-900 dark:text-slate-100" id="wf-lv-name">Lv.1 Novice</span>
-          </div>
-
-          <div class="lv-bar mb-1.5"><div class="bg-emerald-600 dark:bg-emerald-400" id="wf-progress" style="width: 90%"></div></div>
-          <div class="flex justify-between text-sm font-mono text-slate-500 dark:text-slate-400 mb-3">
-            <span>weakest-link</span>
-            <span id="wf-next">→ Practitioner</span>
-          </div>
-
-          <!-- 4 sub-axes with descriptions (values from /data/long-game.md → "Wayfarer axes" table) -->
-          <div class="text-sm font-mono space-y-2 mb-4 text-slate-600 dark:text-slate-300">
-            <div class="flex justify-between gap-2">
-              <span><span class="text-slate-500 dark:text-slate-400">🫀 Cardio</span> <span class="text-slate-400 dark:text-slate-500 opacity-80">running + swim×10 km / year + biking/4</span></span>
-              <span class="whitespace-nowrap" id="wf-cardio">68 km · Lv.2</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span><span class="text-slate-500 dark:text-slate-400">🧘 Mind</span> <span class="text-slate-400 dark:text-slate-500 opacity-80">meditation days / year</span></span>
-              <span class="whitespace-nowrap" id="wf-mind">10 d · Lv.1</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span><span class="text-slate-500 dark:text-slate-400">💪 Force</span> <span class="text-slate-400 dark:text-slate-500 opacity-80">strength sessions / year</span></span>
-              <span class="whitespace-nowrap" id="wf-force">15 · Lv.2</span>
-            </div>
-            <div class="flex justify-between gap-2">
-              <span><span class="text-slate-500 dark:text-slate-400">😴 Rest</span> <span class="text-slate-400 dark:text-slate-500 opacity-80">good nights past 30d + max streak÷2</span></span>
-              <span class="whitespace-nowrap" id="wf-rest">22.5 · Lv.5</span>
-            </div>
-          </div>
-
-          <!-- Ladder (toggle; current Lv highlighted) -->
-          <details class="mt-auto pt-2 border-t border-slate-200 dark:border-slate-700">
-            <summary class="text-xs font-mono text-slate-500 dark:text-slate-400 select-none flex items-center gap-1">
-              <i data-lucide="info" class="w-3 h-3"></i> Full ladder
-              <i data-lucide="chevron-down" class="w-3 h-3 chev ml-auto"></i>
-            </summary>
-            <ul class="text-sm font-mono space-y-1 mt-3 text-slate-500 dark:text-slate-400" id="wf-ladder">
-              <li data-lv="1" class="flex flex-wrap items-baseline gap-x-2 px-1.5 py-1 rounded">
-                <span>Lv.1 👟 Novice</span>
-                <span class="text-xs opacity-70 whitespace-nowrap">🫀(50) + 🧘(10) + 💪(5) + 😴(5)</span>
-              </li>
-              <li data-lv="2" class="flex flex-wrap items-baseline gap-x-2 px-1.5 py-1 rounded">
-                <span>Lv.2 ⏱️ Practitioner</span>
-                <span class="text-xs opacity-70 whitespace-nowrap">🫀(100) + 🧘(20) + 💪(15) + 😴(10)</span>
-              </li>
-              <li data-lv="3" class="flex flex-wrap items-baseline gap-x-2 px-1.5 py-1 rounded">
-                <span>Lv.3 🐫 Grinder</span>
-                <span class="text-xs opacity-70 whitespace-nowrap">🫀(200) + 🧘(50) + 💪(30) + 😴(15)</span>
-              </li>
-              <li data-lv="4" class="flex flex-wrap items-baseline gap-x-2 px-1.5 py-1 rounded">
-                <span>Lv.4 🦁 Trailblazer</span>
-                <span class="text-xs opacity-70 whitespace-nowrap">🫀(400) + 🧘(100) + 💪(60) + 😴(20)</span>
-              </li>
-              <li data-lv="5" class="flex flex-wrap items-baseline gap-x-2 px-1.5 py-1 rounded">
-                <span>Lv.5 🧙‍♂️ Gumbledore</span>
-                <span class="text-xs opacity-70 whitespace-nowrap">🫀(1000) + 🧘(250) + 💪(150) + 😴(30)</span>
-              </li>
-              <li data-lv="6" class="flex flex-wrap items-baseline gap-x-2 px-1.5 py-1 rounded">
-                <span>Lv.6 👦 The Maverick</span>
-                <span class="text-xs opacity-70 whitespace-nowrap">🫀(1000+) + 🧘(250+) + 💪(150+) + 😴(30+)</span>
-              </li>
-            </ul>
-            <p class="text-sm text-slate-400 dark:text-slate-500 italic mt-2">
-              Lv = min(Move, Mind, Force, Rest). Weakest-link basis.
-            </p>
-            <p class="text-sm text-slate-400 dark:text-slate-500 mt-1">
-              <!-- Meta.lastUpdate only — the header label above folds in builder seeds and
-                   essays, so Builder/Storyteller activity hides when these axes last moved. -->
-              Axes last entered by hand · <span id="wayfarer-updated">2026-07-14</span>
-            </p>
-          </details>
-        </div>
-
       </div>
     </section>
 
@@ -558,7 +390,7 @@
         <!-- YouTube -->
         <a href="https://www.youtube.com/@MindLegalTalk" target="_blank" rel="noopener noreferrer" class="p-5 border-2 border-slate-900 dark:border-slate-300 rounded-xl bg-white dark:bg-slate-800 game-shadow game-shadow-hover transition-all flex flex-col items-center text-center group cursor-pointer">
           <div class="p-3 bg-red-100 dark:bg-red-900/30 rounded-full mb-3 group-hover:scale-110 transition-transform">
-            <i data-lucide="youtube" class="w-7 h-7 text-red-600 dark:text-red-400"></i>
+            <svg class="w-7 h-7 text-red-600 dark:text-red-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg>
           </div>
           <h3 class="font-bold text-base font-mono mb-1">YouTube</h3>
           <p class="text-xl font-bold font-mono text-slate-900 dark:text-slate-100 mb-1" id="sq-youtube-num">124+</p>
@@ -585,6 +417,206 @@
           <p class="text-sm font-mono text-pink-600 dark:text-pink-400 mb-1">Looking for language buddies →</p>
         </a>
       </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- Archived: 2026 Three Roles (static, frozen at 2026-07-14) -->
+    <!-- ============================================== -->
+    <section class="mb-16">
+      <details>
+      <summary class="border-b-2 border-slate-900 dark:border-slate-300 pb-2 mb-6 flex items-center gap-x-3 gap-y-1 flex-wrap select-none">
+        <h2 class="text-xl font-bold font-mono flex items-center gap-2">
+          <i data-lucide="archive" class="w-5 h-5 text-slate-500"></i>
+          2026 Three Roles
+        </h2>
+        <span class="text-sm font-mono font-bold px-2 py-0.5 rounded border border-slate-400 text-slate-500 dark:text-slate-400">archived</span>
+        <span class="ml-auto flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">Numbers frozen at 2026-07-14 <i data-lucide="chevron-down" class="w-5 h-5 chev"></i></span>
+      </summary>
+      <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-6">Note: I never finished automating the updates, and without them the gamification lost its motivating pull.</p>
+
+      <div class="grid grid-cols-1 gap-5">
+
+        <!-- ───────────────────────────────────────── -->
+        <!-- 🛠️ Builder — bio-evolution ladder         -->
+        <!-- ───────────────────────────────────────── -->
+        <div class="p-5 border-2 border-slate-900 dark:border-slate-300 rounded-xl bg-white dark:bg-slate-800 game-shadow flex flex-col">
+          <h3 class="role-chip text-indigo-700 dark:text-indigo-300 bg-indigo-100 dark:bg-indigo-900/30 border-indigo-200 dark:border-indigo-800 self-start mb-3">
+            🛠️ Builder
+          </h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 italic mb-4 leading-relaxed">
+            Tools that solve real problems — starting with my own. This site and PIF12 began that way;
+            now I'm learning by building in legal tech, in the open.
+          </p>
+
+          <!-- Level at archive time -->
+          <div class="flex items-baseline gap-2 mb-2">
+            <span class="text-xl" id="builder-emoji">🔥</span>
+            <span class="font-bold font-mono text-base text-slate-900 dark:text-slate-100" id="builder-lv-name">Lv.2 Prometheus</span>
+          </div>
+
+          <div class="lv-bar mb-1.5"><div class="bg-indigo-600 dark:bg-indigo-400" id="builder-progress" style="width: 7%"></div></div>
+          <div class="flex justify-between text-sm font-mono text-slate-500 dark:text-slate-400 mb-3">
+            <span><a href="/seeds/" class="hover:text-indigo-600 dark:hover:text-emerald-400 underline decoration-dotted decoration-slate-400 underline-offset-2"><span id="builder-total">12</span> builder seeds</a></span>
+            <span>→ <span id="builder-next">26</span></span>
+          </div>
+
+          <!-- Ladder (toggle; current Lv highlighted via JS) -->
+          <details class="mt-auto pt-2 border-t border-slate-200 dark:border-slate-700">
+            <summary class="text-xs font-mono text-slate-500 dark:text-slate-400 select-none flex items-center gap-1">
+              <i data-lucide="info" class="w-3 h-3"></i> Full ladder
+              <i data-lucide="chevron-down" class="w-3 h-3 chev ml-auto"></i>
+            </summary>
+            <ul class="text-sm font-mono space-y-0.5 mt-3 text-slate-500 dark:text-slate-400" id="builder-ladder">
+              <li data-lv="1" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.1 🦖 T-Rex</span><span class="opacity-60">0–10</span></li>
+              <li data-lv="2" class="flex justify-between px-1.5 py-0.5 rounded font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/30"><span>Lv.2 🔥 Prometheus</span><span class="opacity-80">11–25</span></li>
+              <li data-lv="3" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.3 ☢️ Curie</span><span class="opacity-60">26–50</span></li>
+              <li data-lv="4" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.4 🔢 Neumann</span><span class="opacity-60">51–100</span></li>
+              <li data-lv="5" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.5 🌞 Apollo</span><span class="opacity-60">101–200</span></li>
+              <li data-lv="6" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.6 🧪 Rick &amp; Morty</span><span class="opacity-60">201+</span></li>
+            </ul>
+            <p class="text-sm text-slate-400 dark:text-slate-500 italic mt-2">
+              Driver: <a href="/seeds/" class="underline decoration-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400">builder-tagged seeds</a>
+            </p>
+          </details>
+        </div>
+
+        <!-- ───────────────────────────────────────── -->
+        <!-- 🎙️ Storyteller — craftsman ladder         -->
+        <!-- ───────────────────────────────────────── -->
+        <div class="p-5 border-2 border-slate-900 dark:border-slate-300 rounded-xl bg-white dark:bg-slate-800 game-shadow flex flex-col">
+          <h3 class="role-chip text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-900/30 border-amber-200 dark:border-amber-800 self-start mb-3">
+            🎙️ Storyteller
+          </h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 italic mb-4 leading-relaxed">
+            Speaking, writing, broadcasting — putting work where people see it. <a href="/communication/" class="font-bold text-indigo-600 dark:text-emerald-400 hover:underline not-italic">Open to all forms of invitation</a>.
+          </p>
+
+          <!-- Level at archive time -->
+          <div class="flex items-baseline gap-2 mb-2">
+            <span class="text-xl" id="storyteller-emoji">🖼️</span>
+            <span class="font-bold font-mono text-base text-slate-900 dark:text-slate-100" id="storyteller-lv-name">Lv.3 Craftsman</span>
+          </div>
+
+          <div class="lv-bar mb-1.5"><div class="bg-amber-500 dark:bg-amber-400" id="storyteller-progress" style="width: 95%"></div></div>
+          <div class="flex justify-between text-sm font-mono text-slate-500 dark:text-slate-400 mb-3">
+            <span><span id="storyteller-total">40</span> score</span>
+            <span>→ <span id="storyteller-next">41</span></span>
+          </div>
+
+          <!-- Sub-axes -->
+          <div class="text-sm font-mono space-y-1 mb-4 text-slate-600 dark:text-slate-300">
+            <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">📝 Essays <span class="opacity-60">(3p)</span></span><span id="storyteller-essays">6</span></div>
+            <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">🎤 Speaking</span><span id="storyteller-speakings">7</span></div>
+            <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">📅 Diary livestream</span><span id="storyteller-diary">124</span></div>
+            <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">🎙️ Special livestream <span class="opacity-60">(×10)</span></span><span id="storyteller-special">1</span></div>
+          </div>
+
+          <!-- Ladder (toggle; current Lv highlighted) -->
+          <details class="mt-auto pt-2 border-t border-slate-200 dark:border-slate-700">
+            <summary class="text-xs font-mono text-slate-500 dark:text-slate-400 select-none flex items-center gap-1">
+              <i data-lucide="info" class="w-3 h-3"></i> Full ladder
+              <i data-lucide="chevron-down" class="w-3 h-3 chev ml-auto"></i>
+            </summary>
+            <ul class="text-sm font-mono space-y-0.5 mt-3 text-slate-500 dark:text-slate-400" id="storyteller-ladder">
+              <li data-lv="1" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.1 ✏️ Apprentice</span><span class="opacity-60">0–10</span></li>
+              <li data-lv="2" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.2 🎨 Creator</span><span class="opacity-60">11–20</span></li>
+              <li data-lv="3" class="flex justify-between px-1.5 py-0.5 rounded font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30"><span>Lv.3 🖼️ Craftsman</span><span class="opacity-80">21–40</span></li>
+              <li data-lv="4" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.4 👂 Orator</span><span class="opacity-60">41–80</span></li>
+              <li data-lv="5" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.5 🪄 Master</span><span class="opacity-60">81–160</span></li>
+              <li data-lv="6" class="flex justify-between px-1.5 py-0.5 rounded"><span>Lv.6 🎶 Realm-maker</span><span class="opacity-60">161+</span></li>
+            </ul>
+            <p class="text-sm text-slate-400 dark:text-slate-500 italic mt-2">
+              Score = essays + speakings + (diary + 10×special) / 5
+            </p>
+          </details>
+        </div>
+
+        <!-- ───────────────────────────────────────── -->
+        <!-- 🏄🏻‍♂️ Wayfarer — athlete ladder + 木桶板        -->
+        <!-- ───────────────────────────────────────── -->
+        <div class="p-5 border-2 border-slate-900 dark:border-slate-300 rounded-xl bg-white dark:bg-slate-800 game-shadow flex flex-col">
+          <h3 class="role-chip text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/30 border-emerald-200 dark:border-emerald-800 self-start mb-3">
+            🏄🏻‍♂️ Wayfarer
+          </h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 italic mb-4 leading-relaxed">
+            Mind & body in balance. Min-axis basis.
+          </p>
+
+          <!-- Current level: weakest-link (min Lv across axes); JS-updated from /data/long-game.md -->
+          <div class="flex items-baseline gap-2 mb-2">
+            <span class="text-xl" id="wf-emoji">🐫</span>
+            <span class="font-bold font-mono text-base text-slate-900 dark:text-slate-100" id="wf-lv-name">Lv.3 Grinder</span>
+          </div>
+
+          <div class="lv-bar mb-1.5"><div class="bg-emerald-600 dark:bg-emerald-400" id="wf-progress" style="width: 10%"></div></div>
+          <div class="flex justify-between text-sm font-mono text-slate-500 dark:text-slate-400 mb-3">
+            <span>weakest-link</span>
+            <span id="wf-next">→ Trailblazer</span>
+          </div>
+
+          <!-- 4 sub-axes with descriptions (values from /data/long-game.md → "Wayfarer axes" table) -->
+          <div class="text-sm font-mono space-y-2 mb-4 text-slate-600 dark:text-slate-300">
+            <div class="flex justify-between gap-2">
+              <span><span class="text-slate-500 dark:text-slate-400">🫀 Cardio</span> <span class="text-slate-400 dark:text-slate-500 opacity-80">running + swim×10 km / year + biking/4</span></span>
+              <span class="whitespace-nowrap" id="wf-cardio">110 pts · Lv.3</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span><span class="text-slate-500 dark:text-slate-400">🧘 Mind</span> <span class="text-slate-400 dark:text-slate-500 opacity-80">meditation days / year</span></span>
+              <span class="whitespace-nowrap" id="wf-mind">36 pts · Lv.3</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span><span class="text-slate-500 dark:text-slate-400">💪 Force</span> <span class="text-slate-400 dark:text-slate-500 opacity-80">strength sessions / year</span></span>
+              <span class="whitespace-nowrap" id="wf-force">20 pts · Lv.3</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span><span class="text-slate-500 dark:text-slate-400">😴 Rest</span> <span class="text-slate-400 dark:text-slate-500 opacity-80">good nights past 30d + max streak÷2</span></span>
+              <span class="whitespace-nowrap" id="wf-rest">19 pts · Lv.4</span>
+            </div>
+          </div>
+
+          <!-- Ladder (toggle; current Lv highlighted) -->
+          <details class="mt-auto pt-2 border-t border-slate-200 dark:border-slate-700">
+            <summary class="text-xs font-mono text-slate-500 dark:text-slate-400 select-none flex items-center gap-1">
+              <i data-lucide="info" class="w-3 h-3"></i> Full ladder
+              <i data-lucide="chevron-down" class="w-3 h-3 chev ml-auto"></i>
+            </summary>
+            <ul class="text-sm font-mono space-y-1 mt-3 text-slate-500 dark:text-slate-400" id="wf-ladder">
+              <li data-lv="1" class="flex flex-wrap items-baseline gap-x-2 px-1.5 py-1 rounded">
+                <span>Lv.1 👟 Novice</span>
+                <span class="text-xs opacity-70 whitespace-nowrap">🫀(50) + 🧘(10) + 💪(5) + 😴(5)</span>
+              </li>
+              <li data-lv="2" class="flex flex-wrap items-baseline gap-x-2 px-1.5 py-1 rounded">
+                <span>Lv.2 ⏱️ Practitioner</span>
+                <span class="text-xs opacity-70 whitespace-nowrap">🫀(100) + 🧘(20) + 💪(15) + 😴(10)</span>
+              </li>
+              <li data-lv="3" class="flex flex-wrap items-baseline gap-x-2 px-1.5 py-1 rounded font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-900/30">
+                <span>Lv.3 🐫 Grinder</span>
+                <span class="text-xs opacity-80 whitespace-nowrap">🫀(200) + 🧘(50) + 💪(30) + 😴(15)</span>
+              </li>
+              <li data-lv="4" class="flex flex-wrap items-baseline gap-x-2 px-1.5 py-1 rounded">
+                <span>Lv.4 🦁 Trailblazer</span>
+                <span class="text-xs opacity-70 whitespace-nowrap">🫀(400) + 🧘(100) + 💪(60) + 😴(20)</span>
+              </li>
+              <li data-lv="5" class="flex flex-wrap items-baseline gap-x-2 px-1.5 py-1 rounded">
+                <span>Lv.5 🧙‍♂️ Gumbledore</span>
+                <span class="text-xs opacity-70 whitespace-nowrap">🫀(1000) + 🧘(250) + 💪(150) + 😴(30)</span>
+              </li>
+              <li data-lv="6" class="flex flex-wrap items-baseline gap-x-2 px-1.5 py-1 rounded">
+                <span>Lv.6 👦 The Maverick</span>
+                <span class="text-xs opacity-70 whitespace-nowrap">🫀(1000+) + 🧘(250+) + 💪(150+) + 😴(30+)</span>
+              </li>
+            </ul>
+            <p class="text-sm text-slate-400 dark:text-slate-500 italic mt-2">
+              Lv = min(Move, Mind, Force, Rest). Weakest-link basis.
+            </p>
+            <p class="text-sm text-slate-400 dark:text-slate-500 mt-1">
+              Axes last entered by hand · <span id="wayfarer-updated">2026-07-14</span>
+            </p>
+          </details>
+        </div>
+
+      </div>
+      </details>
     </section>
 
   </main>
@@ -634,74 +666,12 @@
     initTheme();
 
     // ───────────────────────────────────────────────
-    // Builder card auto-fetch: count builder-tagged seeds on Seed wall
-    // SoT = seeds tagged `builder`. Tag more on Seed wall → auto-bumps level.
-    // ───────────────────────────────────────────────
-    (function() {
-      const LADDER = [
-        { lv: 1, name: 'T-Rex',         emoji: '🦖', threshold: 0   },
-        { lv: 2, name: 'Prometheus',    emoji: '🔥', threshold: 11  },
-        { lv: 3, name: 'Curie',         emoji: '☢️', threshold: 26  },
-        { lv: 4, name: 'Neumann',       emoji: '🔢', threshold: 51  },
-        { lv: 5, name: 'Apollo',        emoji: '🌞', threshold: 101 },
-        { lv: 6, name: 'Rick & Morty',  emoji: '🧪', threshold: 201 },
-      ];
-
-      fetch('/seeds/seeds.json')
-        .then(r => r.json())
-        .then(data => {
-          const seeds = Array.isArray(data) ? data : (data.seeds || []);
-          const builderSeeds = seeds.filter(s => (s.tags || []).includes('builder')).length;
-          const total = builderSeeds;
-
-          let currentLv = LADDER[0];
-          let nextLv = LADDER[1];
-          for (let i = LADDER.length - 1; i >= 0; i--) {
-            if (total >= LADDER[i].threshold) {
-              currentLv = LADDER[i];
-              nextLv = LADDER[i + 1] || LADDER[i];
-              break;
-            }
-          }
-          const progress = nextLv === currentLv ? 100 :
-            ((total - currentLv.threshold) / (nextLv.threshold - currentLv.threshold)) * 100;
-
-          const $ = id => document.getElementById(id);
-          if ($('builder-emoji'))    $('builder-emoji').textContent = currentLv.emoji;
-          if ($('builder-lv-name'))  $('builder-lv-name').textContent = `Lv.${currentLv.lv} ${currentLv.name}`;
-          if ($('builder-progress')) $('builder-progress').style.width = `${Math.min(progress, 100)}%`;
-          if ($('builder-total'))    $('builder-total').textContent = total;
-          if ($('builder-next'))     $('builder-next').textContent = nextLv.threshold;
-
-          const ladder = $('builder-ladder');
-          if (ladder) {
-            ladder.querySelectorAll('li[data-lv]').forEach(li => {
-              if (parseInt(li.dataset.lv) === currentLv.lv) {
-                li.classList.add('font-bold', 'text-indigo-700', 'dark:text-indigo-300', 'bg-indigo-50', 'dark:bg-indigo-900/30');
-                const last = li.querySelector('span:last-child');
-                if (last) last.classList.replace('opacity-60', 'opacity-80');
-              }
-            });
-          }
-        })
-        .catch(e => console.warn('Builder card auto-fetch failed:', e));
-    })();
-
-    // ───────────────────────────────────────────────
     // Long Game data loader
-    // SoT: /data/long-game.md (Wayfarer axes, Storyteller inputs, Side Quest, PIF12)
-    // Essays count: feed-en.xml + feed-zh.xml → ceil((a+b)/2) (dedup bilingual pairs)
+    // SoT: /data/long-game.md (Quest Objective, Side Quest, PIF12)
+    // The archived Three Roles cards are static HTML and are not loaded from here.
     // ───────────────────────────────────────────────
     (async function() {
       const LANG = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
-      const STORYTELLER_LADDER = [
-        { lv: 1, name: 'Apprentice',  emoji: '✏️', threshold: 0   },
-        { lv: 2, name: 'Creator',     emoji: '🎨', threshold: 11  },
-        { lv: 3, name: 'Craftsman',   emoji: '🖼️', threshold: 21  },
-        { lv: 4, name: 'Orator',      emoji: '👂', threshold: 41  },
-        { lv: 5, name: 'Master',      emoji: '🪄', threshold: 81  },
-        { lv: 6, name: 'Realm-maker', emoji: '🎶', threshold: 161 },
-      ];
 
       // Minimal markdown table parser: H2 sections + pipe tables → { [section]: [row, ...] }
       function parseMd(text) {
@@ -729,35 +699,9 @@
       }
       const kv = rows => Object.fromEntries(rows.map(r => [r.key, r.value]));
 
-      let data, essaysCount, lastUpdateDate = null;
+      let data;
       try {
-        const [mdR, enR, zhR, seedsR] = await Promise.all([
-          fetch('/data/long-game.md'),
-          fetch('/3pwriting/feed-en.xml'),
-          fetch('/3pwriting/feed-zh.xml'),
-          fetch('/seeds/seeds.json'),
-        ]);
-        const [mdText, enText, zhText, seedsJson] = await Promise.all([mdR.text(), enR.text(), zhR.text(), seedsR.json()]);
-        data = parseMd(mdText);
-        const meta = Object.fromEntries((data['Meta'] || []).map(r => [r.key, r.value]));
-        const enDoc = new DOMParser().parseFromString(enText, 'application/xml');
-        const zhDoc = new DOMParser().parseFromString(zhText, 'application/xml');
-        // Storyteller essay count excludes AI-written essays (Meta.aiEssays, counted as bilingual pairs)
-        const aiEssays = parseInt(meta.aiEssays, 10) || 0;
-        essaysCount = Math.max(0, Math.ceil((enDoc.querySelectorAll('channel > item').length + zhDoc.querySelectorAll('channel > item').length) / 2) - aiEssays);
-
-        // ── "Last update" = most recent of: manual bump (Meta.lastUpdate),
-        //    newest builder seed (auto Builder count), newest essay pubDate (auto Storyteller count)
-        const luCand = [];
-        if (meta.lastUpdate) { const d = new Date(meta.lastUpdate + 'T00:00:00'); if (!isNaN(d)) luCand.push(d); }
-        const seedsArr = Array.isArray(seedsJson) ? seedsJson : (seedsJson.seeds || []);
-        const bTs = seedsArr.filter(s => (s.tags || []).includes('builder'))
-          .map(s => new Date(s.ts || s.updated_at || 0)).filter(d => !isNaN(d.getTime()));
-        if (bTs.length) luCand.push(new Date(Math.max(...bTs.map(d => d.getTime()))));
-        const pTs = [...enDoc.querySelectorAll('channel > item > pubDate'), ...zhDoc.querySelectorAll('channel > item > pubDate')]
-          .map(n => new Date(n.textContent)).filter(d => !isNaN(d.getTime()));
-        if (pTs.length) luCand.push(new Date(Math.max(...pTs.map(d => d.getTime()))));
-        if (luCand.length) lastUpdateDate = new Date(Math.max(...luCand.map(d => d.getTime())));
+        data = parseMd(await (await fetch('/data/long-game.md')).text());
       } catch (e) {
         console.warn('Long Game data load failed:', e);
         return; // HTML fallbacks remain
@@ -765,76 +709,19 @@
 
       const $ = id => document.getElementById(id);
 
-      // ── Wayfarer axes: manual-entry date only (Meta.lastUpdate), so the
-      //    weakest-link figures carry their own provenance
-      if ($('wayfarer-updated') && (kv(data['Meta'] || []) || {}).lastUpdate) {
-        $('wayfarer-updated').textContent = kv(data['Meta'] || []).lastUpdate;
-      }
-
-      // ── Three Roles "Last update" label
-      if ($('three-roles-updated') && lastUpdateDate) {
-        const p = n => String(n).padStart(2, '0');
-        const d = lastUpdateDate;
-        $('three-roles-updated').textContent = `Last update · ${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-      }
-
       // ── Quest Objective header card (SoT: /data/long-game.md → "Quest Objective")
       const qo = kv(data['Quest Objective'] || []);
-      if ($('quest-objective') && qo['objective_' + LANG]) $('quest-objective').textContent = qo['objective_' + LANG];
-      if ($('quest-status') && qo['status_' + LANG]) $('quest-status').textContent = qo['status_' + LANG];
-
-      // ── Wayfarer axes (Lv auto-derived from value via per-axis ceiling caps;
-      //    caps mirror the ladder block lower on the page)
-      const WF_CAPS = {
-        cardio: [50, 100, 200, 400, 1000],
-        mind:   [10,  20,  50, 100,  250],
-        force:  [ 5,  15,  30,  60,  150],
-        rest:   [ 5,  10,  15,  20,   30],
+      // Keep each phrase after a full-width colon or comma on one line, so Chinese text does not break mid-word.
+      const setPhrases = (id, text) => {
+        if (!$(id) || !text) return;
+        $(id).replaceChildren(...text.split(/(?<=[：，])/).map(part => {
+          const span = document.createElement('span');
+          span.className = 'inline-block';
+          span.textContent = part;
+          return span;
+        }));
       };
-      const deriveLv = (v, axis) => {
-        const caps = WF_CAPS[axis] || [];
-        for (let i = 0; i < caps.length; i++) if (v <= caps[i]) return i + 1;
-        return 6;
-      };
-      (data['Wayfarer axes'] || []).forEach(a => {
-        const el = $('wf-' + a.axis);
-        if (!el) return;
-        const unit = a.unit ? ' ' + a.unit : '';
-        const lv = deriveLv(parseFloat(a.value), a.axis);
-        el.textContent = `${a.value}${unit} · Lv.${lv}`;
-      });
-
-      // ── Wayfarer overall level = weakest-link (min Lv across axes);
-      //    progress bar = how far the bottleneck axis is into its own band
-      const WF_LADDER = [
-        { name: 'Novice', emoji: '👟' }, { name: 'Practitioner', emoji: '⏱️' },
-        { name: 'Grinder', emoji: '🐫' }, { name: 'Trailblazer', emoji: '🦁' },
-        { name: 'Gumbledore', emoji: '🧙‍♂️' }, { name: 'The Maverick', emoji: '👦' },
-      ];
-      const wfAxes = (data['Wayfarer axes'] || []).filter(a => WF_CAPS[a.axis] && !isNaN(parseFloat(a.value)));
-      if (wfAxes.length) {
-        const band = a => {
-          const v = parseFloat(a.value), caps = WF_CAPS[a.axis], lv = deriveLv(v, a.axis);
-          const lo = lv === 1 ? 0 : caps[lv - 2];
-          const hi = lv >= 6 ? caps[4] : caps[lv - 1];
-          return { lv, frac: lv >= 6 ? 1 : Math.min(1, Math.max(0, (v - lo) / (hi - lo))) };
-        };
-        const minLv = Math.min(...wfAxes.map(a => band(a).lv));
-        const minFrac = Math.min(...wfAxes.filter(a => band(a).lv === minLv).map(a => band(a).frac));
-        const curW = WF_LADDER[minLv - 1], nextW = WF_LADDER[minLv];
-        if ($('wf-emoji'))    $('wf-emoji').textContent = curW.emoji;
-        if ($('wf-lv-name'))  $('wf-lv-name').textContent = `Lv.${minLv} ${curW.name}`;
-        if ($('wf-progress')) $('wf-progress').style.width = `${Math.round(minFrac * 100)}%`;
-        if ($('wf-next'))     $('wf-next').textContent = nextW ? `→ ${nextW.name}` : 'Maxed';
-        const wfLadder = $('wf-ladder');
-        if (wfLadder) wfLadder.querySelectorAll('li[data-lv]').forEach(li => {
-          if (parseInt(li.dataset.lv) === minLv) {
-            li.classList.add('font-bold', 'text-emerald-700', 'dark:text-emerald-300', 'bg-emerald-50', 'dark:bg-emerald-900/30');
-            const last = li.querySelector('span:last-child');
-            if (last) last.classList.replace('opacity-70', 'opacity-80');
-          }
-        });
-      }
+      ['past', 'objective', 'status', 'next'].forEach(k => setPhrases('quest-' + k, qo[k + '_' + LANG]));
 
       // ── Side Quest — YouTube
       const sq = kv(data['Side Quest — YouTube'] || []);
@@ -868,44 +755,6 @@
         }
       });
 
-      // ── Storyteller card
-      const st = kv(data['Storyteller inputs'] || []);
-      const speakings = parseInt(st.speakings, 10) || 0;
-      const diary = parseInt(st.diaryLivestream, 10) || 0;
-      const special = parseInt(st.specialLivestream, 10) || 0;
-      const composite = essaysCount + speakings + Math.round((diary + 10 * special) / 5);
-
-      let cur = STORYTELLER_LADDER[0], next = STORYTELLER_LADDER[1];
-      for (let i = STORYTELLER_LADDER.length - 1; i >= 0; i--) {
-        if (composite >= STORYTELLER_LADDER[i].threshold) {
-          cur = STORYTELLER_LADDER[i];
-          next = STORYTELLER_LADDER[i + 1] || STORYTELLER_LADDER[i];
-          break;
-        }
-      }
-      const progress = next === cur ? 100 :
-        ((composite - cur.threshold) / (next.threshold - cur.threshold)) * 100;
-
-      if ($('storyteller-emoji'))     $('storyteller-emoji').textContent = cur.emoji;
-      if ($('storyteller-lv-name'))   $('storyteller-lv-name').textContent = `Lv.${cur.lv} ${cur.name}`;
-      if ($('storyteller-progress'))  $('storyteller-progress').style.width = `${Math.min(progress, 100)}%`;
-      if ($('storyteller-total'))     $('storyteller-total').textContent = composite;
-      if ($('storyteller-next'))      $('storyteller-next').textContent = next.threshold;
-      if ($('storyteller-essays'))    $('storyteller-essays').textContent = essaysCount;
-      if ($('storyteller-speakings')) $('storyteller-speakings').textContent = speakings;
-      if ($('storyteller-diary'))     $('storyteller-diary').textContent = diary;
-      if ($('storyteller-special'))   $('storyteller-special').textContent = special;
-
-      const ladder = $('storyteller-ladder');
-      if (ladder) {
-        ladder.querySelectorAll('li[data-lv]').forEach(li => {
-          if (parseInt(li.dataset.lv) === cur.lv) {
-            li.classList.add('font-bold', 'text-amber-700', 'dark:text-amber-300', 'bg-amber-50', 'dark:bg-amber-900/30');
-            const last = li.querySelector('span:last-child');
-            if (last) last.classList.replace('opacity-60', 'opacity-80');
-          }
-        });
-      }
     })();
   </script>
 <script src="/assets/fab-subscribe.js" defer></script>

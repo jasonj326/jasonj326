@@ -15,7 +15,7 @@ tags:
   - playgrounds
   - y2026
   - quarterly-review
-pinned: true
+pinned: false
 summary: 第二季透明化新格式：好事成雙、三項跳票、四部五燈推薦，六個習慣抵抗七傷拳、十份感恩——五十五件小事，練習把自己活得透明。
 ---
 TL;DR 摘要：

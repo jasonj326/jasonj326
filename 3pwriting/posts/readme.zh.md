@@ -14,7 +14,7 @@ tags:
   - playgrounds
   - partnership
   - y2026
-pinned: false
+pinned: true
 summary: 一份 living doc，幫助強化我們的合作關係
 ---
 這是一份受開源社群透明文化啟發的 living document（會持續更新）。我的目標是先把溝通風格、工作哲學、怪癖與價值觀說清楚，加速我們合作關係的進展。
