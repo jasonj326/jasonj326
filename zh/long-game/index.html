@@ -316,14 +316,13 @@
       <div class="p-6 sm:p-8 border-2 border-slate-900 dark:border-slate-300 rounded-xl bg-white dark:bg-slate-800 game-shadow text-center">
         <div class="flex justify-between items-start gap-x-4 mb-8">
           <span class="quest-label text-base whitespace-nowrap"><i data-lucide="flag" class="w-5 h-5"></i> 主線任務</span>
-          <div class="flex flex-col sm:flex-row items-end sm:items-center gap-x-5 gap-y-1.5 text-sm sm:text-base font-mono font-bold text-right">
-            <span class="flex items-center gap-1.5 text-indigo-600 dark:text-emerald-400"><i data-lucide="swords" class="w-5 h-5 shrink-0"></i> 接受挑戰（進行中）</span>
-            <span class="flex items-center gap-1.5 text-purple-600 dark:text-purple-400"><i data-lucide="sparkles" class="w-5 h-5 shrink-0"></i> <span>目前狀態：<span id="quest-status">非理性樂觀者</span></span></span>
+          <div class="flex flex-col sm:flex-row items-end sm:items-center gap-x-5 gap-y-1.5 text-[13px] sm:text-base font-mono font-bold text-right">
+            <span class="flex items-center gap-1 sm:gap-1.5 text-indigo-600 dark:text-emerald-400"><i data-lucide="swords" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i> 接受挑戰（進行中）</span>
+            <span class="flex items-center gap-1 sm:gap-1.5 text-purple-600 dark:text-purple-400"><i data-lucide="sparkles" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i> <span>目前狀態：<span id="quest-status">非理性樂觀者</span></span></span>
           </div>
         </div>
         <div class="flex flex-col items-center">
-          <span class="quest-label"><i data-lucide="check" class="w-4 h-4"></i> 已解除</span>
-          <p class="text-lg text-slate-500 dark:text-slate-400 leading-snug mt-1 mb-3" id="quest-past"><span class="inline-block">狀態異常：</span><span class="inline-block">被科技孤立所毒。</span></p>
+          <p class="text-lg text-slate-500 dark:text-slate-400 leading-snug mb-3 text-center"><span id="quest-past"><span class="inline-block">狀態異常：</span><span class="inline-block">被科技孤立所毒。</span></span> <span class="quest-label !inline-flex whitespace-nowrap ml-1 align-middle"><i data-lucide="check" class="w-4 h-4"></i> 已解除</span></p>
           <span class="quest-dot done" aria-hidden="true"></span>
         </div>
         <svg class="quest-fork" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 V14 C50 44 25 26 25 64"/><path d="M50 14 C50 44 75 26 75 64"/></svg>
@@ -414,14 +413,14 @@
           <span class="shrink-0 p-3 rounded-full bg-violet-100 dark:bg-violet-900/30"><i data-lucide="bot" class="w-7 h-7 text-violet-600 dark:text-violet-400"></i></span>
           <span class="block">
             <span class="block text-xl font-bold leading-snug mt-0.5" data-f="title"><span class="inline-block">設計開放權重的</span> <span class="inline-block">AI agent</span></span>
-            <span class="block empty:hidden text-base text-slate-600 dark:text-slate-400 leading-snug mt-1.5" data-f="note"><span class="inline-block">邊學邊做，</span><span class="inline-block">純記錄。</span></span>
+            <span class="block empty:hidden text-base text-slate-600 dark:text-slate-400 leading-snug mt-1.5" data-f="note"></span>
           </span>
         </div>
         <div data-quest="music" class="sm:col-span-2 p-5 rounded-xl bg-white dark:bg-slate-800 flex sm:flex-col items-center gap-4 sm:gap-3 sm:text-center border-2 border-dashed border-slate-400 dark:border-slate-500">
           <span class="shrink-0 p-3 rounded-full bg-emerald-100 dark:bg-emerald-900/30"><i data-lucide="music" class="w-7 h-7 text-emerald-600 dark:text-emerald-400"></i></span>
           <span class="block">
             <span class="block text-xl font-bold leading-snug mt-0.5" data-f="title">弦內之音</span>
-            <span class="block empty:hidden text-base text-slate-600 dark:text-slate-400 leading-snug mt-1.5" data-f="note"><span class="inline-block">超出語言之外，</span><span class="inline-block">培養音樂美感</span><span class="inline-block">的紀錄。</span></span>
+            <span class="block empty:hidden text-base text-slate-600 dark:text-slate-400 leading-snug mt-1.5" data-f="note"></span>
           </span>
         </div>
       </div>

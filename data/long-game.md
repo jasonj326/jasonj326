@@ -55,11 +55,11 @@ note: speakings include TEM, BLF Academy, TCE (negotiation, storytelling, lawyer
 | key | title_zh | note_zh | action_zh | title_en | note_en | action_en |
 | --- | --- | --- | --- | --- | --- | --- |
 | japanese | 聊日語 |  | 一起練 | Chat in Japanese |  | Practice together |
-| stage | 聽我說 |  | 看合作方式 | Hear me speak |  | See how it works |
+| stage | 聽我說 |  | 看合作方式 | Hear me out |  | See how it works |
 | travel | 聊聊你/喜歡的城市 |  | 推薦一座城市 | Tell me about a city you love |  | Recommend a city |
 | muscle | 一起拉引體向上 | 目標 60 下。 |  | Let's do pull-ups | Goal: 60 in one session. |  |
-| agent | 設計開放權重的 /AI agent | 邊學邊做，純記錄。 |  | Designing open-weight AI agents | Learning by building. This one is just a record. |  |
-| music | 弦內之音 | 超出語言之外，培養音樂美感/的紀錄。 |  | Within the Strings | Beyond language: a record of growing an ear for music. |  |
+| agent | 設計開放權重的 /AI agent |  |  | Designing open-weight AI agents |  |  |
+| music | 弦內之音 |  |  | Within the Strings |  |  |
 
 ## PIF12 header
 
