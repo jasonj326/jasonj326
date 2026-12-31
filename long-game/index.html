@@ -48,25 +48,14 @@
       border: 1px solid;
     }
 
-    /* Quest log: vertical progress list in the header card (past / now / next) */
-    .quest-step { position: relative; padding: 0 0 1.75rem 2.25rem; }
-    .quest-step:last-child { padding-bottom: 0; }
-    .quest-step p { text-wrap: balance; }
-    .quest-step::before {
-      content: ''; position: absolute; left: 0; top: 0.3rem;
-      width: 16px; height: 16px; border-radius: 50%;
-      background: rgb(226 232 240); border: 2px solid rgb(15 23 42); z-index: 1;
-    }
-    .quest-step:not(:last-child)::after {
-      content: ''; position: absolute; left: 6px; top: 0.3rem; bottom: -0.3rem;
-      width: 4px; background: rgb(226 232 240);
-    }
-    .dark .quest-step::before { background: rgb(15 23 42); border-color: rgb(203 213 225); }
-    .dark .quest-step:not(:last-child)::after { background: rgb(51 65 85); }
-    .quest-step.done::before, .quest-step.done::after { background: rgb(99 102 241); border-color: rgb(99 102 241); }
-    .dark .quest-step.done::before, .dark .quest-step.done:not(:last-child)::after { background: rgb(52 211 153); border-color: rgb(52 211 153); }
-    .quest-step.done:not(:last-child)::after { background: rgb(99 102 241); }
-    .quest-step.doing::before, .dark .quest-step.doing::before { background: rgb(251 191 36); border-color: rgb(251 191 36); }
+    /* Quest fork (header card): one stem that splits into two parallel main quests */
+    .quest-fork { display: block; width: 100%; height: 64px; color: rgb(99 102 241); }
+    .dark .quest-fork { color: rgb(52 211 153); }
+    .quest-fork path { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .quest-dot { width: 18px; height: 18px; border-radius: 50%; background: rgb(251 191 36); box-shadow: 0 0 0 4px rgb(251 191 36 / 0.25); }
+    .quest-dot.done { background: rgb(99 102 241); box-shadow: none; }
+    .dark .quest-dot.done { background: rgb(52 211 153); }
+    .quest-main p:lang(en), [data-f]:lang(en) { text-wrap: balance; }
     .quest-label {
       display: flex; align-items: center; gap: 0.375rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -323,28 +312,31 @@
         <i data-lucide="target" class="w-10 h-10 text-indigo-600 dark:text-emerald-400"></i>
         Long Game
       </h1>
-      <!-- Quest log: past / now / next. SoT: /data/long-game.md "Quest Objective"; text below is fallback. -->
-      <div class="p-6 sm:p-8 border-2 border-slate-900 dark:border-slate-300 rounded-xl bg-white dark:bg-slate-800 game-shadow">
-        <ol>
-          <li class="quest-step done">
-            <span class="quest-label"><i data-lucide="check" class="w-4 h-4"></i> Cured</span>
-            <p class="text-lg text-slate-500 dark:text-slate-400 leading-snug mt-1" id="quest-past">Afflicted: Poisoned by tech isolation.</p>
-          </li>
-          <li class="quest-step doing">
-            <span class="quest-label"><i data-lucide="flag" class="w-4 h-4"></i> Quest Objective</span>
-            <p class="text-xl sm:text-2xl font-bold leading-snug mt-1 text-slate-900 dark:text-slate-100" id="quest-objective">Help people and get rich: Looking for wonderfully odd people with stories.</p>
-            <p class="flex items-center gap-1.5 text-base font-mono font-bold text-indigo-600 dark:text-emerald-400 mt-3">
-              <i data-lucide="swords" class="w-5 h-5 shrink-0"></i> Challenge Accepted (in progress)
-            </p>
-            <p class="flex items-center gap-1.5 text-base font-mono font-bold text-purple-600 dark:text-purple-400 mt-1.5">
-              <i data-lucide="sparkles" class="w-5 h-5 shrink-0"></i> <span>Current status: <span id="quest-status">Irrationally optimistic</span></span>
-            </p>
-          </li>
-          <li class="quest-step">
-            <span class="quest-label"><i data-lucide="chevrons-right" class="w-4 h-4"></i> Up next</span>
-            <p class="text-lg font-bold text-slate-700 dark:text-slate-300 leading-snug mt-1" id="quest-next">Dive into AI safety research</p>
-          </li>
-        </ol>
+      <!-- Quest fork: cured → two main quests in parallel. SoT: /data/long-game.md "Quest Objective"; text below is fallback. -->
+      <div class="p-6 sm:p-8 border-2 border-slate-900 dark:border-slate-300 rounded-xl bg-white dark:bg-slate-800 game-shadow text-center">
+        <div class="flex flex-col sm:flex-row sm:justify-between items-start gap-x-4 gap-y-2 mb-8">
+          <span class="quest-label text-base whitespace-nowrap"><i data-lucide="flag" class="w-5 h-5"></i> Main Quest</span>
+          <div class="flex flex-col items-start sm:items-end gap-y-1.5 text-[13px] sm:text-base font-mono font-bold text-left">
+            <span class="flex items-center gap-1.5 text-indigo-600 dark:text-emerald-400"><i data-lucide="swords" class="w-5 h-5 shrink-0"></i> <span><span class="inline-block">Challenge Accepted</span> <span class="inline-block">(in progress)</span></span></span>
+            <span class="flex items-center gap-1.5 text-purple-600 dark:text-purple-400"><i data-lucide="sparkles" class="w-5 h-5 shrink-0"></i> <span>Current status: <span id="quest-status">Irrationally optimistic</span></span></span>
+          </div>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="quest-label"><i data-lucide="check" class="w-4 h-4"></i> Cured</span>
+          <p class="text-lg text-slate-500 dark:text-slate-400 leading-snug mt-1 mb-3" id="quest-past">Afflicted: Poisoned by tech isolation.</p>
+          <span class="quest-dot done" aria-hidden="true"></span>
+        </div>
+        <svg class="quest-fork" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 V14 C50 44 25 26 25 64"/><path d="M50 14 C50 44 75 26 75 64"/></svg>
+        <div class="grid grid-cols-2">
+          <div class="quest-main flex flex-col items-center px-2 sm:px-4">
+            <span class="quest-dot" aria-hidden="true"></span>
+            <p class="text-xl sm:text-2xl font-bold leading-snug mt-3 text-slate-900 dark:text-slate-100" id="quest-main-a">Looking for wonderfully odd people with stories</p>
+          </div>
+          <div class="quest-main flex flex-col items-center px-2 sm:px-4">
+            <span class="quest-dot" aria-hidden="true"></span>
+            <p class="text-xl sm:text-2xl font-bold leading-snug mt-3 text-slate-900 dark:text-slate-100" id="quest-main-b">Dive into AI safety research</p>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -383,39 +375,55 @@
       <h2 class="text-xl font-bold font-mono border-b-2 border-slate-900 dark:border-slate-300 pb-2 mb-6 flex items-center gap-2">
         <i data-lucide="compass" class="w-5 h-5 text-slate-500"></i>
         Side Quests
-        <span class="text-base font-sans font-medium text-slate-500 dark:text-slate-400 ml-2">— exploratory, no level pressure</span>
       </h2>
 
-      <div class="grid sm:grid-cols-3 gap-5">
-        <!-- YouTube -->
-        <a href="https://www.youtube.com/@MindLegalTalk" target="_blank" rel="noopener noreferrer" class="p-5 border-2 border-slate-900 dark:border-slate-300 rounded-xl bg-white dark:bg-slate-800 game-shadow game-shadow-hover transition-all flex flex-col items-center text-center group cursor-pointer">
-          <div class="p-3 bg-red-100 dark:bg-red-900/30 rounded-full mb-3 group-hover:scale-110 transition-transform">
-            <svg class="w-7 h-7 text-red-600 dark:text-red-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg>
-          </div>
-          <h3 class="font-bold text-base font-mono mb-1">YouTube</h3>
-          <p class="text-xl font-bold font-mono text-slate-900 dark:text-slate-100 mb-1" id="sq-youtube-num">124+</p>
-          <p class="text-xs font-mono text-slate-500 dark:text-slate-400" id="sq-youtube-sub">Mandarin for now — Eng channel TBD</p>
-          <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">@MindLegalTalk</p>
+      <!-- Text: SoT in /data/long-game.md → "Side Quests"; the text below is fallback. Icons and links are set here. -->
+      <div class="grid grid-cols-1 sm:grid-cols-6 gap-5">
+        <a href="/japanese/" data-quest="japanese" class="sm:col-span-2 p-5 rounded-xl bg-white dark:bg-slate-800 flex sm:flex-col items-center gap-4 sm:gap-3 sm:text-center border-2 border-slate-900 dark:border-slate-300 game-shadow game-shadow-hover transition-all group">
+          <span class="shrink-0 p-3 rounded-full bg-pink-100 dark:bg-pink-900/30 group-hover:scale-110 transition-transform"><i data-lucide="languages" class="w-7 h-7 text-pink-600 dark:text-pink-400"></i></span>
+          <span class="block sm:flex sm:flex-col sm:grow">
+            <span class="block text-xl font-bold leading-snug mt-0.5" data-f="title">Chat in Japanese</span>
+            <span class="block empty:hidden text-base text-slate-600 dark:text-slate-400 leading-snug mt-1.5" data-f="note"></span>
+            <span class="block mt-2 sm:mt-auto sm:pt-3 text-base font-bold text-indigo-600 dark:text-emerald-400"><span data-f="action">Practice together</span> →</span>
+          </span>
         </a>
-
-        <!-- Podcast -->
-        <a href="https://open.spotify.com/show/2W7ujlF7jaoocrA6A1gwQV?si=ca0b4294325d4158" target="_blank" rel="noopener noreferrer" class="p-5 border-2 border-slate-900 dark:border-slate-300 rounded-xl bg-white dark:bg-slate-800 game-shadow game-shadow-hover transition-all flex flex-col items-center text-center group cursor-pointer">
-          <div class="p-3 bg-indigo-100 dark:bg-indigo-900/30 rounded-full mb-3 group-hover:scale-110 transition-transform">
-            <i data-lucide="mic" class="w-7 h-7 text-indigo-600 dark:text-indigo-400"></i>
-          </div>
-          <h3 class="font-bold text-base font-mono mb-1">Podcast</h3>
-          <p class="text-sm font-mono text-indigo-600 dark:text-indigo-400 mb-1">Listen to pilot series →</p>
-          <p class="text-xs text-slate-400 dark:text-slate-500">Resume in H2 2026</p>
+        <a href="/communication/" data-quest="stage" class="sm:col-span-2 p-5 rounded-xl bg-white dark:bg-slate-800 flex sm:flex-col items-center gap-4 sm:gap-3 sm:text-center border-2 border-slate-900 dark:border-slate-300 game-shadow game-shadow-hover transition-all group">
+          <span class="shrink-0 p-3 rounded-full bg-amber-100 dark:bg-amber-900/30 group-hover:scale-110 transition-transform"><i data-lucide="mic" class="w-7 h-7 text-amber-600 dark:text-amber-400"></i></span>
+          <span class="block sm:flex sm:flex-col sm:grow">
+            <span class="block text-xl font-bold leading-snug mt-0.5" data-f="title">Hear me speak</span>
+            <span class="block empty:hidden text-base text-slate-600 dark:text-slate-400 leading-snug mt-1.5" data-f="note"></span>
+            <span class="block mt-2 sm:mt-auto sm:pt-3 text-base font-bold text-indigo-600 dark:text-emerald-400"><span data-f="action">See how it works</span> →</span>
+          </span>
         </a>
-
-        <!-- Japanese -->
-        <a href="/japanese/" target="_blank" rel="noopener noreferrer" class="p-5 border-2 border-slate-900 dark:border-slate-300 rounded-xl bg-white dark:bg-slate-800 game-shadow game-shadow-hover transition-all flex flex-col items-center text-center group cursor-pointer">
-          <div class="p-3 bg-pink-100 dark:bg-pink-900/30 rounded-full mb-3 group-hover:scale-110 transition-transform">
-            <i data-lucide="languages" class="w-7 h-7 text-pink-600 dark:text-pink-400"></i>
-          </div>
-          <h3 class="font-bold text-base font-mono mb-1">日本語</h3>
-          <p class="text-sm font-mono text-pink-600 dark:text-pink-400 mb-1">Looking for language buddies →</p>
+        <a href="mailto:hello@jasonjlai.net?subject=A%20city%20you%20would%20like" data-quest="travel" class="sm:col-span-2 p-5 rounded-xl bg-white dark:bg-slate-800 flex sm:flex-col items-center gap-4 sm:gap-3 sm:text-center border-2 border-slate-900 dark:border-slate-300 game-shadow game-shadow-hover transition-all group">
+          <span class="shrink-0 p-3 rounded-full bg-sky-100 dark:bg-sky-900/30 group-hover:scale-110 transition-transform"><i data-lucide="plane" class="w-7 h-7 text-sky-600 dark:text-sky-400"></i></span>
+          <span class="block sm:flex sm:flex-col sm:grow">
+            <span class="block text-xl font-bold leading-snug mt-0.5" data-f="title">Tell me about a city you love</span>
+            <span class="block empty:hidden text-base text-slate-600 dark:text-slate-400 leading-snug mt-1.5" data-f="note"></span>
+            <span class="block mt-2 sm:mt-auto sm:pt-3 text-base font-bold text-indigo-600 dark:text-emerald-400"><span data-f="action">Recommend a city</span> →</span>
+          </span>
         </a>
+        <div data-quest="muscle" class="sm:col-span-2 p-5 rounded-xl bg-white dark:bg-slate-800 flex sm:flex-col items-center gap-4 sm:gap-3 sm:text-center border-2 border-dashed border-slate-400 dark:border-slate-500">
+          <span class="shrink-0 p-3 rounded-full bg-red-100 dark:bg-red-900/30"><i data-lucide="dumbbell" class="w-7 h-7 text-red-600 dark:text-red-400"></i></span>
+          <span class="block">
+            <span class="block text-xl font-bold leading-snug mt-0.5" data-f="title">Let's do pull-ups</span>
+            <span class="block empty:hidden text-base text-slate-600 dark:text-slate-400 leading-snug mt-1.5" data-f="note">Goal: 60 in one session.</span>
+          </span>
+        </div>
+        <div data-quest="agent" class="sm:col-span-2 p-5 rounded-xl bg-white dark:bg-slate-800 flex sm:flex-col items-center gap-4 sm:gap-3 sm:text-center border-2 border-dashed border-slate-400 dark:border-slate-500">
+          <span class="shrink-0 p-3 rounded-full bg-violet-100 dark:bg-violet-900/30"><i data-lucide="bot" class="w-7 h-7 text-violet-600 dark:text-violet-400"></i></span>
+          <span class="block">
+            <span class="block text-xl font-bold leading-snug mt-0.5" data-f="title">Designing open-weight AI agents</span>
+            <span class="block empty:hidden text-base text-slate-600 dark:text-slate-400 leading-snug mt-1.5" data-f="note">Learning by building. This one is just a record.</span>
+          </span>
+        </div>
+        <div data-quest="music" class="sm:col-span-2 p-5 rounded-xl bg-white dark:bg-slate-800 flex sm:flex-col items-center gap-4 sm:gap-3 sm:text-center border-2 border-dashed border-slate-400 dark:border-slate-500">
+          <span class="shrink-0 p-3 rounded-full bg-emerald-100 dark:bg-emerald-900/30"><i data-lucide="music" class="w-7 h-7 text-emerald-600 dark:text-emerald-400"></i></span>
+          <span class="block">
+            <span class="block text-xl font-bold leading-snug mt-0.5" data-f="title">Within the Strings</span>
+            <span class="block empty:hidden text-base text-slate-600 dark:text-slate-400 leading-snug mt-1.5" data-f="note">Beyond language: a record of growing an ear for music.</span>
+          </span>
+        </div>
       </div>
     </section>
 
@@ -667,7 +675,7 @@
 
     // ───────────────────────────────────────────────
     // Long Game data loader
-    // SoT: /data/long-game.md (Quest Objective, Side Quest, PIF12)
+    // SoT: /data/long-game.md (Quest Objective, Side Quests, PIF12)
     // The archived Three Roles cards are static HTML and are not loaded from here.
     // ───────────────────────────────────────────────
     (async function() {
@@ -711,22 +719,26 @@
 
       // ── Quest Objective header card (SoT: /data/long-game.md → "Quest Objective")
       const qo = kv(data['Quest Objective'] || []);
-      // Keep each phrase after a full-width colon or comma on one line, so Chinese text does not break mid-word.
-      const setPhrases = (id, text) => {
-        if (!$(id) || !text) return;
-        $(id).replaceChildren(...text.split(/(?<=[：，])/).map(part => {
+      // Keep each phrase on one line, so Chinese text does not break mid-word.
+      // A phrase ends after a full-width colon or comma, or at a "/" (the "/" is not shown).
+      const fillPhrases = (el, text) => {
+        if (!el || !text) return;
+        el.replaceChildren(...text.split(/(?<=[：，])|\//).flatMap(part => {
           const span = document.createElement('span');
           span.className = 'inline-block';
-          span.textContent = part;
-          return span;
+          span.textContent = part.trim();
+          return [span, part.endsWith(' ') ? ' ' : ''];
         }));
       };
-      ['past', 'objective', 'status', 'next'].forEach(k => setPhrases('quest-' + k, qo[k + '_' + LANG]));
+      ['past', 'main-a', 'main-b', 'status'].forEach(k => fillPhrases($('quest-' + k), qo[k + '_' + LANG]));
 
-      // ── Side Quest — YouTube
-      const sq = kv(data['Side Quest — YouTube'] || []);
-      if ($('sq-youtube-num')) $('sq-youtube-num').textContent = sq.number || '';
-      if ($('sq-youtube-sub')) $('sq-youtube-sub').textContent = sq['subtitle_' + LANG] || '';
+      // ── Side Quests: fill the text of each card (icons and links stay in the HTML)
+      (data['Side Quests'] || []).forEach(q => {
+        const card = document.querySelector(`[data-quest="${q.key}"]`);
+        if (!card) return;
+        ['title', 'note', 'action'].forEach(f =>
+          fillPhrases(card.querySelector(`[data-f="${f}"]`), q[f + '_' + LANG]));
+      });
 
       // ── PIF12 header + milestones
       const ph = kv(data['PIF12 header'] || []);

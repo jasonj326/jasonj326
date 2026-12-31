@@ -6,7 +6,7 @@
   <title>Now - Jason J. Lai</title>
 
   <!-- 社群軟體分享預覽縮圖 (Open Graph) -->
-  <meta name="description" content="A snapshot of what Jason is focused on right now — currently doing, reading, and watching. Updated as needed; current period 2026 H1.">
+  <meta name="description" content="A snapshot of what Jason is focused on right now — currently doing, reading, and watching. Updated as needed; current period 2027 H1.">
   <meta property="og:title" content="Now - Jason J. Lai">
   <meta property="og:description" content="A snapshot of what Jason is focused on right now.">
   <meta property="og:image" content="https://jasonjlai.net/og-cover.jpeg">
@@ -116,6 +116,19 @@
       color: rgb(110 231 183);
       background: rgb(6 78 59 / 0.5);
     }
+    .watching-tag {
+      display: inline-block;
+      font-family: ui-monospace, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: rgb(146 64 14);
+      background: rgb(254 243 199);
+      padding: 0.05rem 0.45rem;
+      border-radius: 9999px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+    .dark .watching-tag { color: rgb(252 211 77); background: rgb(120 53 15 / 0.5); }
     .dropped-tag {
       display: inline-block;
       font-family: ui-monospace, monospace;
@@ -187,9 +200,9 @@
     <!-- 頁首 Header -->
     <header class="mb-8">
       <h1 class="text-4xl md:text-5xl font-bold font-mono tracking-tight mb-3">Now</h1>
-      <!-- Last update auto-pulled via GitHub API (last commit of this file). -->
+      <!-- Set this date by hand when the content changes. It does not follow commits. -->
       <p class="text-base font-mono text-slate-500 dark:text-slate-400 mb-2">
-        Last update: <span id="last-update">…</span> · APAC
+        Last update: <time datetime="2026-12-31">2026-12-31</time> · APAC
       </p>
       <a href="/qualia/" class="inline-flex items-center gap-2 text-lg font-mono text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors">
         <i data-lucide="cpu" class="w-5 h-5"></i> Explore this site with Lia
@@ -203,13 +216,13 @@
     <!-- Intro · how to connect / follow                 -->
     <!-- ============================================== -->
     <section class="mb-16 space-y-4">
-      <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+      <p class="text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
+        For the first half of 2027, I'm focused on AI safety research with <a href="https://bluedot.org/" target="_blank" rel="noopener" class="inline-link">BlueDot</a>, and on making Japanese feel like drinking water every day: important, yet effortless.
+      </p>
+      <p class="text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
         Group up with me if you have a story to tell or are facing a challenge. Check out my <a href="/about/" class="inline-link">About page</a> to see what I can offer, my <a href="/PIF12/" class="inline-link">PIF12</a> project, or <a href="/japanese/" class="inline-link">Japanese language exchange partners</a>.
       </p>
-      <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-        I have a <a href="https://www.youtube.com/@MindLegalTalk/streams" target="_blank" rel="noopener" class="inline-link">Chinese daily livestream diary</a> which has been running for 124+ days. So take a look at what I'm thinking and how I practice my orality every day. I recommend you pick 5-fold episodes first, which debrief my past five days and usually are more structured and organized.
-      </p>
-      <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+      <p class="text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
         If you prefer reading, my <a href="/3pwriting/" class="inline-link">3P writing</a> is a good start: writings on partnership, playbook, and playground. Less polished writing is at the <a href="/seeds/" class="inline-link">seed wall</a>.
       </p>
     </section>
@@ -227,6 +240,7 @@
         <ul class="space-y-4">
           <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
             <span class="font-bold font-mono text-base text-slate-900 dark:text-slate-100">張忠謀自傳</span>
+            <span class="completed-tag">✓ done</span>
             <p class="text-base text-slate-500 dark:text-slate-400 mt-0.5">張忠謀 (Morris Chang)</p>
           </li>
           <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
@@ -235,6 +249,7 @@
           </li>
           <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
             <a href="https://www.amazon.com/Joy-x-Guided-Tour-Math-Infinity/dp/0544105850" target="_blank" rel="noopener" class="inline-link inline-link-plain font-bold font-mono text-base text-slate-900 dark:text-slate-100">The Joy of x</a>
+            <span class="completed-tag">✓ done</span>
             <p class="text-base text-slate-500 dark:text-slate-400 mt-0.5">Steven Strogatz</p>
           </li>
           <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
@@ -260,6 +275,24 @@
       <div>
         <h3 class="text-sm font-bold font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">TV Shows &amp; Movies</h3>
         <ul class="space-y-5">
+          <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
+            <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
+              <a href="https://en.wikipedia.org/wiki/Chainsaw_Man" target="_blank" rel="noopener" class="inline-link inline-link-plain">Chainsaw Man</a>
+              <span class="watching-tag">Watching</span>
+            </div>
+          </li>
+          <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
+            <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
+              <a href="https://en.wikipedia.org/wiki/Matlock_(2024_TV_series)" target="_blank" rel="noopener" class="inline-link inline-link-plain">Matlock</a>
+              <span class="watching-tag">Watching</span>
+            </div>
+          </li>
+          <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
+            <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
+              <a href="https://zh.wikipedia.org/wiki/%E9%9B%99%E5%9B%8D_(2026%E5%B9%B4%E9%9B%BB%E5%BD%B1)" target="_blank" rel="noopener" class="inline-link inline-link-plain">Double Happiness 雙囍</a>
+              <span class="completed-tag">✓ done</span>
+            </div>
+          </li>
           <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
             <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
               <a href="https://en.wikipedia.org/wiki/Toy_Story_5" target="_blank" rel="noopener" class="inline-link inline-link-plain">Toy Story 5</a>
@@ -391,19 +424,6 @@
     }
 
     initTheme();
-
-    // Auto-fill Last-Update from GitHub API (last commit date of this file).
-    // Picks up real edits to this HTML, not site-wide redeploys.
-    const filePath = window.location.pathname.replace(/^\//, '').replace(/\/$/, '/index.html');
-    fetch(`https://api.github.com/repos/jasonj326/jasonj326/commits?path=${encodeURIComponent(filePath)}&per_page=1`)
-      .then(r => r.ok ? r.json() : null)
-      .then(commits => {
-        const el = document.getElementById('last-update');
-        if (commits && commits[0] && el) {
-          el.textContent = commits[0].commit.committer.date.slice(0, 10); // YYYY-MM-DD (UTC)
-        }
-      })
-      .catch(() => { /* leave the … */ });
   </script>
 <script src="/assets/fab-subscribe.js" defer></script>
 </body>

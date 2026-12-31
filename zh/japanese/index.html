@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>副本任務 #1：日語學習 | 日本語学習 - 賴建順</title>
+    <title>學日文 | 日本語学習 - 賴建順</title>
 
     <!-- Open Graph for sharing -->
-    <meta name="description" content="副本任務 #1：2026 日語學習目標與語言交換。">
-    <meta property="og:title" content="副本任務 #1：日語學習">
-    <meta property="og:description" content="副本任務 #1：2026 日語學習目標與語言交換。">
+    <meta name="description" content="一頁式紀錄 2027 年學日文的過程。">
+    <meta property="og:title" content="學日文">
+    <meta property="og:description" content="一頁式紀錄 2027 年學日文的過程。">
     <meta property="og:image" content="https://jasonjlai.net/og-cover.jpeg">
     <meta property="og:url" content="https://jasonjlai.net/zh/japanese/">
     <meta property="og:type" content="website">
@@ -35,10 +35,18 @@
     
     <style>
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* Minimal log: a date, one line, a hairline */
+        .log-row { padding: 1.5rem 0; border-top: 1px solid rgb(203 213 225); font-size: 1.125rem; line-height: 1.6; }
+        .dark .log-row { border-top-color: rgb(51 65 85); }
+        .log-date { display: inline-block; margin-right: 0.75rem; font-variant-numeric: tabular-nums; }
+        .log-row > summary { position: relative; padding-right: 2.25rem; cursor: pointer; list-style: none; }
+        .log-row > summary::-webkit-details-marker { display: none; }
+        .log-row > summary::after { content: ''; position: absolute; right: 0.4rem; top: 0.5em; width: 0.5em; height: 0.5em; border: solid rgb(148 163 184); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+        .log-row[open] > summary::after { top: 0.75em; transform: rotate(-135deg); }
+        .log-notes { list-style: disc; margin: 0.75rem 0 0; padding-left: 1.5rem; font-weight: 400; }
+        /* Original 2026 cards, inside the archive */
         .game-shadow { box-shadow: 4px 4px 0 0 rgba(15, 23, 42, 1); }
         .dark .game-shadow { box-shadow: 4px 4px 0 0 rgba(203, 213, 225, 1); }
-        .game-shadow-hover:hover { box-shadow: 6px 6px 0 0 rgba(15, 23, 42, 1); transform: translateY(-2px); }
-        .dark .game-shadow-hover:hover { box-shadow: 6px 6px 0 0 rgba(203, 213, 225, 1); }
     </style>
     <link rel="stylesheet" href="/assets/fab-subscribe.css">
 </head>
@@ -109,28 +117,24 @@
     </nav>
 
     <!-- Main Content -->
-    <main class="max-w-3xl mx-auto px-6 py-12 animate-[fadeIn_0.5s_ease-out]">
-        
-        <!-- Header -->
-        <div class="mb-12">
-            <div class="inline-block px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-pink-700 bg-pink-100 dark:text-pink-900 dark:bg-pink-400 border-2 border-pink-900 dark:border-pink-400 rounded-full mb-4">
-                進行中的副本任務
-            </div>
-            <h1 class="text-4xl md:text-5xl font-extrabold font-mono tracking-tight mb-4 flex items-center gap-3">
-                <i data-lucide="languages" class="w-10 h-10 text-pink-600 dark:text-pink-400"></i>
-                副本任務 #1
-            </h1>
-            <h2 class="text-2xl text-slate-600 dark:text-slate-400 font-bold mb-6 font-mono">
-                Japanese Learning <span class="text-pink-600 dark:text-pink-400 ml-2">日本語学習</span>
-            </h2>
-            <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                紀錄我 2026 學日語的旅程。 <br class="hidden sm:block"/>
-                <span class="text-sm opacity-80 mt-1 inline-block">2026年の日本語学習の旅を記録しています。</span>
-            </p>
+    <main class="max-w-2xl mx-auto px-6 py-16 animate-[fadeIn_0.5s_ease-out]">
+
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-6">學日文</h1>
+        <div class="text-lg leading-relaxed space-y-3 mb-10">
+            <p>一頁式紀錄 2027 年學日文的過程，最新的在最上面。</p>
+            <p>一起學日語，或邀請我語言交換！寫信到 <a href="mailto:projects@jasonjlai.net" class="underline underline-offset-4 decoration-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400">projects@jasonjlai.net</a></p>
+            <p lang="ja">一緒に日本語を勉強しませんか？言語交換も大歓迎です！</p>
         </div>
 
-        <!-- Section 1: 2026 Goal -->
-        <section class="mb-16">
+        <!-- Entries: SoT in /data/japanese.md; the row below is fallback. -->
+        <div id="log">
+            <div class="log-row font-bold"><time class="log-date" datetime="2026-12-23">2026-12-23</time>重新開始學日文</div>
+        </div>
+
+        <!-- 2026: archived. The note is on the row; the original 2026 content opens on click (static, the exam countdown ended at 0). -->
+        <details class="log-row">
+            <summary class="text-slate-500 dark:text-slate-400"><span class="log-date font-bold">2026</span><span class="text-sm font-mono px-2 py-0.5 mr-3 rounded border border-slate-400">archived</span><span class="inline-block">低估學習新語言的心理挫折，再接再厲</span></summary>
+            <div class="text-base mt-8">
             <h2 class="text-2xl font-bold font-mono border-b-2 border-slate-900 dark:border-slate-300 pb-2 mb-6 flex items-center gap-2">
                 <i data-lucide="flag" class="w-6 h-6 text-amber-500"></i> 2026 目標與路徑
             </h2>
@@ -145,7 +149,7 @@
                         <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">2026-12-06 週日下午 · 台灣 LTTC <span class="opacity-70 ml-1">JLPT N3 に合格する</span></div>
                     </div>
                     <div class="text-center sm:text-right shrink-0">
-                        <div class="font-mono font-extrabold text-5xl text-amber-600 dark:text-amber-400 leading-none" id="jlpt-countdown">—</div>
+                        <div class="font-mono font-extrabold text-5xl text-amber-600 dark:text-amber-400 leading-none">0</div>
                         <div class="font-mono text-xs uppercase tracking-wider text-slate-500 mt-1">距考試天數</div>
                     </div>
                 </div>
@@ -338,32 +342,8 @@
                 </div>
 
             </div>
-        </section>
-
-        <!-- Section 2: Invite -->
-        <section>
-            <div class="mt-8 p-8 sm:p-10 rounded-2xl bg-pink-50 dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-300 shadow-[8px_8px_0_0_rgba(15,23,42,1)] dark:shadow-[8px_8px_0_0_rgba(203,213,225,1)] text-center relative overflow-hidden group">
-                <div class="absolute -right-8 -top-8 opacity-[0.03] dark:opacity-[0.05] group-hover:scale-110 group-hover:rotate-12 transition-transform duration-700 pointer-events-none">
-                    <i data-lucide="message-circle" class="w-64 h-64 text-slate-900 dark:text-white"></i>
-                </div>
-                
-                <div class="relative z-10">
-                    <h2 class="text-3xl font-bold font-mono mb-4 flex justify-center items-center gap-3">
-                        <i data-lucide="sparkles" class="w-8 h-8 text-amber-500"></i> 加入這場副本
-                    </h2>
-                    <p class="text-lg text-slate-700 dark:text-slate-300 mb-2 font-bold">
-                        一起學日語，或邀請我語言交換！
-                    </p>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-8 max-w-xl mx-auto font-medium">
-                        一緒に日本語を勉強しませんか？言語交換も大歓迎です！
-                    </p>
-                    <a href="mailto:projects@jasonjlai.net" class="inline-flex items-center gap-3 px-8 py-4 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold font-mono text-lg rounded-xl border-2 border-slate-900 dark:border-slate-100 hover:-translate-y-1 hover:shadow-[4px_4px_0_0_rgba(15,23,42,0.5)] dark:hover:shadow-[4px_4px_0_0_rgba(203,213,225,0.5)] transition-all">
-                        <i data-lucide="mail" class="w-5 h-5"></i> Email: projects@jasonjlai.net
-                    </a>
-                </div>
             </div>
-        </section>
-            <!-- Subscribe / Newsletter (素雅版 - 移至 Writing on 3P 下方) -->
+        </details>
 
     </main>
 
@@ -378,13 +358,31 @@
     <script>
         document.getElementById('current-year').textContent = new Date().getFullYear();
 
-        // JLPT N3 考試倒數 — 純日期運算，免維護
-        (function () {
-            const el = document.getElementById('jlpt-countdown');
-            if (!el) return;
-            const exam = new Date('2026-12-06T00:00:00+08:00');
-            const days = Math.max(0, Math.ceil((exam - new Date()) / 86400000));
-            el.textContent = days.toLocaleString();
+        // Log entries. SoT: /data/japanese.md (newest first is sorted here, so order in the file does not matter).
+        (async function () {
+            const LANG = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
+            let text;
+            try {
+                const res = await fetch('/data/japanese.md');
+                if (!res.ok) return; // keep the HTML fallback
+                text = await res.text();
+            } catch (e) { return; }
+            const entries = text.split(/^## /m).slice(1).map(block => {
+                const [date, ...lines] = block.split('\n').map(l => l.trim());
+                const en = { title: (lines.find(l => l.startsWith('en:')) || '').slice(3).trim(), notes: lines.filter(l => l.startsWith('en- ')).map(l => l.slice(4).trim()) };
+                const [title, ...notes] = lines.filter(l => l && !/^en(:|- )/.test(l)).map(l => l.replace(/^- /, ''));
+                return { date, title: LANG === 'en' && en.title || title, notes: LANG === 'en' && en.notes.length ? en.notes : notes };
+            }).filter(e => /^\d{4}-\d{2}-\d{2}$/.test(e.date) && e.title).sort((a, b) => b.date.localeCompare(a.date));
+            if (!entries.length) return;
+            document.getElementById('log').replaceChildren(...entries.map(e => {
+                const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; return n; };
+                const row = el(e.notes.length ? 'details' : 'div', 'log-row font-bold');
+                const head = e.notes.length ? row.appendChild(el('summary')) : row;
+                const time = el('time', 'log-date', e.date); time.dateTime = e.date;
+                head.append(time, e.title);
+                if (e.notes.length) { const ul = row.appendChild(el('ul', 'log-notes')); e.notes.forEach(n => ul.appendChild(el('li', '', n))); }
+                return row;
+            }));
         })();
 
         lucide.createIcons();

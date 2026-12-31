@@ -7,18 +7,19 @@
 
 ## Quest Objective
 
-> Header card, three steps: `past` (done) → `objective` + `status` (in progress) → `next`. Edit the value cells; each page (EN/zh) picks its language. The step labels (`Cured`, `Challenge Accepted`, `Up next`) are fixed in the HTML.
+> Header card, an inverted Y: `past` (done) splits into two parallel main quests, `main-a` and `main-b`. `status` is at the top right of the card. Edit the value cells; each page (EN/zh) picks its language. The labels (`Cured`, `Main Quest`, `Challenge Accepted`) are fixed in the HTML.
+> A `/` in a value marks where the line may break on a phone. The page does not show the `/`.
 
-| key          | value                                                                      |
-| ------------ | -------------------------------------------------------------------------- |
-| past_en      | Afflicted: Poisoned by tech isolation. |
-| past_zh      | 狀態異常：被科技孤立所毒。 |
-| objective_en | Help people and get rich: Looking for wonderfully odd people with stories. |
-| objective_zh | 助人、變富足：找奇特有故事的靈魂                                                            |
-| status_en    | Irrationally optimistic                                                    |
-| status_zh    | 非理性樂觀者                                                                     |
-| next_en      | Dive into AI safety research |
-| next_zh      | 投入 AI 安全研究 |
+| key       | value                                           |
+| --------- | ----------------------------------------------- |
+| past_en   | Afflicted: Poisoned by tech isolation.          |
+| past_zh   | 狀態異常：被科技孤立所毒。                      |
+| main-a_en | Looking for wonderfully odd people with stories |
+| main-a_zh | 找奇特/有故事的靈魂                             |
+| main-b_en | Dive into AI safety research                    |
+| main-b_zh | 投入 /AI 安全研究                               |
+| status_en | Irrationally optimistic                         |
+| status_zh | 非理性樂觀者                                    |
 
 ## Wayfarer axes
 
@@ -47,13 +48,18 @@ note:
 | diaryLivestream   | 124   |
 | specialLivestream | 1     |
 note: speakings include TEM, BLF Academy, TCE (negotiation, storytelling, lawyering, AI network), Waki (Sidechat + onsite chat = 1)
-## Side Quest — YouTube
+## Side Quests
 
-| key         | value                              |
-| ----------- | ---------------------------------- |
-| number      | 124+                               |
-| subtitle_en | Mandarin for now — Eng channel TBD |
-| subtitle_zh | 日記直播 124+                          |
+> Six cards. Edit the text cells here; the icons, links and order are set in both HTML pages. An empty `note` shows nothing. `muscle`, `agent` and `music` have no link and no `action`. A `/` marks where a line may break, as in "Quest Objective".
+
+| key | title_zh | note_zh | action_zh | title_en | note_en | action_en |
+| --- | --- | --- | --- | --- | --- | --- |
+| japanese | 聊日語 |  | 一起練 | Chat in Japanese |  | Practice together |
+| stage | 聽我說 |  | 看合作方式 | Hear me speak |  | See how it works |
+| travel | 聊聊你/喜歡的城市 |  | 推薦一座城市 | Tell me about a city you love |  | Recommend a city |
+| muscle | 一起拉引體向上 | 目標 60 下。 |  | Let's do pull-ups | Goal: 60 in one session. |  |
+| agent | 設計開放權重的 /AI agent | 邊學邊做，純記錄。 |  | Designing open-weight AI agents | Learning by building. This one is just a record. |  |
+| music | 弦內之音 | 超出語言之外，培養音樂美感/的紀錄。 |  | Within the Strings | Beyond language: a record of growing an ear for music. |  |
 
 ## PIF12 header
 
