@@ -83,70 +83,9 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
-        /* === Flip Card avatar (parity with /long-game/communication/) === */
-        .flip-card {
-            perspective: 800px;
-            width: 140px;
-            height: 140px;
-        }
-        @media (min-width: 640px) {
-            .flip-card {
-                width: 170px;
-                height: 170px;
-            }
-        }
-        .flip-card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            transform-style: preserve-3d;
-        }
-        @media (hover: hover) {
-            .flip-card:hover .flip-card-inner {
-                transform: rotateY(180deg);
-            }
-        }
-        .flip-card.is-flipped .flip-card-inner {
-            transform: rotateY(180deg);
-        }
-        .flip-card-front,
-        .flip-card-back {
-            position: absolute;
-            inset: 0;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            border-radius: 9999px;
-            overflow: hidden;
-        }
-        .flip-card-front { z-index: 2; }
-        .flip-card-front img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .flip-card-back {
-            transform: rotateY(180deg);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            text-align: center;
-            padding: 16px;
-        }
-        .flip-card-ring {
-            border-radius: 9999px;
-            padding: 4px;
-            background: conic-gradient(from 0deg, #6366f1, #8b5cf6, #a78bfa, #6366f1);
-        }
-        .dark .flip-card-ring {
-            background: conic-gradient(from 0deg, #34d399, #6ee7b7, #a7f3d0, #34d399);
-        }
     </style>
     <link rel="stylesheet" href="/assets/fab-subscribe.css">
-    <link rel="stylesheet" href="/assets/home.css">
+    <link rel="stylesheet" href="/assets/home.css?v=2">
 </head>
 
 <body class="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-300 selection:bg-indigo-200 dark:selection:bg-emerald-900">
@@ -217,22 +156,22 @@
     </nav>
 
     <!-- Home -->
-    <main class="max-w-4xl mx-auto px-6 py-16 animate-[fadeIn_0.5s_ease-out]">
+    <main class="max-w-4xl mx-auto px-6 pt-10 pb-16 sm:pt-16 animate-[fadeIn_0.5s_ease-out]">
 
         <!-- 1. Hero -->
         <header class="mb-16">
-            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
+            <div class="hero">
 
                 <!-- 🎴 Flip-card avatar (hover desktop / tap mobile) -->
-                <div class="flip-card shrink-0">
-                    <div class="flip-card-ring w-full h-full">
+                <div class="flip-card">
+                    <div class="flip-card-ring">
                         <div class="flip-card-inner">
                             <div class="flip-card-front">
                                 <img src="/headshot-2.jpg" alt="Jason J. Lai speaking at the Ethereum Institutional Summit in Tokyo"
                                      onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-indigo-500 to-purple-600 dark:from-emerald-500 dark:to-teal-600 flex items-center justify-center\'><span class=\'text-white text-5xl font-bold font-mono select-none\'>JL</span></div>'"
                                 />
                             </div>
-                            <div class="flip-card-back p-0">
+                            <div class="flip-card-back">
                                 <img src="/headshot-1.jpg" alt="Jason J. Lai drawn as a wizard"
                                      class="w-full h-full object-cover"
                                      onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-indigo-600 to-purple-700 dark:from-emerald-600 dark:to-teal-700 flex items-center justify-center text-white\'><span class=\'text-sm font-bold font-mono leading-snug text-center px-4\'>Law × Tech<br>× Human Nature</span></div>'"
@@ -242,24 +181,18 @@
                     </div>
                 </div>
 
-                <!-- Title + tagline + Lia link -->
-                <div class="text-center sm:text-left">
-                    <h1 class="text-4xl font-bold font-mono tracking-tight mb-3">Jason J. Lai</h1>
-                    <p class="text-2xl font-mono font-bold text-indigo-600 dark:text-emerald-400 leading-snug mb-4">Legal Builder</p>
-                    <ul class="flex flex-wrap justify-center sm:justify-start gap-2 mb-6" aria-label="Focus areas">
+                <!-- Name, role, focus areas, actions -->
+                <div class="w-full min-w-0">
+                    <h1 class="hero-name">Jason J. Lai</h1>
+                    <p class="hero-role">Legal Builder</p>
+                    <ul class="hero-chips" aria-label="Focus areas">
                         <li class="hero-chip">Ventures</li>
                         <li class="hero-chip">AI safety</li>
                     </ul>
-                    <div class="flex flex-wrap justify-center sm:justify-start items-center gap-3">
-                        <a href="/3pwriting/readme.html" class="hero-cta hero-cta-primary">
-                            <i data-lucide="handshake" class="w-5 h-5"></i> Work with me
-                        </a>
-                        <a href="/qualia/" class="hero-cta">
-                            <i data-lucide="cpu" class="w-5 h-5"></i> Ask Lia
-                        </a>
-                        <a href="/about/" class="hero-cta">
-                            <i data-lucide="user" class="w-5 h-5"></i> About me
-                        </a>
+                    <div class="hero-ctas">
+                        <a href="/3pwriting/readme.html" class="hero-cta hero-cta-primary"><i data-lucide="handshake"></i> Work with me</a>
+                        <a href="/qualia/" class="hero-cta"><i data-lucide="cpu"></i> Ask Lia</a>
+                        <a href="/about/" class="hero-cta hero-cta-ghost"><i data-lucide="user"></i> About me</a>
                     </div>
                 </div>
             </div>

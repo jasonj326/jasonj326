@@ -1,28 +1,105 @@
-/* Homepage (EN + ZH): hero focus chips, call-to-action buttons, Shipped catalog cards.
+/* Homepage (EN + ZH): hero, Shipped catalog cards.
    Shared by /index.html and /zh/index.html so both languages stay identical. */
 
-/* === Hero: focus chips, call-to-action buttons === */
+/* === Hero ===
+   Reading order: name, role, primary button. Everything else stays quiet.
+   Mobile first (390px); the row layout starts at 640px. Spacing uses 4px steps. */
+.hero {
+    display: flex; flex-direction: column; align-items: center; gap: 24px;
+    text-align: center;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+}
+.hero-name {
+    font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem); font-weight: 700;
+    line-height: 1.2; letter-spacing: -.012em; word-spacing: .06em;
+}
+.hero-name-zh {
+    display: block; margin-top: 4px;
+    font-size: clamp(1.1875rem, 1.05rem + .55vw, 1.5rem); font-weight: 500;
+    line-height: 1.4; letter-spacing: .04em; color: #475569;
+}
+.dark .hero-name-zh { color: #94a3b8; }
+.hero-role {
+    margin-top: 16px;
+    font-size: clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight: 600; line-height: 1.4;
+    color: #4f46e5;
+}
+.dark .hero-role { color: #34d399; }
+.hero-intro {
+    margin-top: 12px;
+    font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); line-height: 1.75;
+    color: #334155;
+}
+.dark .hero-intro { color: #cbd5e1; }
+
+/* Focus areas: labels, not buttons */
+.hero-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 20px; }
 .hero-chip {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-weight: 700; font-size: 15px; line-height: 1;
-    padding: 7px 12px; border-radius: 9999px;
-    border: 2px solid #0f172a; background: #fff; color: #0f172a;
+    font-weight: 500; font-size: 14px; line-height: 16px;
+    padding: 6px 12px; border-radius: 9999px;
+    background: rgba(15,23,42,.06); color: #475569;
 }
-.dark .hero-chip { border-color: #cbd5e1; background: #1e293b; color: #e2e8f0; }
+.dark .hero-chip { background: rgba(148,163,184,.13); color: #cbd5e1; }
+
+/* Buttons: solid = first choice, outlined = second, faint outline = third */
+.hero-ctas {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    width: 100%; max-width: 400px; margin: 28px auto 0;
+}
 .hero-cta {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-weight: 700; font-size: 18px;
-    padding: 10px 18px; border-radius: 12px;
-    border: 2px solid #0f172a; background: #fff; color: #0f172a;
-    box-shadow: 4px 4px 0 0 rgba(15,23,42,1);
-    transition: transform .15s, box-shadow .15s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 50px; padding: 0 20px; border-radius: 12px;
+    font-weight: 600; font-size: 17px; white-space: nowrap;
+    border: 1px solid #94a3b8; background: #fff; color: #0f172a;
+    transition: background-color .15s, border-color .15s, color .15s;
 }
-.hero-cta:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 0 rgba(15,23,42,1); }
-.hero-cta-primary { background: #4f46e5; border-color: #0f172a; color: #fff; }
-.dark .hero-cta { border-color: #cbd5e1; background: #1e293b; color: #e2e8f0; box-shadow: 4px 4px 0 0 rgba(203,213,225,1); }
-.dark .hero-cta:hover { box-shadow: 5px 5px 0 0 rgba(203,213,225,1); }
-.dark .hero-cta-primary { background: #34d399; color: #022c22; }
+.hero-cta svg { width: 20px; height: 20px; stroke-width: 1.75; flex-shrink: 0; }
+.hero-cta:hover { background: #f1f5f9; border-color: #64748b; }
+.hero-cta:active { background: #e2e8f0; }
+.hero-cta:focus-visible { outline: 2px solid #4f46e5; outline-offset: 3px; }
+.dark .hero-cta { border-color: #475569; background: #1e293b; color: #f1f5f9; }
+.dark .hero-cta:hover { background: #273449; border-color: #64748b; }
+.dark .hero-cta:active { background: #334155; }
+.dark .hero-cta:focus-visible { outline-color: #6ee7b7; }
+
+.hero-cta-primary { grid-column: 1 / -1; border-color: transparent; background: #4f46e5; color: #fff; }
+.hero-cta-primary:hover { background: #4338ca; border-color: transparent; }
+.hero-cta-primary:active { background: #3730a3; }
+.dark .hero-cta-primary { border-color: transparent; background: #34d399; color: #022c22; }
+.dark .hero-cta-primary:hover { background: #6ee7b7; border-color: transparent; }
+.dark .hero-cta-primary:active { background: #10b981; }
+
+.hero-cta-ghost { background: transparent; border-color: #cbd5e1; color: #334155; }
+.dark .hero-cta-ghost { background: transparent; border-color: #334155; color: #cbd5e1; }
+
+/* Photo: turns over to the wizard drawing on hover, or on tap */
+.flip-card { perspective: 800px; width: 112px; height: 112px; flex-shrink: 0; }
+.flip-card-ring { width: 100%; height: 100%; padding: 2px; border-radius: 9999px; background: #a5b4fc; }
+.dark .flip-card-ring { background: #4d8f7b; }
+.flip-card-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform .6s cubic-bezier(.4,0,.2,1); transform-style: preserve-3d;
+}
+.flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+@media (hover: hover) { .flip-card:hover .flip-card-inner { transform: rotateY(180deg); } }
+.flip-card-front, .flip-card-back {
+    position: absolute; inset: 0; overflow: hidden; border-radius: 9999px;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.flip-card-front { z-index: 2; }
+.flip-card-back { transform: rotateY(180deg); }
+.flip-card img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (min-width: 640px) {
+    .hero { flex-direction: row; gap: 40px; text-align: left; }
+    .flip-card { width: 152px; height: 152px; }
+    .hero-name-zh { display: inline-block; margin: 0 0 0 8px; }
+    .hero-role { margin-top: 8px; }
+    .hero-chips { justify-content: flex-start; margin-top: 16px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; max-width: none; margin-top: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .flip-card-inner, .hero-cta { transition: none; } }
 
 /* === Shipped catalog cards (game "loot" look) === */
 .loot-card {
