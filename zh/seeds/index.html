@@ -969,7 +969,7 @@
     }
 
     async function copyPermalink(seedId) {
-      const url = `${location.origin}/seeds/#${seedId}`;
+      const url = `${location.origin}/zh/seeds/#${seedId}`;
       try {
         await navigator.clipboard.writeText(url);
         showToast('Link copied');
