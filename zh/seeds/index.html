@@ -26,7 +26,6 @@
 
   <style>
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes pulse-soft { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
 
     /* Inline link styling matches site */
     main a.inline-link { color: rgb(99 102 241); text-decoration: underline; text-decoration-color: rgb(99 102 241 / 0.45); text-underline-offset: 3px; transition: color 0.15s; }
@@ -160,12 +159,15 @@
     .flag-indicator { font-size: 10px; opacity: 0.55; letter-spacing: 0.05em; }
     .flag-indicator:hover { opacity: 1; }
 
-    /* Permalink highlight (when seed arrived via #hash) */
-    @keyframes seed-flash {
-      0%   { background: rgb(94 234 212 / 0.18); border-color: rgb(94 234 212); }
-      100% { background: transparent; border-color: var(--orig-border); }
-    }
-    .seed-highlight { animation: seed-flash 2.5s ease-out; }
+    /* Focus mode: a #seed-id link renders that seed FIRST on the page instead of
+       scrolling to it, so late images / fonts / iframes cannot move it. */
+    #focus-bar { display: none; }
+    .focus-mode #focus-bar { display: flex; }
+    .focus-mode #wall-header, .focus-mode #wall-controls, .focus-mode #garden-view, .focus-mode #month-nav { display: none !important; }
+    .focus-mode #timeline-view { display: block !important; }
+    .focus-mode main { padding-top: 1.5rem; }
+    .seed-card.seed-focus { border-color: rgb(99 102 241); }
+    .dark .seed-card.seed-focus { border-color: rgb(94 234 212); }
 
     /* Toast */
     #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 10px 18px; background: rgb(15 23 42 / 0.95); color: white; font-family: ui-monospace, monospace; font-size: 13px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60; }
@@ -200,6 +202,8 @@
     <link rel="stylesheet" href="/assets/fab-subscribe.css">
 </head>
 <body class="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-300 selection:bg-indigo-200 dark:selection:bg-emerald-900">
+
+  <script>if (location.hash.length > 1) document.documentElement.classList.add('focus-mode');</script>
 
   <nav class="sticky top-0 z-40 backdrop-blur-md bg-white/70 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800 transition-colors duration-500">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 min-h-[4rem] py-2 flex flex-wrap items-center justify-between gap-y-2 gap-x-4">
@@ -244,7 +248,13 @@
 
   <main class="max-w-3xl mx-auto px-6 py-12 animate-[fadeIn_0.5s_ease-out]">
 
-    <header class="mb-10">
+    <!-- Focus bar (shown only when a #seed-id link is open) -->
+    <div id="focus-bar" class="mb-5 flex-wrap items-center justify-between gap-3 font-mono text-sm">
+      <span class="text-slate-500 dark:text-slate-400">你打開的這顆種子</span>
+      <button type="button" class="show-all-btn px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">← 看全部種子</button>
+    </div>
+
+    <header id="wall-header" class="mb-10">
       <h1 class="text-4xl md:text-5xl font-bold font-mono tracking-tight mb-3">種子</h1>
       <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
         念頭想法，有的在心裡發芽、有的始終沉睡。有些長成文章、演講、專案；多數仍是種子，偶而石化，總是治癒。
@@ -255,7 +265,7 @@
     </header>
 
     <!-- Controls -->
-    <section class="mb-8 flex flex-col gap-3">
+    <section id="wall-controls" class="mb-8 flex flex-col gap-3">
       <!-- Search + view toggle -->
       <div class="flex flex-col sm:flex-row gap-2">
         <div class="flex-1 relative">
@@ -297,7 +307,7 @@
     <section id="garden-view" class="hidden relative">
       <svg id="garden-canvas" viewBox="-500 -500 1000 1000" class="w-full bg-slate-100 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700" style="aspect-ratio: 1; max-height: 80vh;"></svg>
       <div id="garden-popover" class="absolute z-10 max-w-md p-4 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg shadow-2xl opacity-0 transition-opacity"></div>
-      <p class="text-center text-xs text-slate-500 dark:text-slate-400 mt-3 font-mono">中心最新、外圈最舊。游標停留預覽，點擊跳到時間軸。</p>
+      <p class="text-center text-xs text-slate-500 dark:text-slate-400 mt-3 font-mono">中心最新、外圈最舊。游標停留預覽，點擊打開那顆種子。</p>
     </section>
 
     <!-- Loading state -->
@@ -558,11 +568,8 @@
         SEEDS.forEach(s => { BY_ID[s.id] = s; });
         $('loading').remove();
         renderTagChips();
-        applyFilters();
-        // If permalink hash present, navigate to it
-        if (location.hash.length > 1) {
-          navigateToSeed(location.hash.slice(1));
-        }
+        // A valid #seed-id link opens that seed; anything else shows the wall
+        if (!syncFromHash()) applyFilters();
       })
       .catch(err => {
         $('loading').textContent = '載入失敗：' + err.message;
@@ -655,6 +662,9 @@
     function ensureFullyRendered() {
       if (TIMELINE_FULLY_RENDERED) return;
       renderTimeline(true);
+      // Expand buttons add height to every long card. Show them now, not one frame
+      // later, or a scroll computed here lands wrong in browsers without scroll anchoring.
+      refreshExpandButtons();
     }
 
     // ─── Month nav ─────────────────────────────────────────────
@@ -896,6 +906,10 @@
 
     // Toggle expand/collapse
     document.addEventListener('click', e => {
+      if (e.target.closest('.show-all-btn')) { showWall(); return; }
+      // Clicking a link to the seed that is already open fires no hashchange
+      const hashLink = e.target.closest('a[href^="#"]');
+      if (hashLink && hashLink.getAttribute('href') === location.hash) { syncFromHash(); return; }
       const secToggle = e.target.closest('.seed-section-toggle');
       if (secToggle) {
         const sec = secToggle.closest('.seed-section');
@@ -933,6 +947,7 @@
       if (e.target.classList.contains('card-tag-chip')) {
         const tag = e.target.dataset.tag;
         if (!tag) return;
+        leaveFocus();
         state.tag = tag;
         // Sync top filter chip active state
         document.querySelectorAll('.tag-chip').forEach(b => b.classList.remove('active', 'bg-indigo-100', 'dark:bg-emerald-900/40'));
@@ -945,12 +960,12 @@
     });
 
     // ─── Permalink (hash anchor deep link) ─────────────────────
-    function showToast(msg) {
+    function showToast(msg, ms = 1800) {
       const t = $('toast');
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => t.classList.remove('show'), 1800);
+      showToast._t = setTimeout(() => t.classList.remove('show'), ms);
     }
 
     async function copyPermalink(seedId) {
@@ -964,44 +979,96 @@
     }
     window.copyPermalink = copyPermalink;
 
-    function navigateToSeed(seedId) {
-      const seed = SEEDS.find(s => s.id === seedId);
-      if (!seed) return false;
+    // Focus mode: the linked seed is the first card on the page, older seeds follow.
+    // Nothing above it can change height, so no scroll position has to be computed.
+    const FOCUS_FOLLOWING = 20;
+    let FOCUS_ID = null;
+    let WALL_RETURN = null;  // { id, top } of the card the reader left on the wall
 
-      // Clear filters that might exclude this seed
-      state.search = '';
-      state.tag = null;
-      state.status = 'all';
-      $('search').value = '';
-      document.querySelectorAll('.tag-chip').forEach(b => b.classList.remove('active', 'bg-indigo-100', 'dark:bg-emerald-900/40'));
-      document.querySelector('[data-tag=""]').classList.add('active', 'bg-indigo-100', 'dark:bg-emerald-900/40');
-      document.querySelectorAll('.status-chip').forEach(b => b.classList.remove('active', 'bg-indigo-100', 'dark:bg-emerald-900/40'));
-      document.querySelector('[data-status="all"]').classList.add('active', 'bg-indigo-100', 'dark:bg-emerald-900/40');
+    // Turn whatever sits after '#' into a real seed id, or null.
+    function resolveSeedId(raw) {
+      let id = raw;
+      try { id = decodeURIComponent(raw); } catch { /* keep the raw text */ }
+      // Drop what chat apps glue to the end of a link: ?fbclid=…, &utm=…, punctuation
+      id = id.split(/[?&\s]/)[0].replace(/[^\w]+$/, '');
+      if (BY_ID[id]) return id;
+      const lower = id.toLowerCase();
+      let hit = SEEDS.find(s => s.id.toLowerCase() === lower);
+      if (hit) return hit.id;
+      // Phone seeds start as YYYY-MM-DD-HHMMSS and may be renamed to a slug later.
+      // The ts keeps the original time, so links to the old id still resolve.
+      const m = id.match(/^(\d{4}-\d{2}-\d{2})-(\d{2})(\d{2})(\d{2})$/);
+      if (m) hit = SEEDS.find(s => s.ts.startsWith(`${m[1]}T${m[2]}:${m[3]}:${m[4]}`));
+      return hit ? hit.id : null;
+    }
 
-      // Switch to timeline (permalink == read mode)
-      if (state.view === 'garden') document.querySelector('[data-view="timeline"]').click();
-      else applyFilters();
-
-      // Find seed's position in FILTERED; if beyond 200 cap, render until it appears
-      setTimeout(() => {
-        let card = document.querySelector(`[data-seed-id="${CSS.escape(seedId)}"]`);
-        if (!card) {
-          ensureFullyRendered();
-          card = document.querySelector(`[data-seed-id="${CSS.escape(seedId)}"]`);
-        }
-        if (card) {
-          card.scrollIntoView({ behavior: 'instant', block: 'center' });
-          card.classList.add('seed-highlight');
-          setTimeout(() => card.classList.remove('seed-highlight'), 2600);
-        }
-      }, 80);
+    // Make the page match location.hash. Returns true when a seed is open.
+    function syncFromHash() {
+      const raw = location.hash.slice(1);
+      const id = raw ? resolveSeedId(raw) : null;
+      if (!id) {
+        if (FOCUS_ID) { leaveFocus(); applyFilters(); restoreWallPosition(); }
+        html.classList.remove('focus-mode');
+        if (raw) showToast('找不到這顆種子，先帶你看整面牆。', 5000);
+        return false;
+      }
+      if (id !== raw) history.replaceState(null, '', '#' + id);
+      if (!FOCUS_ID) rememberWallPosition();
+      FOCUS_ID = id;
+      html.classList.add('focus-mode');
+      history.scrollRestoration = 'manual';
+      renderFocus();
+      window.scrollTo({ top: 0, behavior: 'instant' });
       return true;
     }
 
-    window.addEventListener('hashchange', () => {
-      const id = location.hash.slice(1);
-      if (id) navigateToSeed(id);
-    });
+    function renderFocus() {
+      const i = SEEDS.findIndex(s => s.id === FOCUS_ID);
+      const older = SEEDS.slice(i + 1, i + 1 + FOCUS_FOLLOWING);
+      $('timeline-view').innerHTML = seedCardHtml(SEEDS[i])
+        + (older.length ? '<h2 class="pt-4 font-mono text-sm text-slate-500 dark:text-slate-400">更早的種子</h2>' : '')
+        + older.map(seedCardHtml).join('')
+        + '<div class="text-center"><button type="button" class="show-all-btn px-3 py-2 rounded-lg text-sm font-mono border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">← 看全部種子</button></div>';
+      $('timeline-view').querySelector('.seed-card').classList.add('seed-focus');
+      TIMELINE_FULLY_RENDERED = false;
+      refreshExpandButtons();
+      setTimeout(refreshExpandButtons, 200);
+    }
+
+    // Drop focus mode and the hash. The caller re-renders the wall.
+    function leaveFocus() {
+      if (!FOCUS_ID) return;
+      FOCUS_ID = null;
+      html.classList.remove('focus-mode');
+      // pushState keeps the seed one Back press away
+      if (location.hash) history.pushState(null, '', location.pathname + location.search);
+    }
+
+    function showWall() {
+      leaveFocus();
+      applyFilters();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function rememberWallPosition() {
+      const card = [...document.querySelectorAll('#timeline-view .seed-card')].find(c => c.getBoundingClientRect().bottom > 96);
+      WALL_RETURN = card ? { id: card.dataset.seedId, top: card.getBoundingClientRect().top } : null;
+    }
+    function restoreWallPosition() {
+      if (!WALL_RETURN || state.view !== 'timeline') return;
+      const { id, top } = WALL_RETURN;
+      const find = () => document.querySelector(`#timeline-view [data-seed-id="${CSS.escape(id)}"]`);
+      if (!find()) ensureFullyRendered();
+      refreshExpandButtons();
+      const place = () => {
+        const card = find();
+        if (card) window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - top, behavior: 'instant' });
+      };
+      place();
+      requestAnimationFrame(place);  // the browser may restore its own position after us
+    }
+
+    window.addEventListener('hashchange', syncFromHash);
 
     // ─── Garden render (Fibonacci spiral, anchor + hover popover) ─
     function renderGarden() {
@@ -1056,15 +1123,7 @@
         if (e.target.tagName !== 'circle') return;
         const idx = +e.target.dataset.idx;
         const seed = items[idx].seed;
-        // Switch to timeline + scroll to that seed
-        document.querySelector('[data-view="timeline"]').click();
-        setTimeout(() => {
-          const el = document.querySelector(`[data-seed-id="${seed.id}"]`);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            el.style.animation = 'pulse-soft 1s ease-in-out 2';
-          }
-        }, 100);
+        location.hash = seed.id;
       };
     }
 
