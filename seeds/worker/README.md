@@ -23,7 +23,7 @@ iPhone Shortcut  →  this Worker  →  GitHub Contents API
 
 | Name | Type | Value |
 |------|------|-------|
-| `GITHUB_TOKEN` | Secret | PAT with `repo` scope |
+| `GITHUB_TOKEN` | Secret | Fine-grained PAT for this repo only, **Contents: read and write**. It expires: regenerate it in GitHub, then paste it here |
 | `SEED_SECRET` | Secret | random passcode (e.g. `openssl rand -hex 16`) |
 | `GITHUB_OWNER` | Variable | `jasonj326` |
 | `GITHUB_REPO` | Variable | `jasonj326` |
@@ -42,7 +42,8 @@ iPhone Shortcut  →  this Worker  →  GitHub Contents API
   "body":         "seed text",    // required
   "ts":           "2026-05-07T22:15:30+08:00",  // optional, defaults to Taipei now
   "tags":         "humor, philosophy",          // optional, string or array
-  "derived_from": "2021-12-31-mrps365"          // optional, parent seed id
+  "derived_from": "2021-12-31-mrps365",         // optional, parent seed id
+  "images":       "<base64 JPEG>\n<base64 JPEG>" // optional, up to 4, one per line (or an array)
 }
 ```
 
@@ -60,6 +61,16 @@ Error (400/401/502):
 
 `GET /` returns `{ ok: true, worker: "seed-grow", version: "..." }` for
 liveness checks.
+
+## Photos
+
+- JPEG only, 1 MB each at most. Resize to 1200 px wide on the client: four photos
+  of that size use about 7 ms of CPU, and the Workers Free plan allows 10 ms.
+- The Worker removes EXIF, XMP, IPTC and comments (GPS, device, time) from every
+  photo, because this repo is public. It keeps the orientation and color profile.
+- Photos go to `seeds/assets/<id>-<n>.jpg`. Text and photos land in one commit, so
+  a seed never goes live without its photos.
+- `commitFiles()` and `IMAGE_DIR` are the only code that knows where photos live.
 
 ## Local test
 
