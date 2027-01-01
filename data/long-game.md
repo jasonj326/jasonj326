@@ -7,19 +7,31 @@
 
 ## Quest Objective
 
-> Header card, an inverted Y: `past` (done) splits into two parallel main quests, `main-a` and `main-b`. `status` is at the top right of the card. Edit the value cells; each page (EN/zh) picks its language. The labels (`Cured`, `Main Quest`, `Challenge Accepted`) are fixed in the HTML.
+> The fixed lines of the main quest card: `past` and the current `status`. The quests are in the next table. Edit the value cells; each page (EN/zh) picks its language. The labels are fixed in the HTML.
 > A `/` in a value marks where the line may break on a phone. The page does not show the `/`.
 
 | key       | value                                           |
 | --------- | ----------------------------------------------- |
 | past_en   | Afflicted: Poisoned by tech isolation.          |
 | past_zh   | 狀態異常：被科技孤立所毒。                      |
-| main-a_en | Looking for wonderfully odd people with stories |
-| main-a_zh | 找奇特/有故事的靈魂                             |
-| main-b_en | Dive into AI safety research                    |
-| main-b_zh | 投入 /AI 安全研究                               |
 | status_en | Irrationally optimistic                         |
 | status_zh | 非理性樂觀者                                    |
+
+## Quests
+
+> Each row is one quest on the main quest card: a title with an i icon. A click on it shows `detail` and `action`.
+> `when`: `now` shows all the time (keep it to two). `future` shows after the button is opened. Add, delete or reorder rows freely.
+> `detail` can hold links, `[text](url)`. `<br>` starts a new line. A line that starts with `- ` is a journal bullet: `- 2027.1.3 text` or `- 2027.3.8–4.30 text`. Put ` / ` (with spaces) between places, so a name does not break in two.
+> The list of places in `souls` also stands in `/about/` and `/zh/about/` as plain HTML. Change those pages too.
+> `action` is the first step: plain text or one link. Leave `detail` or `action` blank to hide it; with both blank, the i icon is hidden too.
+
+| key | when | title_zh | detail_zh | action_zh | title_en | detail_en | action_en |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| souls | now | 找奇特有故事的靈魂 | 每個人都有自己的故事，而[我想聽你的火眼金睛](mailto:hello@jasonjlai.net)。<br>2027 年你可以在這些地方遇到我：<br>[TCE](/zh/3pwriting/2026-q1-review-builder.html#:~:text=Taipei%20Club%20of%20English) / 舊金山 / [部落格俱樂部同樂會](https://blogblog.club/party) / ETHTaipei / Acquired / Lenny's Newsletter / 讀家攻略 / 曼報社群 / 福岡 / 大阪 / 東京 / [MindLegalTalk](https://www.youtube.com/@MindLegalTalk) |  | Looking for wonderfully odd people with stories | Everyone sees something others miss, and [I want to hear it from you](mailto:hello@jasonjlai.net).<br>Where you can run into me in 2027:<br>[TCE](/3pwriting/2026-q1-review-builder.html#:~:text=Taipei%20Club%20of%20English) / San Francisco / [BlogBlog Party](https://blogblog.club/party) / ETHTaipei / Acquired / Lenny's Newsletter / Waki's community (讀家攻略) / Manny's Newsletter (Manny Pro) / Fukuoka / Osaka / Tokyo / [MindLegalTalk](https://www.youtube.com/@MindLegalTalk) |  |
+| safety | now | 投入 AI 安全研究 | 爭取藍點的 Fellowship。<br>- 2026.12.30 課程（進行中）<br>- 2027.1.3 AGI Strategy（報名截止）<br>- 2027.1.24 Deep Field Fellowship（申請截止）<br>- 2027.3.8–4.30 Fellowship（舊金山） |  | Dive into AI safety research | Working toward a BlueDot fellowship.<br>- 2026.12.30 Course (in progress)<br>- 2027.1.3 AGI Strategy (registration deadline)<br>- 2027.1.24 Deep Field Fellowship (application deadline)<br>- 2027.3.8–4.30 Fellowship (San Francisco) |  |
+| book | future | 寫書 | 自傳、專業書籍、通才通識，也想彙整寫給自己和親友的書信。 |  | Write books | An autobiography, professional books, and books for generalists. I'd also like to collect my letters to myself, family, and friends. |  |
+| hub | future | 打造半開放的多功能場域 | 容納 20 人的小空間。有很多我喜歡的書，可以閱讀寫作、彈琴演奏。一角放啞鈴、史密斯機和拳擊兼引體向上機，另一角有我喜歡的酒和咖啡。開放給朋友，以及朋友的朋友，也可以當 PIF12 的基地。我也想在這裡當佈道者、教育者。 | [佩福 12 年](/zh/PIF12/) | Build a semi-open hub | A small space for 20 people. Books I love, and room to read, write, and play the piano. Dumbbells, a Smith machine, and a boxing and pull-up rig in one corner; drinks and coffee I like in another. Open to friends and friends of friends. It could also be a home base for PIF12, and a place for me to be an evangelist and educator. | [PIF12](/PIF12/) |
+| boat | future | 開船在東亞旅行 |  | 換一等遊艇執照，練習開放海域駕駛 | Travel East Asia by boat |  | Upgrade to a first-class yacht license and practice in open water |
 
 ## Wayfarer axes
 
@@ -65,11 +77,12 @@ note: speakings include TEM, BLF Academy, TCE (negotiation, storytelling, lawyer
 
 | key     | value                                                                                                         |
 | ------- | ------------------------------------------------------------------------------------------------------------- |
-| fillPct | 80                                                                                                            |
 | hero_en | 12 years of commitment to a tribe of curious, grateful minds — live on Ethereum mainnet since June 21st, share your story! |
 | hero_zh | 12 年的承諾，建立一個好奇博學者、樂於助人者的部落——6/21 起在以太坊主網上線，歡迎分享你的故事                                                           |
 
 ## PIF12 milestones
+
+> `state` (`done`, `doing`, or empty) sets the colour of each dot and of the line after it.
 
 | key         | state | label_en        | label_zh | sub_en                 | sub_zh       | tooltip_en                                            | tooltip_zh               |
 | ----------- | ----- | --------------- | -------- | ---------------------- | ------------ | ----------------------------------------------------- | ------------------------ |
