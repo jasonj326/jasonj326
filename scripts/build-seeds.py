@@ -351,6 +351,8 @@ def main() -> int:
         if df is None:
             continue
         parents = df if isinstance(df, list) else [df]
+        # A pasted seed link (…/seeds/#<id>) counts as its id
+        parents = [str(p).rsplit("/seeds/#", 1)[-1] for p in parents]
         s["derived_from"] = parents
         for parent_id in parents:
             if parent_id == s["id"]:

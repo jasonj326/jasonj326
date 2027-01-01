@@ -9,7 +9,7 @@ tags:
   - invites
 derived_from:
   - 2026-05-09-pif12-and-solidity
-updated_at: "2026-06-24T13:00:41+08:00"
+updated_at: "2027-01-01T19:27:13+08:00"
 
 ---
 火馬年夏至，PIF 12 | 佩福十二年計劃上鏈
@@ -41,8 +41,13 @@ updated_at: "2026-06-24T13:00:41+08:00"
 
 其次是我個人的修煉——要避免在最後一天完成 90% 的工作量。這次上鏈還是有這樣的老症頭，幾乎 80-90％ 都是昨天搞定 （當然有一部分都是 AI 底稿，但是都沒有 push）。
 
-有興趣多了解的朋友，可以看看 [Github](https://github.com/jasonj326/PIF12/) 或是我的 [PIF12 網站](jasonjlai.net/PIF12) ;
+有興趣多了解的朋友，可以看看 [Github](https://github.com/jasonj326/PIF12/) 或是我的 [PIF12 網站](https://jasonjlai.net/PIF12/) ;
 
 當然，也歡迎直接私訊聊聊：）
 
-![馬年御守 — PIF12 第一年](https://ipfs.io/ipfs/bafybeihpmwj5ekxbqzxrqbksc2css36tk3m23t32rxmaxdbs6buo2x2ck4)
+![馬年御守 — PIF12 第一年](/seeds/assets/2026-06-21-summer-solstice-omamori.jpg)
+
+P.S. 註記：
+
+1. IPFS 不是去中心化的儲存點
+2. 連縮圖都不給了，不確定為什麼，但再次印證程序比實質重要
