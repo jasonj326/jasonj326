@@ -79,9 +79,11 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&text=%E5%BE%A1%E5%AE%88&display=swap" rel="stylesheet">
 <style>
   :root {
+    --sans: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
     --deep-navy: #0A1628;
     --star-gold: #C9A96E;
     --star-gold-light: #E8D5A8;
@@ -100,7 +102,7 @@
   html { scroll-behavior: smooth; font-size: 19px; }
 
   body {
-    font-family: 'Inter', 'Noto Serif TC', sans-serif;
+    font-family: var(--sans);
     color: var(--soft-white);
     background: var(--deep-navy);
     overflow-x: hidden;
@@ -137,7 +139,7 @@
   }
 
   .nav-logo {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Space Grotesk', var(--sans);
     font-size: 1.3rem;
     font-weight: 700;
     color: var(--star-gold);
@@ -164,7 +166,7 @@
     padding: 0.35rem 0.75rem;
     border: 1px solid rgba(201, 169, 110, 0.35);
     border-radius: 999px;
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--sans);
     font-size: 0.85rem;
     letter-spacing: 1px;
     transition: border-color 0.3s;
@@ -244,7 +246,7 @@
   .omamori-svg { width: 100%; height: 100%; }
 
   .hero h1 {
-    font-family: 'Noto Serif TC', serif;
+    font-family: var(--sans);
     font-size: clamp(1.8rem, 5vw, 3.2rem);
     font-weight: 900;
     color: var(--soft-white);
@@ -271,7 +273,7 @@
     background: transparent;
     border: 1px solid var(--star-gold);
     color: var(--star-gold);
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--sans);
     font-size: 0.9rem;
     letter-spacing: 2px;
     text-decoration: none;
@@ -311,7 +313,7 @@
   }
 
   .section-label {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--sans);
     font-size: 0.75rem;
     letter-spacing: 4px;
     color: var(--star-gold);
@@ -320,7 +322,7 @@
   }
 
   .section-title {
-    font-family: 'Noto Serif TC', serif;
+    font-family: var(--sans);
     font-size: clamp(1.6rem, 4vw, 2.4rem);
     font-weight: 700;
     margin-bottom: 2rem;
@@ -335,7 +337,7 @@
 
   /* ===== FOUNDER INTRO ===== */
   .founder-intro {
-    font-family: 'Noto Serif TC', serif;
+    font-family: var(--sans);
     font-size: clamp(1.15rem, 2.5vw, 1.45rem);
     font-weight: 400;
     color: var(--soft-white);
@@ -370,7 +372,7 @@
   .try-verb {
     color: var(--star-gold);
     font-weight: 500;
-    font-family: 'Noto Serif TC', serif;
+    font-family: var(--sans);
   }
 
   /* ===== WHAT IS SBT ===== */
@@ -393,7 +395,7 @@
   }
 
   .compare-card h3 {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--sans);
     font-size: 0.8rem;
     letter-spacing: 2px;
     margin-bottom: 1.5rem;
@@ -446,7 +448,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--sans);
     font-size: 0.8rem;
     color: var(--star-gold);
     background: var(--deep-navy);
@@ -455,7 +457,7 @@
   }
 
   .timeline-content h3 {
-    font-family: 'Noto Serif TC', serif;
+    font-family: var(--sans);
     font-size: 1.1rem;
     margin-bottom: 0.5rem;
   }
@@ -484,7 +486,7 @@
   .step-card:hover { border-color: var(--star-gold); }
 
   .step-number {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--sans);
     font-size: 2.5rem;
     font-weight: 300;
     color: var(--star-gold);
@@ -493,7 +495,7 @@
   }
 
   .step-card h3 {
-    font-family: 'Noto Serif TC', serif;
+    font-family: var(--sans);
     font-size: 1rem;
     margin-bottom: 0.8rem;
   }
@@ -522,7 +524,7 @@
   }
 
   .quote-text {
-    font-family: 'Noto Serif TC', serif;
+    font-family: var(--sans);
     font-size: clamp(1.2rem, 3vw, 1.8rem);
     font-weight: 400;
     color: var(--star-gold-light);
@@ -534,7 +536,7 @@
   }
 
   .quote-author {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--sans);
     font-size: 0.8rem;
     color: var(--warm-gray);
     margin-top: 1.5rem;
@@ -578,7 +580,7 @@
   }
 
   .cta-card h3 {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--sans);
     font-size: 0.85rem;
     letter-spacing: 1px;
     margin-bottom: 0.8rem;
@@ -607,7 +609,7 @@
   }
   .faq-item h3 {
     color: var(--star-gold);
-    font-family: 'Space Grotesk', 'Noto Serif TC', sans-serif;
+    font-family: var(--sans);
     font-size: 1.05rem;
     font-weight: 500;
     margin-bottom: 0.8rem;
@@ -630,7 +632,7 @@
   }
 
   .footer-logo {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Space Grotesk', var(--sans);
     font-size: 0.9rem;
     color: var(--star-gold);
     letter-spacing: 3px;
@@ -660,6 +662,17 @@
   }
 
   .footer-links a:hover { opacity: 1; color: var(--star-gold); }
+
+  /* ===== YEARLY FILM + HOLDER LINK ===== */
+  .film-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(201, 169, 110, 0.35); background: #000; overflow: hidden; }
+  .film-frame img, .film-frame iframe { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
+  .film-play { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; border: 2px solid var(--soft-white); background: rgba(10, 22, 40, 0.72); display: grid; place-items: center; transition: background 0.3s; }
+  .film-frame:hover .film-play, .film-frame:focus-visible .film-play { background: var(--star-gold); }
+  .film-play svg { width: 30px; height: 30px; margin-left: 5px; fill: var(--soft-white); }
+  .nav-right .nav-links a { white-space: nowrap; }
+  .nav-right { display: flex; align-items: center; gap: 1.6rem; }
+  .holder-pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 4px; background: var(--star-gold); color: var(--deep-navy); font-size: 0.85rem; font-weight: 600; letter-spacing: 1px; text-decoration: none; white-space: nowrap; transition: background 0.3s; }
+  .holder-pill:hover { background: var(--star-gold-light); }
 
   /* ===== RESPONSIVE ===== */
   @media (max-width: 768px) {
@@ -693,6 +706,21 @@
     .steps-grid { grid-template-columns: 1fr; }
   }
 
+  /* The links wrap to a second row; the holder button stays in the first row */
+  @media (max-width: 1200px) {
+    nav { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; padding: 0.8rem 1rem 0.4rem; }
+    .nav-left { width: auto; justify-content: flex-start; gap: 0.9rem; }
+    .nav-right { display: contents; }
+    .nav-links { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
+    .holder-pill { grid-column: 2; grid-row: 1; }
+  }
+  @media (max-width: 480px) {
+    .nav-left { gap: 0.6rem; }
+    .holder-pill { padding: 0 0.7rem; letter-spacing: 0; }
+  }
+  @media (max-width: 400px) { .lang-switch svg { display: none; } }
+  @media (max-width: 340px) { .nav-left { gap: 0.4rem; } .nav-left > a:first-child:not(.nav-logo) { display: none; } }
+
   /* ===== ANIMATIONS ===== */
   .fade-in {
     opacity: 0;
@@ -716,7 +744,7 @@
     flex-direction: column;
     gap: 0.5rem;
     padding: 0.5rem;
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--sans);
   }
   @media (min-width: 768px) { .jump-nav { display: flex; } }
   .jump-nav a {
@@ -757,7 +785,7 @@
   #fab-subscribe {
     background: var(--star-gold);
     color: var(--deep-navy);
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--sans);
   }
   #fab-popover {
     background: var(--deep-navy);
@@ -837,7 +865,9 @@
       <a href="/PIF12/" class="lang-link" hreflang="en">EN</a>
     </div>
   </div>
+  <div class="nav-right">
   <div class="nav-links">
+    <a href="#film">第一年</a>
     <a href="#what">SBT 是什麼</a>
     <a href="#why">為什麼 12 年</a>
     <a href="#who">發起人</a>
@@ -845,11 +875,14 @@
     <a href="#join">參與</a>
     <a href="#faq">FAQ</a>
   </div>
+  <a class="holder-pill" href="https://pif12.jasonjlai.net/">已有御守</a>
+  </div>
 </nav>
 
 <!-- Right-side scroll jump nav (md+ only) -->
 <aside class="jump-nav" aria-label="跳轉導覽">
   <a href="#top" data-section="top"><span class="dot"></span><span class="label">頂端</span></a>
+  <a href="#film" data-section="film"><span class="dot"></span><span class="label">第一年</span></a>
   <a href="#what" data-section="what"><span class="dot"></span><span class="label">SBT</span></a>
   <a href="#why" data-section="why"><span class="dot"></span><span class="label">12 年</span></a>
   <a href="#who" data-section="who"><span class="dot"></span><span class="label">發起人</span></a>
@@ -898,6 +931,18 @@
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5">
       <path d="M12 5v14M5 12l7 7 7-7"/>
     </svg>
+  </div>
+</section>
+
+<!-- Year One film (public highlights; the full film is for holders) -->
+<section id="film">
+  <div class="section-inner fade-in">
+    <p class="section-label">Year One</p>
+    <h2 class="section-title">馬年，我們真的見面了</h2>
+    <a class="film-frame" href="https://www.youtube.com/watch?v=-WEZ7z7pVyo" target="_blank" rel="noopener" data-film="-WEZ7z7pVyo" data-title="馬年聚會精華" aria-label="播放影片：馬年聚會精華">
+      <img src="/PIF12/assets/year1-highlight.jpg" alt="" width="1280" height="610" loading="lazy">
+      <span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+    </a>
   </div>
 </section>
 
@@ -1222,7 +1267,7 @@
 
   // Right-side jump nav: scroll-driven active highlight
   (() => {
-    const sections = ['top', 'what', 'why', 'who', 'how', 'join', 'faq']
+    const sections = ['top', 'film', 'what', 'why', 'who', 'how', 'join', 'faq']
       .map(id => document.getElementById(id))
       .filter(Boolean);
     const links = Array.from(document.querySelectorAll('.jump-nav a[data-section]'));
@@ -1247,5 +1292,21 @@
 </script>
 
 <script src="/assets/fab-subscribe.js" defer></script>
+<script>
+  // Load the YouTube player only after a click. Without JavaScript the link opens YouTube.
+  document.querySelectorAll('a[data-film]').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const box = document.createElement('div'), player = document.createElement('iframe');
+    box.className = 'film-frame';
+    player.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.film + '?autoplay=1&rel=0';
+    player.title = a.dataset.title;
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    box.append(player);
+    a.replaceWith(box);
+    player.focus();
+  }));
+</script>
 </body>
 </html>
