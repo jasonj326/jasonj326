@@ -560,7 +560,7 @@
     }
 
     // ─── Fetch seeds ───────────────────────────────────────────
-    fetch('/seeds/seeds.json')
+    fetch('/seeds/seeds.json', { cache: 'no-cache' })
       .then(r => r.json())
       .then(data => {
         SEEDS = data;
