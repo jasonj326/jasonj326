@@ -1,5 +1,32 @@
 [
   {
+    "id": "2027-01-01-111859",
+    "ts": "2027-01-01T11:18:59+08:00",
+    "tags": [
+      "y2027",
+      "grateful"
+    ],
+    "source": null,
+    "source_no": null,
+    "source_title": null,
+    "multi_image": false,
+    "ocr_pending": false,
+    "category": null,
+    "ocr_quotes": [],
+    "body_text": "新年快樂\nHappy New Year",
+    "word_count": 7,
+    "excerpt": "新年快樂 Happy New Year",
+    "search_text": "新年快樂 happy new year y2027 grateful",
+    "media_count": 1,
+    "media": [
+      {
+        "type": "image",
+        "url": "/seeds/assets/2027-01-01-111859-1.jpg",
+        "alt": ""
+      }
+    ]
+  },
+  {
     "id": "2026-12-31-214400",
     "ts": "2026-12-31T21:44:00+08:00",
     "tags": [
