@@ -1,7 +1,7 @@
 ---
 title: README · A Guide to Working with Me
 date: 2026-02-23
-updated: 2026-05-10
+updated: 2027-01-01
 year: 2026
 lang: en
 slug: readme
@@ -22,9 +22,13 @@ This is a living document inspired by the transparent culture of open-source com
 
 ## 🎯 My Role
 
-As a Legal Builder, my core function is to turn regulatory uncertainty into concrete, deployable plans. In the fast-paced worlds of Web3 and AI, legal isn't just a cost — it's a strategic necessity.
+As a legal builder and startup counsel, I turn regulatory uncertainty into plans you can act on, cut the back-and-forth between teams, and reach compliance at the most sensible cost.
 
-I'm here to help founders and investment teams move forward in the dark: each extra layer of legal reasoning makes the next step more solid.
+I'm here to help founders and investment teams move forward in the dark, so when we work together, I treat your product, funding, and team as if they were my own.
+
+I'm ready to embark on my venture and adventure whenever I find a great idea and a suitable partner.
+
+My other plans are in my [Long Game](/long-game/), and [PIF12](/PIF12/) is one experiment already running.
 
 ## 🧠 Professional Philosophy
 
@@ -64,4 +68,4 @@ I review each case with a scientist's curiosity and a fact-driven legal lens, so
 
 Note: This README is a living document. As I learn, grow, and adapt, this guide will evolve alongside me.
 
-[Last update: May 10, 2026]
+[Last update: January 1, 2027]
