@@ -53,6 +53,17 @@
     .seed-embed.embed-ig iframe { width: 100%; max-width: 400px; height: 540px; border: 1px solid rgb(226 232 240); border-radius: 0.5rem; background: #fff; }
     .dark .seed-embed.embed-ig iframe { border-color: rgb(51 65 85); }
 
+    /* Link preview card: picture, title and site; the whole card opens the link */
+    .seed-link-card { display: block; border: 1px solid rgb(203 213 225); border-radius: 0.5rem; overflow: hidden; transition: border-color 0.15s; }
+    .dark .seed-link-card { border-color: rgb(51 65 85); }
+    .seed-link-card:hover { border-color: rgb(99 102 241); }
+    .dark .seed-link-card:hover { border-color: rgb(94 234 212); }
+    .seed-card .seed-link-card img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
+    .seed-link-card .link-text { display: block; padding: 0.7rem 1rem 0.8rem; }
+    .seed-link-card .link-title { display: block; font-size: 17px; font-weight: 600; line-height: 1.45; }
+    .seed-link-card .link-site { display: block; margin-top: 0.15rem; font-size: 14px; color: rgb(100 116 139); }
+    .dark .seed-link-card .link-site { color: rgb(148 163 184); }
+
     /* Body clamp + expand/collapse toggle */
     .seed-body { max-height: 18rem; overflow: hidden; }
     /* Fade the clamped bottom edge so text doesn't cut mid-line (only when actually clamped) */
@@ -427,10 +438,15 @@
     // Fuse: at most MAX_EMBEDS_PER_CARD iframes per card — overflow degrades to links
     // so one link-dump seed can't turn the wall into an endless scroll of players.
     const MAX_EMBEDS_PER_CARD = 10;
-    function extractEmbeds(text) {
+    function linkCard(p) {
+      const site = escapeHtml(shortenUrl(p.url));
+      return `<a href="${escapeHtml(safeHref(p.url))}" target="_blank" rel="noopener" class="seed-embed seed-link-card"><img src="${escapeHtml(safeHref(p.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="link-text">${p.title ? `<span class="link-title">${escapeHtml(p.title)}</span>` : ''}<span class="link-site">${site}</span></span></a>`;
+    }
+    function extractEmbeds(text, previews) {
       const embeds = [];
       const body = (text || '').replace(/^[ \t]*(https?:\/\/\S+?)[ \t;]*$/gm, (line, url) => {
-        const e = videoEmbed(url);
+        const preview = (previews || []).find(p => p.url === url);
+        const e = preview ? linkCard(preview) : videoEmbed(url);
         if (e) { embeds.push({ html: e, url }); return ''; }
         return line;
       }).replace(/\n{3,}/g, '\n\n').trim();
@@ -837,7 +853,7 @@
       // (so a closing quote stays at the bottom instead of being hoisted to the top).
       const leadQuotes = renderQuotes((s.ocr_quotes || []).filter(q => (q.pos || 'lead') !== 'trail'));
       const trailQuotes = renderQuotes((s.ocr_quotes || []).filter(q => q.pos === 'trail'));
-      const { body: bodyForRender, embeds: embedsHtml } = extractEmbeds(s.body_text);
+      const { body: bodyForRender, embeds: embedsHtml } = extractEmbeds(s.body_text, s.link_previews);
 
       const sproutLinks = (s.sprouted_into || []).map(x => `<a href="${escapeHtml(x.url)}" target="_blank" rel="noopener" class="inline-link">→ ${escapeHtml(x.title)}</a>`).join(' · ');
 

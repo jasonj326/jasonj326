@@ -14,6 +14,7 @@ Derived fields (frontend treats read-only):
   media_count  — 0 for now (cackle seeds); populated when new R2-backed seeds arrive
   ocr_quotes   — list of {text} extracted from blockquote section
   body_text    — body stripped of OCR section (Jason's commentary only)
+  link_previews — list of {url, title, image} for links that stand on their own line
 
 Usage:
   python3 scripts/build-seeds.py
@@ -24,7 +25,10 @@ from __future__ import annotations
 import json
 import re
 import sys
+import urllib.request
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = REPO_ROOT / "seeds" / "posts"
@@ -288,7 +292,99 @@ def extract_media(text: str) -> tuple[list, str]:
     return media, cleaned
 
 
-def build_seed(fm: dict, body: str, file_id: str) -> dict:
+# ─── Link previews ───────────────────────────────────────────
+# A link that stands on its own line becomes a card with the picture the site itself
+# offers for sharing (og:image). Older seeds keep their plain links.
+LINK_PREVIEW_SINCE = "2027-01-01"
+# Same rule as extractEmbeds() in seeds/index.html
+URL_LINE_RE = re.compile(r"^[ \t]*(https?://\S+?)[ \t;]*$", re.M)
+# The wall already turns these into players
+VIDEO_RE = re.compile(r"youtube\.com/(?:watch|shorts/|embed/|live/)|youtu\.be/|vimeo\.com/(?:video/)?\d|instagram\.com/(?:reel|reels|p|tv)/")
+# [![title](picture)](link) on its own line: the author picks the picture
+LINKED_IMG_RE = re.compile(r"^[ \t]*\[!\[([^\]]*)\]\(([^)\s]+)\)\]\((https?://[^)\s]+)\)[ \t]*$", re.M)
+
+
+def extract_linked_images(text: str) -> tuple[list, str]:
+    """Replace linked images with their bare link; return (previews, text)."""
+    previews: list[dict] = []
+
+    def _swap(m: re.Match) -> str:
+        previews.append({"url": m.group(3), "title": m.group(1), "image": m.group(2), "manual": True})
+        return m.group(3)
+
+    return previews, LINKED_IMG_RE.sub(_swap, text)
+
+
+class _MetaParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.meta: dict[str, str] = {}
+        self.title = ""
+        self._in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "meta":
+            key = (a.get("property") or a.get("name") or "").lower()
+            if key and a.get("content"):
+                self.meta.setdefault(key, a["content"].strip())
+        elif tag == "title":
+            self._in_title = True
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self._in_title = False
+
+    def handle_data(self, data):
+        if self._in_title:
+            self.title += data
+
+
+def fetch_preview(url: str) -> dict | None:
+    """Read a page's sharing picture. Any failure returns None: the plain link stays."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; LinkPreview/1.0)", "Accept": "text/html"})
+        with urllib.request.urlopen(req, timeout=8) as res:
+            page = res.read(600_000).decode(res.headers.get_content_charset() or "utf-8", "replace")
+            base = res.geturl()
+        p = _MetaParser()
+        p.feed(page)
+        image = p.meta.get("og:image") or p.meta.get("twitter:image")
+        image = urljoin(base, image) if image else ""
+        if not image.startswith("https://"):
+            print(f"  ·  No preview picture: {url}")
+            return None
+        title = re.sub(r"\s+", " ", p.meta.get("og:title") or p.title).strip()
+        return {"url": url, "title": title[:120], "image": image}
+    except Exception as e:  # noqa: BLE001 — a dead link must never stop the build
+        print(f"  ⚠️  Preview failed: {url} ({type(e).__name__})")
+        return None
+
+
+def add_link_previews(seed: dict, manual: list, known: dict) -> None:
+    previews = {p["url"]: p for p in manual}
+    if seed["ts"] >= LINK_PREVIEW_SINCE:
+        for url in URL_LINE_RE.findall(seed["body_text"]):
+            if url in previews or VIDEO_RE.search(url):
+                continue
+            # Ask each site once; later builds reuse what seeds.json already holds
+            found = known.get(url) or fetch_preview(url)
+            if found:
+                previews[url] = found
+    if previews:
+        seed["link_previews"] = list(previews.values())
+
+
+def load_known_previews() -> dict:
+    try:
+        old = json.loads(OUTPUT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {p["url"]: p for s in old for p in s.get("link_previews", []) if not p.get("manual")}
+
+
+def build_seed(fm: dict, body: str, file_id: str, known_previews: dict) -> dict:
+    manual_previews, body = extract_linked_images(body)
     media, body = extract_media(body)
     quotes, commentary = split_ocr_and_body(body)
     all_text = " ".join([q["text"] for q in quotes] + [commentary])
@@ -319,6 +415,7 @@ def build_seed(fm: dict, body: str, file_id: str) -> dict:
     }
     if media:
         seed["media"] = media
+    add_link_previews(seed, manual_previews, known_previews)
     # Optional fields, only emit if present
     for opt in ("sprouted_into", "archived_at", "derived_from", "updated_at"):
         if opt in fm and fm[opt] not in (None, []):
@@ -334,6 +431,7 @@ def main() -> int:
     md_files = sorted(POSTS_DIR.glob("*.md"))
     print(f"Found {len(md_files)} seed files in {POSTS_DIR.relative_to(REPO_ROOT)}")
 
+    known_previews = load_known_previews()
     seeds: list[dict] = []
     for path in md_files:
         raw = path.read_text(encoding="utf-8")
@@ -341,7 +439,7 @@ def main() -> int:
         if parsed is None:
             print(f"  ⚠️  Skip (parse fail): {path.name}")
             continue
-        seeds.append(build_seed(parsed["frontmatter"], parsed["body"], path.stem))
+        seeds.append(build_seed(parsed["frontmatter"], parsed["body"], path.stem, known_previews))
 
     # Normalize derived_from to list[str], compute derived_descendants reverse map
     ts_by_id = {s["id"]: s["ts"] for s in seeds}

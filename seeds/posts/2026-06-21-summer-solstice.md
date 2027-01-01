@@ -5,11 +5,11 @@ tags:
   - y2026
   - builder
   - reflection
-  - pif12
+  - PIF12
   - invites
 derived_from:
   - 2026-05-09-pif12-and-solidity
-updated_at: "2027-01-01T19:27:13+08:00"
+updated_at: "2027-01-01T20:20:36+08:00"
 
 ---
 火馬年夏至，PIF 12 | 佩福十二年計劃上鏈
