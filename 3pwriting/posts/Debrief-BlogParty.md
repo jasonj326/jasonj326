@@ -1,6 +1,7 @@
 ---
 title: 9 月 BlogBlog 同樂會回顧文
 date: 2026-10-07
+updated: 2026-10-08
 year: 2026
 lang: zh-Hant
 slug: Debrief-BlogParty

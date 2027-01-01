@@ -1,5 +1,5 @@
 ---
-title: Q1 2026 Review · Becoming a Builder
+title: "2026 Q1 Review: Becoming a Builder"
 date: 2026-05-03
 updated: 2026-05-14
 year: 2026
