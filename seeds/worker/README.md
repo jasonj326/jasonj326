@@ -43,7 +43,7 @@ iPhone Shortcut  →  this Worker  →  GitHub Contents API
   "ts":           "2026-05-07T22:15:30+08:00",  // optional, defaults to Taipei now
   "tags":         "humor, philosophy",          // optional, string or array
   "derived_from": "2021-12-31-mrps365",         // optional, parent seed id
-  "images":       "<base64 JPEG>\n<base64 JPEG>" // optional, up to 4, one per line (or an array)
+  "images":       "<base64 JPEG or GIF>\n<base64 JPEG or GIF>" // optional, up to 4, one per line (or an array)
 }
 ```
 
@@ -62,15 +62,18 @@ Error (400/401/502):
 `GET /` returns `{ ok: true, worker: "seed-grow", version: "..." }` for
 liveness checks.
 
-## Photos
+## Photos and GIFs
 
-- JPEG only, 1 MB each at most. Resize to 1200 px wide on the client: four photos
-  of that size use about 7 ms of CPU, and the Workers Free plan allows 10 ms.
+- JPEG: 1 MB each at most. Resize to 1200 px wide on the client.
+- GIF: sent as is, because a resize on the client can drop the animation.
+- Up to 4 images per seed, 4 MB in total. This limit keeps the Worker close to the
+  10 ms of CPU time that the Workers Free plan allows.
 - The Worker removes EXIF, XMP, IPTC and comments (GPS, device, time) from every
-  photo, because this repo is public. It keeps the orientation and color profile.
-- Photos go to `seeds/assets/<id>-<n>.jpg`. Text and photos land in one commit, so
-  a seed never goes live without its photos.
-- `commitFiles()` and `IMAGE_DIR` are the only code that knows where photos live.
+  image, because this repo is public. It keeps the orientation and color profile of a
+  photo, and the frames, timing and loop count of a GIF.
+- Images go to `seeds/assets/<id>-<n>.jpg` or `.gif`. Text and images land in one
+  commit, so a seed never goes live without its images.
+- `commitFiles()` and `IMAGE_DIR` are the only code that knows where images live.
 
 ## Local test
 

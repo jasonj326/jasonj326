@@ -18,12 +18,13 @@
  *     tags:          string | string[]  (optional — comma/space-separated or array;
  *                                         year tag y<YYYY> is always added automatically)
  *     derived_from:  string  (optional — parent seed ID like "2021-12-31-mrps365")
- *     images:        string | string[]  (optional — up to 4 base64 JPEGs; a string holds
- *                                         one image per line)
+ *     images:        string | string[]  (optional — up to 4 base64 JPEGs or GIFs, 4 MB in
+ *                                         total; a string holds one image per line)
  *   }
  *
  * Images: the repo is public, so the Worker strips EXIF / XMP / IPTC (GPS location, device,
- * time) from every JPEG, whatever the client did. Text and images land in ONE commit.
+ * time) from every JPEG, whatever the client did. From a GIF it strips comments and XMP and
+ * keeps the animation. Text and images land in ONE commit.
  *
  * Success response (201):
  *   { ok: true, id, path, commit_url }
@@ -32,13 +33,15 @@
  *   { ok: false, error }
  *
  * Changelog:
+ *   1.2.0 — accept animated GIFs in `images`
  *   1.1.0 — accept photos (`images`); text-only requests take the same path as before
  *   1.0.0 — text seeds
  */
 
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const MAX_IMAGES = 4;
-const MAX_IMAGE_BYTES = 1024 * 1024;
+const MAX_IMAGE_BYTES = 1024 * 1024; // per JPEG
+const MAX_TOTAL_BYTES = 4 * 1024 * 1024; // all images; one GIF may use all of it
 const IMAGE_DIR = "seeds/assets";
 
 export default {
@@ -68,7 +71,7 @@ export default {
 
     let images;
     try {
-      images = parseImagesInput(payload.images).map(cleanJpeg);
+      images = parseImagesInput(payload.images).map(cleanImage);
     } catch (err) {
       return jsonError(400, err.message);
     }
@@ -91,7 +94,7 @@ export default {
     const derivedFrom = String(payload.derived_from || "").trim();
     if (derivedFrom) fm.push(`derived_from: ${derivedFrom}`);
     fm.push("---", "", body, "");
-    const imageFiles = images.map((base64, i) => ({ path: `${IMAGE_DIR}/${id}-${i + 1}.jpg`, base64 }));
+    const imageFiles = images.map(({ ext, base64 }, i) => ({ path: `${IMAGE_DIR}/${id}-${i + 1}.${ext}`, base64 }));
     for (const f of imageFiles) fm.push(`![](/${f.path})`, "");
     const fileContent = fm.join("\n");
 
@@ -205,20 +208,79 @@ function parseImagesInput(input) {
     .map((s) => String(s).trim().replace(/^data:image\/\w+;base64,/, ""))
     .filter(Boolean);
   // Line-wrapped base64 looks like many tiny "images"
-  if (list.length > MAX_IMAGES && !list.slice(1).some((s) => s.startsWith("/9j/"))) {
+  if (list.length > MAX_IMAGES && !list.slice(1).some((s) => s.startsWith("/9j/") || isGif(s))) {
     throw new Error("Images are line-wrapped — set Line Breaks to None in Base64 Encode");
   }
   if (list.length > MAX_IMAGES) throw new Error(`Too many images — ${MAX_IMAGES} at most`);
+  const total = list.reduce((sum, s) => sum + (s.length / 4) * 3, 0);
+  if (total > MAX_TOTAL_BYTES) {
+    throw new Error(`Images are ${(total / 1048576).toFixed(1)} MB in total — ${MAX_TOTAL_BYTES / 1048576} MB at most`);
+  }
   return list;
+}
+
+function isGif(b64) {
+  return b64.startsWith("R0lGODlh") || b64.startsWith("R0lGODdh"); // "GIF89a" / "GIF87a"
+}
+
+function cleanImage(b64, index) {
+  return isGif(b64)
+    ? { ext: "gif", base64: cleanGif(b64, index) }
+    : { ext: "jpg", base64: cleanJpeg(b64, index) };
+}
+
+// Decode base64 to a binary string, or return null when it is not valid. The built-in
+// decoder costs a tenth of the CPU time that a regular expression check does.
+function tryDecode(b64) {
+  if (b64.length % 4 !== 0 || b64.includes(" ")) return null;
+  try { return atob(b64); } catch { return null; }
+}
+
+// Return the GIF (base64) without comments and XMP, and nothing after the end marker.
+// The frames are copied as they are, so the animation does not change.
+function cleanGif(b64, index) {
+  const label = `Image ${index + 1}`;
+  const bin = tryDecode(b64);
+  if (bin === null) throw new Error(`${label} is not valid base64`);
+  const at = (i) => {
+    if (i >= bin.length) throw new Error(`${label} is a damaged GIF`);
+    return bin.charCodeAt(i);
+  };
+  const colorTable = (flags) => (flags & 0x80 ? 3 * 2 ** ((flags & 7) + 1) : 0);
+  // Return the position after the zero byte that ends a chain of sub-blocks
+  const skipChain = (i) => { for (let n; (n = at(i)) !== 0; ) i += n + 1; return i + 1; };
+
+  let out = "";
+  let copied = 0;
+  let i = 13 + colorTable(at(10));
+  for (let block; (block = at(i)) !== 0x3b; ) {
+    if (block === 0x2c) {
+      i = skipChain(i + 11 + colorTable(at(i + 9)));
+    } else if (block === 0x21) {
+      const kind = at(i + 1);
+      const end = skipChain(i + 2);
+      // Loop count and color profile are the only application data a picture needs
+      const app = bin.slice(i + 3, i + 3 + at(i + 2));
+      const isNeeded = /^(NETSCAPE2\.0|ANIMEXTS1\.0|ICCRGBG1012)$/.test(app);
+      if (kind === 0xfe || (kind === 0xff && !isNeeded)) {
+        out += bin.slice(copied, i);
+        copied = end;
+      }
+      i = end;
+    } else {
+      throw new Error(`${label} is a damaged GIF`);
+    }
+  }
+  if (copied === 0 && i + 1 === bin.length) return b64;
+  return btoa(out + bin.slice(copied, i + 1));
 }
 
 // Return the JPEG (base64) without EXIF, XMP, IPTC and comments. Only the header is
 // decoded; the pixel data stays base64 so the Worker stays inside its CPU limit.
 function cleanJpeg(b64, index) {
   const label = `Image ${index + 1}`;
-  if (!b64.startsWith("/9j/")) throw new Error(`${label} is not a JPEG — convert it to JPEG first`);
-  // One pass with a negated class: an anchored pattern backtracks and costs 8x the CPU
-  if (b64.length % 4 !== 0 || /[^A-Za-z0-9+/]/.test(b64.replace(/={1,2}$/, ""))) throw new Error(`${label} is not valid base64`);
+  if (!b64.startsWith("/9j/")) throw new Error(`${label} is not a JPEG or GIF — convert it to JPEG first`);
+  if (tryDecode(b64) === null) throw new Error(`${label} is not valid base64`);
   if ((b64.length / 4) * 3 > MAX_IMAGE_BYTES) throw new Error(`${label} is over ${MAX_IMAGE_BYTES / 1048576} MB — resize it first`);
 
   let bytes = decodeBase64(b64.slice(0, 131072));
