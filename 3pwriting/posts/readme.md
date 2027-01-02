@@ -1,7 +1,7 @@
 ---
 title: README · A Guide to Working with Me
 date: 2026-02-23
-updated: 2027-01-01
+updated: 2027-01-02
 year: 2026
 lang: en
 slug: readme
@@ -26,7 +26,7 @@ As a legal builder and startup counsel, I turn regulatory uncertainty into plans
 
 I'm here to help founders and investment teams move forward in the dark, so when we work together, I treat your product, funding, and team as if they were my own.
 
-I'm ready to embark on my venture and adventure whenever I find a great idea and a suitable partner.
+I'm ready to embark on my venture and adventure whenever I find a great idea and a suitable partner. AI safety, with all the challenges and paradigm shifts that come with it, is the field I look forward to working on with like-minded partners.
 
 My other plans are in my [Long Game](/long-game/), and [PIF12](/PIF12/) is one experiment already running.
 
