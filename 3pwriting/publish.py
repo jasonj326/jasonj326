@@ -368,11 +368,11 @@ def build_nav(ui_lang, active=None, lang_switch_url=None):
                       if active == key
                       else "text-slate-500 hover:text-indigo-600 dark:hover:text-emerald-400")
         return (
-            f'<a href="{href}" class="flex items-center gap-1.5 font-mono font-bold tracking-tight transition-colors {active_cls}">'
-            # 768-1023px: full labels without icons, so the bar stays on one line.
-            f'<i data-lucide="{lucide}" class="hidden sm:block md:hidden lg:block w-4 h-4 sm:w-5 sm:h-5"></i>'
+            f'<a href="{href}" class="flex flex-col sm:flex-row items-center gap-1 sm:gap-1.5 font-mono font-bold tracking-tight transition-colors {active_cls}">'
+            # Phone: icon above a short label, five equal columns. 768-1023px: full labels without icons.
+            f'<i data-lucide="{lucide}" class="block md:hidden lg:block w-5 h-5"></i>'
             f'<span class="hidden md:inline">{full}</span>'
-            f'<span class="md:hidden text-base sm:text-sm">{mobile}</span>'
+            f'<span class="md:hidden text-[13px] leading-none sm:text-sm">{mobile}</span>'
             f'</a>'
         )
 
@@ -381,10 +381,10 @@ def build_nav(ui_lang, active=None, lang_switch_url=None):
         target_label = "EN" if is_zh_ui else "中"
         target_full = "English" if is_zh_ui else "中文"
         lang_switch_html = (
-            f'<a href="{lang_switch_url}" class="text-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors flex items-center gap-1" '
+            f'<a href="{lang_switch_url}" class="text-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors flex flex-col sm:flex-row items-center gap-1" '
             f'aria-label="Switch to {target_full}" title="{target_full}">'
-            f'<i data-lucide="languages" class="w-4 h-4 sm:w-5 sm:h-5"></i>'
-            f'<span class="text-xs sm:text-sm font-mono font-bold">{target_label}</span>'
+            f'<i data-lucide="languages" class="w-5 h-5"></i>'
+            f'<span class="text-[13px] leading-none sm:text-sm font-mono font-bold">{target_label}</span>'
             f'</a>'
         )
     else:
@@ -392,16 +392,16 @@ def build_nav(ui_lang, active=None, lang_switch_url=None):
 
     return f"""
   <nav class="sticky top-0 z-40 backdrop-blur-md bg-white/70 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800 transition-colors duration-500">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 min-h-[3.5rem] sm:min-h-[4rem] py-2 flex items-center justify-between gap-x-4">
-          <div class="flex items-center gap-[clamp(10px,20vw_-_54px,18px)] sm:gap-5">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 min-h-[3.5rem] sm:min-h-[4rem] py-2 flex items-center justify-between gap-x-1 sm:gap-x-4">
+          <div class="flex-1 grid grid-cols-5 -ml-2 sm:flex-none sm:flex sm:items-center sm:gap-5 sm:ml-0">
               {link(home_href, 'terminal', L['jason_full'], L['jason_mobile'], 'home')}
               {link(long_href, 'target', L['long_full'], L['long_mobile'], 'long')}
               {link(p3_href, 'book-open', L['p3_full'], L['p3_mobile'], 'p3')}
               {link(qualia_href, 'cpu', L['qualia_full'], L['qualia_mobile'], 'qualia')}
               {link(seeds_href, 'sprout', L['seeds_full'], L['seeds_mobile'], 'seeds')}
           </div>
-          <div class="flex items-center gap-3 sm:gap-4 ml-auto">
-              <div class="flex items-center gap-3 sm:gap-4">
+          <div class="grid grid-cols-2 items-center w-[84px] shrink-0 -mr-2 border-l border-slate-200 dark:border-slate-700/70 sm:flex sm:w-auto sm:gap-4 sm:mr-0 sm:border-l-0 ml-auto">
+              <div class="flex items-center justify-center sm:gap-4">
                   {lang_switch_html}
                   <a href="https://github.com/jasonj326" target="_blank" rel="noopener noreferrer" class="hidden sm:block text-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors" aria-label="GitHub Profile">
                       <svg class="w-4 h-4 sm:w-5 sm:h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -423,9 +423,9 @@ def build_nav(ui_lang, active=None, lang_switch_url=None):
                   </a>
               </div>
               <div class="hidden sm:block w-px h-5 bg-slate-300 dark:bg-slate-700"></div>
-              <button onclick="toggleTheme()" class="p-2 -mr-2 sm:mr-0 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle dark mode">
-                  <i data-lucide="sun" id="icon-sun" class="w-4 h-4 sm:w-5 sm:h-5 text-amber-400 hidden"></i>
-                  <i data-lucide="moon" id="icon-moon" class="w-4 h-4 sm:w-5 sm:h-5 text-slate-600"></i>
+              <button onclick="toggleTheme()" class="p-2 justify-self-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle dark mode">
+                  <i data-lucide="sun" id="icon-sun" class="w-5 h-5 text-amber-400 hidden"></i>
+                  <i data-lucide="moon" id="icon-moon" class="w-5 h-5 text-slate-600"></i>
               </button>
           </div>
       </div>
