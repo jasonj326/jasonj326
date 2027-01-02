@@ -25,15 +25,9 @@
     color: #4f46e5;
 }
 .dark .hero-role { color: #34d399; }
-.hero-intro {
-    margin-top: 12px;
-    font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); line-height: 1.75;
-    color: #334155;
-}
-.dark .hero-intro { color: #cbd5e1; }
 
-/* Focus areas: labels, not buttons */
-.hero-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 20px; }
+/* Focus areas: labels, not buttons. The width limit puts four labels in two even rows on a phone. */
+.hero-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 280px; margin: 20px auto 0; }
 .hero-chip {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-weight: 500; font-size: 14px; line-height: 16px;
@@ -96,7 +90,7 @@
     .flip-card { width: 152px; height: 152px; }
     .hero-name-zh { display: inline-block; margin: 0 0 0 8px; }
     .hero-role { margin-top: 8px; }
-    .hero-chips { justify-content: flex-start; margin-top: 16px; }
+    .hero-chips { justify-content: flex-start; max-width: none; margin: 16px 0 0; }
     .hero-ctas { display: flex; flex-wrap: wrap; max-width: none; margin-top: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { .flip-card-inner, .hero-cta { transition: none; } }
