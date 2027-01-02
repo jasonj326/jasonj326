@@ -98,6 +98,19 @@
       margin-bottom: 0.25rem;
     }
     .dark .now-list > li > strong { color: rgb(241 245 249); }
+    /* Finished books and shows, folded at the end of each list */
+    .done-log { margin-top: 1.25rem; }
+    .done-log > summary {
+      display: flex; align-items: center; gap: 0.5rem;
+      min-height: 44px; cursor: pointer; list-style: none;
+    }
+    .done-log > summary::-webkit-details-marker { display: none; }
+    .done-log > summary:hover { color: rgb(79 70 229); }
+    .dark .done-log > summary:hover { color: rgb(52 211 153); }
+    .done-log > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+    .done-log > summary svg { transition: transform 0.2s; }
+    .done-log[open] > summary svg { transform: rotate(180deg); }
+    .done-log[open] > ul { margin-top: 0.75rem; }
     .completed-tag {
       display: inline-block;
       font-family: ui-monospace, monospace;
@@ -248,18 +261,8 @@
             <p class="text-base text-slate-500 dark:text-slate-400 mt-0.5">Andrew Huberman</p>
           </li>
           <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
-            <span class="font-bold font-mono text-base text-slate-900 dark:text-slate-100">張忠謀自傳</span>
-            <span class="completed-tag">✓ 看完</span>
-            <p class="text-base text-slate-500 dark:text-slate-400 mt-0.5">張忠謀 (Morris Chang)</p>
-          </li>
-          <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
             <span class="font-bold font-mono text-base text-slate-900 dark:text-slate-100">David Copperfield</span>
             <p class="text-base text-slate-500 dark:text-slate-400 mt-0.5">Charles Dickens</p>
-          </li>
-          <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
-            <a href="https://www.amazon.com/Joy-x-Guided-Tour-Math-Infinity/dp/0544105850" target="_blank" rel="noopener" class="inline-link inline-link-plain font-bold font-mono text-base text-slate-900 dark:text-slate-100">The Joy of x</a>
-            <span class="completed-tag">✓ 看完</span>
-            <p class="text-base text-slate-500 dark:text-slate-400 mt-0.5">Steven Strogatz</p>
           </li>
           <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
             <a href="https://www.amazon.com/How-Be-Interesting-Simple-Steps/dp/0761174702" target="_blank" rel="noopener" class="inline-link inline-link-plain font-bold font-mono text-base text-slate-900 dark:text-slate-100">How to Be Interesting (In 10 Simple Steps)</a>
@@ -278,6 +281,21 @@
             <p class="text-base text-slate-500 dark:text-slate-400 mt-0.5">羅伯特·波西格（Robert M. Pirsig）</p>
           </li>
         </ul>
+        <details class="done-log">
+          <summary class="font-mono font-bold text-base text-slate-500 dark:text-slate-400 transition-colors">2026 看完 2 本 <i data-lucide="chevron-down" class="w-5 h-5"></i></summary>
+          <ul class="space-y-4">
+            <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
+              <span class="font-bold font-mono text-base text-slate-900 dark:text-slate-100">張忠謀自傳</span>
+              <span class="completed-tag">✓ 看完</span>
+              <p class="text-base text-slate-500 dark:text-slate-400 mt-0.5">張忠謀 (Morris Chang)</p>
+            </li>
+            <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
+              <a href="https://www.amazon.com/Joy-x-Guided-Tour-Math-Infinity/dp/0544105850" target="_blank" rel="noopener" class="inline-link inline-link-plain font-bold font-mono text-base text-slate-900 dark:text-slate-100">The Joy of x</a>
+              <span class="completed-tag">✓ 看完</span>
+              <p class="text-base text-slate-500 dark:text-slate-400 mt-0.5">Steven Strogatz</p>
+            </li>
+          </ul>
+        </details>
       </div>
 
       <!-- TV Shows -->
@@ -286,29 +304,8 @@
         <ul class="space-y-5">
           <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
             <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
-              <a href="https://en.wikipedia.org/wiki/Chainsaw_Man" target="_blank" rel="noopener" class="inline-link inline-link-plain">鏈鋸人 / Chainsaw Man</a>
-              <span class="completed-tag">✓ 看完</span>
-            </div>
-            <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-              第一季看完、準備開始追漫畫。
-            </p>
-          </li>
-          <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
-            <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
               <a href="https://en.wikipedia.org/wiki/Matlock_(2024_TV_series)" target="_blank" rel="noopener" class="inline-link inline-link-plain">Matlock</a>
               <span class="watching-tag">正在看</span>
-            </div>
-          </li>
-          <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
-            <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
-              <a href="https://en.wikipedia.org/wiki/The_Odyssey_(2026_film)" target="_blank" rel="noopener" class="inline-link inline-link-plain">奧德賽 / The Odyssey</a>
-              <span class="completed-tag">✓ 看完</span>
-            </div>
-          </li>
-          <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
-            <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
-              <a href="https://zh.wikipedia.org/wiki/%E9%9B%99%E5%9B%8D_(2026%E5%B9%B4%E9%9B%BB%E5%BD%B1)" target="_blank" rel="noopener" class="inline-link inline-link-plain">雙囍 / Double Happiness</a>
-              <span class="completed-tag">✓ 看完</span>
             </div>
           </li>
           <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
@@ -326,70 +323,96 @@
           </li>
           <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
             <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
-              <a href="https://en.wikipedia.org/wiki/His_%26_Hers_(2026_TV_series)" target="_blank" rel="noopener" class="inline-link inline-link-plain">His &amp; Hers</a>
-              <span class="completed-tag">✓ 看完</span>
-            </div>
-          </li>
-          <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
-            <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
-              <a href="https://en.wikipedia.org/wiki/Berlin_(Spanish_TV_series)" target="_blank" rel="noopener" class="inline-link inline-link-plain">Berlin and the Lady with an Ermine</a>
-              <span class="completed-tag">✓ 看完</span>
-            </div>
-          </li>
-          <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
-            <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
-              <a href="https://en.wikipedia.org/wiki/Dragon_Ball_Daima" target="_blank" rel="noopener" class="inline-link inline-link-plain">七龍珠 DAIMA / Dragon Ball Daima</a>
-              <span class="completed-tag">✓ 看完</span>
-            </div>
-          </li>
-          <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
-            <div class="font-bold font-mono text-base mb-1">
-              <a href="https://en.wikipedia.org/wiki/Kim%27s_Convenience" target="_blank" rel="noopener" class="inline-link inline-link-plain line-through text-slate-400 dark:text-slate-500">Kim's Convenience</a>
-              <span class="dropped-tag">✗ 棄追</span>
-            </div>
-          </li>
-          <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
-            <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
-              <a href="https://en.wikipedia.org/wiki/Empresses_in_the_Palace" target="_blank" rel="noopener" class="inline-link inline-link-plain">Empresses in the Palace 甄嬛傳</a>
-              <span class="completed-tag">✓ 看完</span>
-            </div>
-            <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-              兩週前才開始追的經典。雖然遲到，但權力鬥爭與平衡轉移實在精彩——像權力遊戲，但王位之爭是透過枕邊細語、毒酒、無所不用其極。
-            </p>
-          </li>
-          <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
-            <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
-              <a href="https://en.wikipedia.org/wiki/Frieren" target="_blank" rel="noopener" class="inline-link inline-link-plain">Frieren《葬送的芙莉蓮》/ 葬送のフリーレン (2nd season)</a>
-              <span class="completed-tag">✓ 看完</span>
-            </div>
-            <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-              一部完美平衡慢與快的動漫——在這個瘋狂追求快多巴胺的時代。
-            </p>
-          </li>
-          <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
-            <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
               <a href="https://en.wikipedia.org/wiki/Lucifer_(TV_series)" target="_blank" rel="noopener" class="inline-link inline-link-plain">Lucifer</a>
             </div>
             <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
               會看是因為 <a href="https://www.threads.com/@jasonj.lai/post/DMxJcN_Pv_Q?xmt=AQF0HmAZLlzJ22zB7-r3eFMoXHoI0j3n7Nkuxgow0Bds2Q" target="_blank" rel="noopener" class="inline-link">我自己在 Threads 寫的</a>關於亞當、夏娃與莉莉絲——而這部劇一直戳人類的恐懼與慾望。
             </p>
           </li>
-          <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
-            <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
-              <a href="https://en.wikipedia.org/wiki/The_Grand_Budapest_Hotel" target="_blank" rel="noopener" class="inline-link inline-link-plain">歡迎光臨布達佩斯大飯店 / The Grand Budapest Hotel</a>
-              <span class="completed-tag">✓ 看完</span>
-            </div>
-          </li>
-          <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
-            <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
-              <a href="https://en.wikipedia.org/wiki/The_Butterfly_Effect" target="_blank" rel="noopener" class="inline-link inline-link-plain">蝴蝶效應 / The Butterfly Effect</a>
-              <span class="completed-tag">✓ 看完</span>
-            </div>
-            <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-              發現有四個結局後重看。
-            </p>
-          </li>
         </ul>
+        <details class="done-log">
+          <summary class="font-mono font-bold text-base text-slate-500 dark:text-slate-400 transition-colors">2026 看完 10 部、棄追 1 部 <i data-lucide="chevron-down" class="w-5 h-5"></i></summary>
+          <ul class="space-y-5">
+            <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
+              <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
+                <a href="https://en.wikipedia.org/wiki/Chainsaw_Man" target="_blank" rel="noopener" class="inline-link inline-link-plain">鏈鋸人 / Chainsaw Man</a>
+                <span class="completed-tag">✓ 看完</span>
+              </div>
+              <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                第一季看完、準備開始追漫畫。
+              </p>
+            </li>
+            <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
+              <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
+                <a href="https://en.wikipedia.org/wiki/The_Odyssey_(2026_film)" target="_blank" rel="noopener" class="inline-link inline-link-plain">奧德賽 / The Odyssey</a>
+                <span class="completed-tag">✓ 看完</span>
+              </div>
+            </li>
+            <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
+              <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
+                <a href="https://zh.wikipedia.org/wiki/%E9%9B%99%E5%9B%8D_(2026%E5%B9%B4%E9%9B%BB%E5%BD%B1)" target="_blank" rel="noopener" class="inline-link inline-link-plain">雙囍 / Double Happiness</a>
+                <span class="completed-tag">✓ 看完</span>
+              </div>
+            </li>
+            <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
+              <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
+                <a href="https://en.wikipedia.org/wiki/His_%26_Hers_(2026_TV_series)" target="_blank" rel="noopener" class="inline-link inline-link-plain">His &amp; Hers</a>
+                <span class="completed-tag">✓ 看完</span>
+              </div>
+            </li>
+            <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
+              <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
+                <a href="https://en.wikipedia.org/wiki/Berlin_(Spanish_TV_series)" target="_blank" rel="noopener" class="inline-link inline-link-plain">Berlin and the Lady with an Ermine</a>
+                <span class="completed-tag">✓ 看完</span>
+              </div>
+            </li>
+            <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
+              <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
+                <a href="https://en.wikipedia.org/wiki/Dragon_Ball_Daima" target="_blank" rel="noopener" class="inline-link inline-link-plain">七龍珠 DAIMA / Dragon Ball Daima</a>
+                <span class="completed-tag">✓ 看完</span>
+              </div>
+            </li>
+            <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
+              <div class="font-bold font-mono text-base mb-1">
+                <a href="https://en.wikipedia.org/wiki/Kim%27s_Convenience" target="_blank" rel="noopener" class="inline-link inline-link-plain line-through text-slate-400 dark:text-slate-500">Kim's Convenience</a>
+                <span class="dropped-tag">✗ 棄追</span>
+              </div>
+            </li>
+            <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
+              <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
+                <a href="https://en.wikipedia.org/wiki/Empresses_in_the_Palace" target="_blank" rel="noopener" class="inline-link inline-link-plain">Empresses in the Palace 甄嬛傳</a>
+                <span class="completed-tag">✓ 看完</span>
+              </div>
+              <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                兩週前才開始追的經典。雖然遲到，但權力鬥爭與平衡轉移實在精彩——像權力遊戲，但王位之爭是透過枕邊細語、毒酒、無所不用其極。
+              </p>
+            </li>
+            <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
+              <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
+                <a href="https://en.wikipedia.org/wiki/Frieren" target="_blank" rel="noopener" class="inline-link inline-link-plain">Frieren《葬送的芙莉蓮》/ 葬送のフリーレン (2nd season)</a>
+                <span class="completed-tag">✓ 看完</span>
+              </div>
+              <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                一部完美平衡慢與快的動漫——在這個瘋狂追求快多巴胺的時代。
+              </p>
+            </li>
+            <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
+              <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
+                <a href="https://en.wikipedia.org/wiki/The_Grand_Budapest_Hotel" target="_blank" rel="noopener" class="inline-link inline-link-plain">歡迎光臨布達佩斯大飯店 / The Grand Budapest Hotel</a>
+                <span class="completed-tag">✓ 看完</span>
+              </div>
+            </li>
+            <li class="border-l-2 border-slate-300 dark:border-slate-700 pl-5">
+              <div class="font-bold font-mono text-base text-slate-900 dark:text-slate-100 mb-1">
+                <a href="https://en.wikipedia.org/wiki/The_Butterfly_Effect" target="_blank" rel="noopener" class="inline-link inline-link-plain">蝴蝶效應 / The Butterfly Effect</a>
+                <span class="completed-tag">✓ 看完</span>
+              </div>
+              <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                發現有四個結局後重看。
+              </p>
+            </li>
+          </ul>
+        </details>
       </div>
     </section>
 
