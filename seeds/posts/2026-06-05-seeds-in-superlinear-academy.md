@@ -3,6 +3,7 @@ id: 2026-06-05-seeds-in-superlinear-academy
 ts: "2026-06-05T13:39:10+08:00"
 tags:
   - y2026
+  - AI
   - reflection
 derived_from:
 updated_at: "2026-06-12T12:05:32+08:00"

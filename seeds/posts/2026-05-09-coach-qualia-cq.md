@@ -3,6 +3,7 @@ id: "2026-05-09-coach-qualia-cq"
 ts: "2026-05-09T18:40:00+08:00"
 tags:
   - y2026
+  - AI
   - builder
 updated_at: "2026-05-09T21:04:40+08:00"
 

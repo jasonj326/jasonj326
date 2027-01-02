@@ -10,6 +10,7 @@ Usage:
 from __future__ import annotations
 import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -50,6 +51,16 @@ def is_full_iso(value: str | None) -> bool:
     return bool(value and re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}", value))
 
 
+def only_tags_changed(path: Path, text: str) -> bool:
+    """True if the committed version differs from this one only in its tags block.
+    New tags are filing, not an edit, so the seed must not show "(updated ...)"."""
+    old = subprocess.run(["git", "show", f"HEAD:{path.as_posix()}"], capture_output=True, text=True, encoding="utf-8")
+    if old.returncode != 0:
+        return False
+    no_tags = lambda s: re.sub(r"^tags:.*\n(?:[ \t]*-.*\n)*", "", s, count=1, flags=re.MULTILINE)
+    return no_tags(old.stdout) == no_tags(text)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     group = parser.add_mutually_exclusive_group(required=True)
@@ -75,7 +86,7 @@ def main() -> int:
         fm = set_field(fm, "ts", args.now)
 
     # --modified: also stamp updated_at
-    if args.modified:
+    if args.modified and not only_tags_changed(path, text):
         fm = set_field(fm, "updated_at", args.now)
 
     new_text = f"---\n{fm}\n---\n{body}"

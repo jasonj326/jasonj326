@@ -3,6 +3,7 @@ id: 2026-05-15-miminize-friction
 ts: "2026-05-15T10:51:11+08:00"
 tags:
   - y2026
+  - AI
   - Decisionmaking
 updated_at: "2026-05-17T10:35:08+08:00"
 ---

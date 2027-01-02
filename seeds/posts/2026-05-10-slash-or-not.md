@@ -3,6 +3,7 @@ id: 2026-05-10-slash-or-not
 ts: "2026-05-10T20:54:36+08:00"
 tags:
   - y2026
+  - AI
   - Decisionmaking
 updated_at:
 ---

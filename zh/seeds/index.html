@@ -184,7 +184,7 @@
     #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 10px 18px; background: rgb(15 23 42 / 0.95); color: white; font-family: ui-monospace, monospace; font-size: 13px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60; }
     #toast.show { opacity: 1; }
 
-    /* Month nav (sticky right side, md+ only) */
+    /* Month nav (sticky right side, lg+ only) */
     #month-nav {
       position: fixed;
       right: 1.25rem;
@@ -296,16 +296,16 @@
         </div>
       </div>
 
+      <!-- Tag filter chips (populated by JS) -->
+      <div id="tag-chips" class="flex flex-wrap gap-1.5 text-sm"></div>
+
       <!-- Status filter chips -->
-      <div class="flex flex-wrap gap-1.5 text-xs">
+      <div class="flex flex-wrap gap-1.5 text-sm">
         <button class="status-chip active px-3 py-1 rounded-full border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono" data-status="all">全部</button>
         <button class="status-chip px-3 py-1 rounded-full border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono" data-status="dormant"><span class="status-dormant">●</span> 沉睡中</button>
         <button class="status-chip px-3 py-1 rounded-full border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono" data-status="sprouted"><span class="status-sprouted">●</span> 發芽</button>
         <button class="status-chip px-3 py-1 rounded-full border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono" data-status="archived"><span class="status-archived">●</span> 石化</button>
       </div>
-
-      <!-- Tag filter chips (populated by JS) -->
-      <div id="tag-chips" class="flex flex-wrap gap-1.5 text-xs"></div>
 
       <!-- Result count -->
       <div id="result-count" class="text-xs text-slate-500 dark:text-slate-400 font-mono"></div>
@@ -326,8 +326,8 @@
 
   </main>
 
-  <!-- Month nav (sticky right, md+ only) -->
-  <aside id="month-nav" class="hidden md:block" aria-label="Jump to month"></aside>
+  <!-- Month nav (sticky right, lg+ only: below that it would cover the text) -->
+  <aside id="month-nav" class="hidden lg:block" aria-label="Jump to month"></aside>
 
   <!-- Resurface modal -->
   <div id="resurface-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 hidden" onclick="if(event.target===this) closeResurface()">
@@ -606,30 +606,39 @@
       const TAG_CLR = {builder:'tag-builder', legal:'tag-legal', invites:'tag-invites'};
       const TAG_LABEL = {builder:'建造者', legal:'法律', invites:'邀請', storytelling:'表達', 'Mr.PS':'猜招先生'};
       const ranked = Object.entries(tagCounts).sort((a,b) => b[1] - a[1]);
-      const top = ranked.slice(0, 20);
-      const shown = new Set(top.map(([t]) => t));
-      // Always surface curated/colored tags even when their count falls past the top-20 cut
-      Object.keys(TAG_CLR).forEach(t => { if (tagCounts[t] && !shown.has(t)) { top.push([t, tagCounts[t]]); shown.add(t); } });
-      const rest = ranked.filter(([t]) => !shown.has(t));
+      // The wall opens with this short list, in this order. Every other tag sits behind the "more" button.
+      const TAG_MAIN = ['builder', 'PIF12', 'AI', 'legal', 'invites'];
+      const top = TAG_MAIN.filter(t => tagCounts[t]).map(t => [t, tagCounts[t]]);
+      const rest = ranked.filter(([t]) => !TAG_MAIN.includes(t));
       const chip = ([tag, count], extra) => `<button class="tag-chip ${TAG_CLR[tag] || ''}${extra ? ' tag-extra hidden' : ''} px-2.5 py-1 rounded-full border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono" data-tag="${escapeHtml(tag)}">${escapeHtml(TAG_LABEL[tag] || tag)} <span class="text-slate-400">${count}</span></button>`;
       const html = ['<button class="tag-chip active px-2.5 py-1 rounded-full border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono" data-tag="">全部標籤</button>'];
       top.forEach(t => html.push(chip(t, false)));
       rest.forEach(t => html.push(chip(t, true)));
       if (rest.length) html.push(`<button id="tag-more-btn" type="button" class="tag-chip px-2.5 py-1 rounded-full border border-dashed border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono text-slate-500 dark:text-slate-400">+${rest.length} 更多</button>`);
       $('tag-chips').innerHTML = html.join('');
+      markActiveTag();
       $('tag-chips').addEventListener('click', e => {
         const btn = e.target.closest('.tag-chip');
         if (!btn) return;
         if (btn.id === 'tag-more-btn') {
           const expanded = $('tag-chips').classList.toggle('tags-expanded');
-          $('tag-chips').querySelectorAll('.tag-extra').forEach(el => el.classList.toggle('hidden', !expanded));
+          $('tag-chips').querySelectorAll('.tag-extra').forEach(el => el.classList.toggle('hidden', !expanded && !el.classList.contains('active')));
           btn.textContent = expanded ? '收合' : `+${rest.length} 更多`;
           return;
         }
-        document.querySelectorAll('.tag-chip').forEach(b => b.classList.remove('active', 'bg-indigo-100', 'dark:bg-emerald-900/40'));
-        btn.classList.add('active', 'bg-indigo-100', 'dark:bg-emerald-900/40');
         state.tag = btn.dataset.tag || null;
+        markActiveTag();
         applyFilters();
+      });
+    }
+
+    // Highlight the chosen tag. A folded tag stays visible while it is the active filter.
+    function markActiveTag() {
+      const expanded = $('tag-chips').classList.contains('tags-expanded');
+      document.querySelectorAll('.tag-chip[data-tag]').forEach(b => {
+        const on = b.dataset.tag === (state.tag || '');
+        ['active', 'bg-indigo-100', 'dark:bg-emerald-900/40'].forEach(c => b.classList.toggle(c, on));
+        if (b.classList.contains('tag-extra')) b.classList.toggle('hidden', !on && !expanded);
       });
     }
 
@@ -973,10 +982,7 @@
         if (!tag) return;
         leaveFocus();
         state.tag = tag;
-        // Sync top filter chip active state
-        document.querySelectorAll('.tag-chip').forEach(b => b.classList.remove('active', 'bg-indigo-100', 'dark:bg-emerald-900/40'));
-        const topChip = document.querySelector(`.tag-chip[data-tag="${CSS.escape(tag)}"]`);
-        if (topChip) topChip.classList.add('active', 'bg-indigo-100', 'dark:bg-emerald-900/40');
+        markActiveTag();
         applyFilters();
         // Scroll to top so user sees filtered list
         window.scrollTo({ top: 0, behavior: 'instant' });

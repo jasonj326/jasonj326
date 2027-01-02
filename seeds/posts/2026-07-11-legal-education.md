@@ -3,6 +3,7 @@ id: 2026-07-11-legal-education
 ts: 2026-07-11T15:03:26+08:00
 tags:
   - y2026
+  - AI
   - reflection
 ---
 

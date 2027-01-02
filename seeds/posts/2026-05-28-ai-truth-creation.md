@@ -3,6 +3,7 @@ id: 2026-05-28-ai-truth-creation
 ts: "2026-05-29T12:31:29+08:00"
 tags:
   - y2026
+  - AI
   - reflection
 derived_from:
   - 2021-08-24-mrps236
