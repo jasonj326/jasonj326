@@ -20,7 +20,7 @@
 ## Quests
 
 > Each row is one quest on the main quest card: a title with an i icon. A click on it shows `detail` and `action`.
-> `when`: `now` shows all the time (keep it to two). `future` shows after the button is opened. Add, delete or reorder rows freely.
+> `when`: `now` shows all the time (keep it to two). `future` shows after the button is opened. Add, delete or reorder rows freely. On wide screens the first half of the rows goes in the left column and the rest in the right.
 > `detail` can hold links, `[text](url)`. `<br>` starts a new line. A line that starts with `- ` is a journal bullet: `- 2027.1.3 text` or `- 2027.3.8–4.30 text`. Put ` / ` (with spaces) between places, so a name does not break in two.
 > The list of places in `souls` also stands in `/about/` and `/zh/about/` as plain HTML. Change those pages too.
 > `action` is the first step: plain text or one link. Leave `detail` or `action` blank to hide it; with both blank, the i icon is hidden too.
