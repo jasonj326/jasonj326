@@ -3,43 +3,46 @@
 
 /* === Hero ===
    Reading order: name, role, primary button. Everything else stays quiet.
-   Mobile first (390px); the row layout starts at 640px. Spacing uses 4px steps. */
+   Phone: photo and name side by side, then tags and buttons, all on one left edge.
+   From 640px: photo on the left, everything else in one column beside it. */
 .hero {
-    display: flex; flex-direction: column; align-items: center; gap: 24px;
-    text-align: center;
+    display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 18px; align-items: center;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
 }
+.hero-text { display: contents; }
 .hero-name {
-    font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem); font-weight: 700;
+    grid-column: 2; align-self: end;
+    font-size: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem); font-weight: 700;
     line-height: 1.2; letter-spacing: -.012em; word-spacing: .06em;
 }
-.hero-name-zh {
-    display: block; margin-top: 4px;
-    font-size: clamp(1.1875rem, 1.05rem + .55vw, 1.5rem); font-weight: 500;
-    line-height: 1.4; letter-spacing: .04em; color: #475569;
+:lang(zh) .hero-name { letter-spacing: .04em; }
+.hero-name-alt {
+    display: block; margin-top: 2px;
+    font-size: clamp(1.125rem, .95rem + .7vw, 1.5rem); font-weight: 500;
+    line-height: 1.4; letter-spacing: 0; color: #475569;
 }
-.dark .hero-name-zh { color: #94a3b8; }
+.dark .hero-name-alt { color: #94a3b8; }
 .hero-role {
-    margin-top: 16px;
-    font-size: clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight: 600; line-height: 1.4;
+    grid-column: 2; align-self: start; margin-top: 4px;
+    font-size: clamp(1.1875rem, 1.05rem + .5vw, 1.5rem); font-weight: 600; line-height: 1.4;
     color: #4f46e5;
 }
 .dark .hero-role { color: #34d399; }
 
-/* Focus areas: labels, not buttons. The width limit puts four labels in two even rows on a phone. */
-.hero-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 280px; margin: 20px auto 0; }
+/* Focus areas: labels, not buttons. Three labels fit in one row on a phone. */
+.hero-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
 .hero-chip {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-weight: 500; font-size: 14px; line-height: 16px;
-    padding: 6px 12px; border-radius: 9999px;
+    font-weight: 500; font-size: 13px; line-height: 16px;
+    padding: 6px 9px; border-radius: 9999px;
     background: rgba(15,23,42,.06); color: #475569;
 }
 .dark .hero-chip { background: rgba(148,163,184,.13); color: #cbd5e1; }
 
 /* Buttons: solid = first choice, outlined = second, faint outline = third */
 .hero-ctas {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-    width: 100%; max-width: 400px; margin: 28px auto 0;
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px;
 }
 .hero-cta {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -67,31 +70,35 @@
 .hero-cta-ghost { background: transparent; border-color: #cbd5e1; color: #334155; }
 .dark .hero-cta-ghost { background: transparent; border-color: #334155; color: #cbd5e1; }
 
-/* Photo: turns over to the wizard drawing on hover, or on tap */
-.flip-card { perspective: 800px; width: 112px; height: 112px; flex-shrink: 0; }
-.flip-card-ring { width: 100%; height: 100%; padding: 2px; border-radius: 9999px; background: #a5b4fc; }
-.dark .flip-card-ring { background: #4d8f7b; }
+/* Photo: turns over to the wizard drawing on hover, or on tap.
+   The perspective must sit on the direct parent of the part that turns, or the turn looks flat. */
+.flip-card { width: 96px; height: 96px; flex-shrink: 0; grid-row: 1 / 3; }
+.flip-card-ring { perspective: 420px; width: 100%; height: 100%; }
 .flip-card-inner {
     position: relative; width: 100%; height: 100%;
-    transition: transform .6s cubic-bezier(.4,0,.2,1); transform-style: preserve-3d;
+    transition: transform .8s cubic-bezier(.45,.05,.35,1); transform-style: preserve-3d;
 }
 .flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
 @media (hover: hover) { .flip-card:hover .flip-card-inner { transform: rotateY(180deg); } }
 .flip-card-front, .flip-card-back {
     position: absolute; inset: 0; overflow: hidden; border-radius: 9999px;
+    border: 2px solid #a5b4fc; /* the ring turns with the photo, like a coin */
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
+.dark .flip-card-front, .dark .flip-card-back { border-color: #4d8f7b; }
 .flip-card-front { z-index: 2; }
 .flip-card-back { transform: rotateY(180deg); }
 .flip-card img { width: 100%; height: 100%; object-fit: cover; }
 
 @media (min-width: 640px) {
-    .hero { flex-direction: row; gap: 40px; text-align: left; }
+    .hero { display: flex; gap: 40px; }
+    .hero-text { display: block; min-width: 0; }
     .flip-card { width: 152px; height: 152px; }
-    .hero-name-zh { display: inline-block; margin: 0 0 0 8px; }
+    .hero-name-alt { display: inline-block; margin: 0 0 0 8px; }
     .hero-role { margin-top: 8px; }
-    .hero-chips { justify-content: flex-start; max-width: none; margin: 16px 0 0; }
-    .hero-ctas { display: flex; flex-wrap: wrap; max-width: none; margin-top: 28px; }
+    .hero-chips { gap: 8px; margin-top: 16px; }
+    .hero-chip { font-size: 14px; padding: 6px 12px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; margin-top: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { .flip-card-inner, .hero-cta { transition: none; } }
 

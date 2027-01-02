@@ -271,20 +271,39 @@ def git_last_modified(path):
     return _git_mtime_cache[path]
 
 
+# Footer shared by every article and list page. Same markup as the hand-written pages:
+# contacts first, then Privacy / Contribute / licence, then the copyright line.
+FOOTER_EN = """  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 mt-12">
+      <div class="max-w-4xl mx-auto px-6 font-sans text-base text-slate-500 dark:text-slate-400">
+          <p class="flex flex-wrap gap-x-6 font-semibold text-slate-700 dark:text-slate-200">
+              <a href="https://github.com/jasonj326" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-[44px] hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors"><svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.24c3-.34 6-1.53 6-6.76a5.5 5.5 0 0 0-1.5-3.8 5.4 5.4 0 0 0-.15-3.8s-1.2-.38-3.9 1.5a13.38 13.38 0 0 0-7 0C6.2 1.62 5 2 5 2a5.4 5.4 0 0 0-.15 3.8A5.5 5.5 0 0 0 3 9.5c0 5.23 3 6.42 6 6.76a4.8 4.8 0 0 0-1 3.24v4"></path></svg> GitHub</a>
+              <a href="https://linkedin.com/in/psjasonlai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-[44px] hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors"><svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg> LinkedIn</a>
+              <a href="mailto:hello@jasonjlai.net" class="inline-flex items-center gap-2 min-h-[44px] hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors"><svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg> Email</a>
+          </p>
+          <div class="md:flex md:items-center md:gap-6">
+              <p class="flex flex-wrap gap-x-6"><a href="/privacy/" class="inline-flex items-center min-h-[40px] hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors">Privacy</a> <a href="/contribute/" class="inline-flex items-center min-h-[40px] hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors">Contribute</a> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" class="inline-flex items-center min-h-[40px] hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors">CC BY 4.0</a></p>
+              <p class="mt-3 md:mt-0">© <span id="current-year"></span> <a href="/about/" class="hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors">Jason J. Lai</a></p>
+          </div>
+      </div>
+  </footer>"""
+
+FOOTER_ZH = """  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 mt-12">
+      <div class="max-w-4xl mx-auto px-6 font-sans text-base text-slate-500 dark:text-slate-400">
+          <p class="flex flex-wrap gap-x-6 font-semibold text-slate-700 dark:text-slate-200">
+              <a href="https://github.com/jasonj326" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-[44px] hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors"><svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.24c3-.34 6-1.53 6-6.76a5.5 5.5 0 0 0-1.5-3.8 5.4 5.4 0 0 0-.15-3.8s-1.2-.38-3.9 1.5a13.38 13.38 0 0 0-7 0C6.2 1.62 5 2 5 2a5.4 5.4 0 0 0-.15 3.8A5.5 5.5 0 0 0 3 9.5c0 5.23 3 6.42 6 6.76a4.8 4.8 0 0 0-1 3.24v4"></path></svg> GitHub</a>
+              <a href="https://linkedin.com/in/psjasonlai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-[44px] hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors"><svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg> LinkedIn</a>
+              <a href="mailto:hello@jasonjlai.net" class="inline-flex items-center gap-2 min-h-[44px] hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors"><svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg> 寫信</a>
+          </p>
+          <div class="md:flex md:items-center md:gap-6">
+              <p class="flex flex-wrap gap-x-6"><a href="/zh/privacy/" class="inline-flex items-center min-h-[40px] hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors">隱私</a> <a href="/zh/contribute/" class="inline-flex items-center min-h-[40px] hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors">支持</a> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" class="inline-flex items-center min-h-[40px] hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors">CC BY 4.0</a></p>
+              <p class="mt-3 md:mt-0">© <span id="current-year"></span> <a href="/zh/about/" class="hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors">賴建順</a></p>
+          </div>
+      </div>
+  </footer>"""
+
+
 def build_footer(lang):
-    """Bilingual footer matching site-wide pattern (ZH paths + ZH labels + 賴建順 link to /zh/about/).
-    Order: Privacy · Contribute · [Name] © year · CC BY 4.0 (author before license)."""
-    if is_zh(lang):
-        return ('  <footer class="border-t border-slate-200 dark:border-slate-800 py-12 mt-12">\n'
-                '    <div class="max-w-4xl mx-auto px-6 flex flex-col justify-center items-center gap-3 text-sm font-mono text-slate-500">\n'
-                '        <p class="text-center"><a href="/zh/privacy/" class="underline decoration-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400">隱私</a> · <a href="/zh/contribute/" class="underline decoration-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400">支持</a> · <a href="/zh/about/" class="underline decoration-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400">賴建順</a> © <span id="current-year"></span> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" class="underline decoration-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400">CC BY 4.0</a></p>\n'
-                '    </div>\n'
-                '  </footer>')
-    return ('  <footer class="border-t border-slate-200 dark:border-slate-800 py-12 mt-12">\n'
-            '    <div class="max-w-4xl mx-auto px-6 flex flex-col justify-center items-center gap-3 text-sm font-mono text-slate-500">\n'
-            '        <p class="text-center"><a href="/privacy/" class="underline decoration-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400">Privacy</a> · <a href="/contribute/" class="underline decoration-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400">Contribute</a> · <a href="/about/" class="underline decoration-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400">Jason J. Lai</a> © <span id="current-year"></span> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" class="underline decoration-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400">CC BY 4.0</a></p>\n'
-            '    </div>\n'
-            '  </footer>')
+    return FOOTER_ZH if is_zh(lang) else FOOTER_EN
 
 
 def is_zh(lang):
@@ -351,9 +370,9 @@ def build_nav(ui_lang, active=None, lang_switch_url=None):
         return (
             f'<a href="{href}" class="flex items-center gap-1.5 font-mono font-bold tracking-tight transition-colors {active_cls}">'
             # 768-1023px: full labels without icons, so the bar stays on one line.
-            f'<i data-lucide="{lucide}" class="w-4 h-4 sm:w-5 sm:h-5 md:hidden lg:block"></i>'
+            f'<i data-lucide="{lucide}" class="hidden sm:block md:hidden lg:block w-4 h-4 sm:w-5 sm:h-5"></i>'
             f'<span class="hidden md:inline">{full}</span>'
-            f'<span class="md:hidden text-sm">{mobile}</span>'
+            f'<span class="md:hidden text-base sm:text-sm">{mobile}</span>'
             f'</a>'
         )
 
@@ -373,8 +392,8 @@ def build_nav(ui_lang, active=None, lang_switch_url=None):
 
     return f"""
   <nav class="sticky top-0 z-40 backdrop-blur-md bg-white/70 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800 transition-colors duration-500">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 min-h-[4rem] py-2 flex flex-wrap items-center justify-between gap-y-2 gap-x-4">
-          <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 min-h-[3.5rem] sm:min-h-[4rem] py-2 flex items-center justify-between gap-x-4">
+          <div class="flex items-center gap-[clamp(10px,20vw_-_54px,18px)] sm:gap-5">
               {link(home_href, 'terminal', L['jason_full'], L['jason_mobile'], 'home')}
               {link(long_href, 'target', L['long_full'], L['long_mobile'], 'long')}
               {link(p3_href, 'book-open', L['p3_full'], L['p3_mobile'], 'p3')}
@@ -384,19 +403,19 @@ def build_nav(ui_lang, active=None, lang_switch_url=None):
           <div class="flex items-center gap-3 sm:gap-4 ml-auto">
               <div class="flex items-center gap-3 sm:gap-4">
                   {lang_switch_html}
-                  <a href="https://github.com/jasonj326" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors" aria-label="GitHub Profile">
+                  <a href="https://github.com/jasonj326" target="_blank" rel="noopener noreferrer" class="hidden sm:block text-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors" aria-label="GitHub Profile">
                       <svg class="w-4 h-4 sm:w-5 sm:h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.24c3-.34 6-1.53 6-6.76a5.5 5.5 0 0 0-1.5-3.8 5.4 5.4 0 0 0-.15-3.8s-1.2-.38-3.9 1.5a13.38 13.38 0 0 0-7 0C6.2 1.62 5 2 5 2a5.4 5.4 0 0 0-.15 3.8A5.5 5.5 0 0 0 3 9.5c0 5.23 3 6.42 6 6.76a4.8 4.8 0 0 0-1 3.24v4"></path>
                       </svg>
                   </a>
-                  <a href="https://linkedin.com/in/psjasonlai" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors" aria-label="LinkedIn Profile">
+                  <a href="https://linkedin.com/in/psjasonlai" target="_blank" rel="noopener noreferrer" class="hidden sm:block text-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors" aria-label="LinkedIn Profile">
                       <svg class="w-4 h-4 sm:w-5 sm:h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                           <rect x="2" y="9" width="4" height="12"></rect>
                           <circle cx="4" cy="4" r="2"></circle>
                       </svg>
                   </a>
-                  <a href="mailto:hello@jasonjlai.net" class="text-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors" aria-label="Email Contact">
+                  <a href="mailto:hello@jasonjlai.net" class="hidden sm:block text-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400 transition-colors" aria-label="Email Contact">
                       <svg class="w-4 h-4 sm:w-5 sm:h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
@@ -862,15 +881,20 @@ REDIRECT_STUB_TMPL = """<!DOCTYPE html>
 
 # --- Builders ---
 
-def build_tags_nav(active_tag, all_tags, ui_lang):
-    """All Logs + tag chip buttons. Display labels come from UI_LABELS[ui_lang]."""
+def tags_in(posts):
+    """Lowercase tags used by at least one of these posts."""
+    return {t.lower() for p in posts for t in p["tags"]}
+
+def build_tags_nav(active_tag, lang_tags, ui_lang):
+    """All Logs + tag chip buttons. Display labels come from UI_LABELS[ui_lang].
+    lang_tags holds only the tags that have a post in this language, so no button opens an empty list."""
     L = UI_LABELS[ui_lang]
     site_root = L["site_root_3pwriting"]
     tag_labels = L["tag_labels"]
 
     core_tags = ['playbooks', 'partnership', 'playgrounds']
-    display_tags = ['all'] + core_tags
-    other_tags = sorted([t for t in all_tags if t.lower() not in core_tags and t.lower() != 'all'])
+    display_tags = ['all'] + [t for t in core_tags if t in lang_tags]
+    other_tags = sorted(t for t in lang_tags if t not in core_tags and t != 'all')
     display_tags.extend(other_tags)
 
     html_parts = []
@@ -924,8 +948,9 @@ def build_articles_html(post_chunk, ui_lang):
         items_html_list.append(card_html)
     return "\n".join(items_html_list)
 
-def generate_paginated_list(posts_subset, out_base_dir, url_base, active_tag, all_tags, ui_lang):
-    """Render paginated index/tag pages. ui_lang controls UI text + nav language."""
+def generate_paginated_list(posts_subset, out_base_dir, url_base, active_tag, lang_tags, ui_lang, in_other_lang=True):
+    """Render paginated index/tag pages. ui_lang controls UI text + nav language.
+    in_other_lang=False: the other language has no such list, so its switch goes to that 3P index."""
     ensure_dir(out_base_dir)
     L = UI_LABELS[ui_lang]
     chunks = [posts_subset[i:i + POSTS_PER_PAGE] for i in range(0, max(1, len(posts_subset)), POSTS_PER_PAGE)] or [[]]
@@ -935,6 +960,8 @@ def generate_paginated_list(posts_subset, out_base_dir, url_base, active_tag, al
         lang_switch_url = "/zh" + url_base
     else:
         lang_switch_url = url_base.replace("/zh/", "/", 1)
+    if not in_other_lang:
+        lang_switch_url = UI_LABELS["zh-Hant" if ui_lang == "en" else "en"]["site_root_3pwriting"]
     nav_html = build_nav(ui_lang, active="p3", lang_switch_url=lang_switch_url)
     for i, chunk in enumerate(chunks):
         page_num = i + 1
@@ -945,7 +972,7 @@ def generate_paginated_list(posts_subset, out_base_dir, url_base, active_tag, al
         if page_num > 1: prev_url = url_base if page_num == 2 else f"{url_base}page{page_num-1}/"
         if page_num < total_pages: next_url = f"{url_base}page{page_num+1}/"
 
-        tags_nav_html = build_tags_nav(active_tag, all_tags, ui_lang)
+        tags_nav_html = build_tags_nav(active_tag, lang_tags, ui_lang)
         pagination_html = build_pagination_html(prev_url, next_url, page_num, total_pages, ui_lang)
         articles_html = build_articles_html(chunk, ui_lang)
 
@@ -985,7 +1012,7 @@ def generate_redirect_stubs(posts):
             stub_count += 1
     return stub_count
 
-def generate_sitemap(posts, all_tags):
+def generate_sitemap(posts):
     """sitemap.xml at repo root: static pages + 3pwriting articles + tag listings (EN+ZH)."""
     # lastmod has to earn its keep: crawlers discount the field entirely on sites
     # where every page always claims today. Each kind of page gets a real date.
@@ -996,16 +1023,15 @@ def generate_sitemap(posts, all_tags):
         page_file = REPO_ROOT / path.strip("/") / "index.html"
         entries.append((SITE_URL + path, git_last_modified(page_file) or today, freq, priority))
     # Tag listings — a tag page changes when one of its articles does
+    # in that language. A tag with no article in a language has no page to list.
     tag_dates = {}
     for p in posts:
+        base = "/zh/3pwriting/" if is_zh(p["final_lang"]) else "/3pwriting/"
         for tag in p["tags"]:
-            d = effective_updated(p)
-            if d > tag_dates.get(tag.lower(), ""):
-                tag_dates[tag.lower()] = d
-    for tag in sorted(all_tags):
-        d = tag_dates.get(tag.lower(), today)
-        entries.append((f"{SITE_URL}/3pwriting/{tag.lower()}/", d, "weekly", "0.5"))
-        entries.append((f"{SITE_URL}/zh/3pwriting/{tag.lower()}/", d, "weekly", "0.5"))
+            path = f"{base}{tag.lower()}/"
+            tag_dates[path] = max(effective_updated(p), tag_dates.get(path, ""))
+    for path in sorted(tag_dates):
+        entries.append((SITE_URL + path, tag_dates[path], "weekly", "0.5"))
     # Articles — full_link already routes to /zh/ for ZH posts.
     # effective_updated, not date: a post Jason keeps refreshing (the BlogBlog
     # submission list) would otherwise sit at its original publish date forever.
@@ -1076,7 +1102,6 @@ def generate_feed(raw_posts, lang_families, lang_filter=None, out_filename="feed
 
 def main():
     posts = []
-    all_tags_set = set()
     ensure_dir(POSTS_DIR)
 
     raw_posts = []
@@ -1124,7 +1149,6 @@ def main():
 
             raw_tags = fm.get("tags", [])
             tags_list = [t.strip() for t in raw_tags.split(',')] if isinstance(raw_tags, str) else raw_tags
-            for t in tags_list: all_tags_set.add(t)
             pinned = bool(fm.get("pinned", False))
 
             article_image = fm.get("image")
@@ -1348,21 +1372,24 @@ def main():
         })
 
     posts.sort(key=lambda x: (x["pinned"], x["date"]), reverse=True)
-    all_tags = list(all_tags_set)
 
-    # Index pages — split EN vs ZH
+    # Index pages and tag pages — split EN vs ZH
     en_posts = [p for p in posts if not is_zh(p["final_lang"])]
     zh_posts = [p for p in posts if is_zh(p["final_lang"])]
-    generate_paginated_list(en_posts, SITE_DIR, "/3pwriting/", "all", all_tags, ui_lang="en")
-    generate_paginated_list(zh_posts, ZH_BASE, "/zh/3pwriting/", "all", all_tags, ui_lang="zh-Hant")
-
-    # Tag pages — split EN vs ZH
-    for tag in all_tags:
-        tag_lower = tag.lower()
-        en_tag = [p for p in en_posts if any(t.lower() == tag_lower for t in p["tags"])]
-        zh_tag = [p for p in zh_posts if any(t.lower() == tag_lower for t in p["tags"])]
-        generate_paginated_list(en_tag, SITE_DIR / tag_lower, f"/3pwriting/{tag_lower}/", tag, all_tags, ui_lang="en")
-        generate_paginated_list(zh_tag, ZH_BASE / tag_lower, f"/zh/3pwriting/{tag_lower}/", tag, all_tags, ui_lang="zh-Hant")
+    lists = (("en", en_posts, SITE_DIR, "/3pwriting/", tags_in(zh_posts)),
+             ("zh-Hant", zh_posts, ZH_BASE, "/zh/3pwriting/", tags_in(en_posts)))
+    for ui_lang, lang_posts, base_dir, base_url, other_tags in lists:
+        lang_tags = tags_in(lang_posts)
+        generate_paginated_list(lang_posts, base_dir, base_url, "all", lang_tags, ui_lang)
+        for tag in sorted(lang_tags):
+            subset = [p for p in lang_posts if tag in tags_in([p])]
+            generate_paginated_list(subset, base_dir / tag, f"{base_url}{tag}/", tag, lang_tags, ui_lang,
+                                    in_other_lang=tag in other_tags)
+        # No post in this language: an old link to the tag goes to the 3P index instead of an empty list
+        for tag in sorted(other_tags - lang_tags):
+            ensure_dir(base_dir / tag)
+            (base_dir / tag / "index.html").write_text(
+                REDIRECT_STUB_TMPL.replace("{lang}", ui_lang).replace("{new_url}", SITE_URL + base_url), encoding="utf-8")
 
     # RSS feeds: 1 bilingual canonical + 1 EN-only + 1 ZH-only (per-lang for home pages)
     feed_count = generate_feed(raw_posts, lang_families)
@@ -1373,7 +1400,7 @@ def main():
     stub_count = generate_redirect_stubs(posts)
 
     # Sitemap
-    sitemap_count = generate_sitemap(posts, all_tags)
+    sitemap_count = generate_sitemap(posts)
 
     for note in image_notes:
         print(note)
