@@ -1,7 +1,8 @@
 name: Build seeds
 
-# Auto-rebuild seeds/seeds.json when source posts or the build script change.
-# Loop prevention: this job only commits seeds/seeds.json, which doesn't match
+# Auto-rebuild seeds/seeds.json and the share pages (seeds/s, zh/seeds/s) when
+# source posts or the build script change.
+# Loop prevention: this job only commits generated files, which don't match
 # the paths filter, so the resulting commit doesn't re-trigger.
 
 on:
@@ -24,17 +25,22 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Build seeds.json
+      # Pillow makes a light copy of animations and heavy pictures for link previews.
+      # If it cannot be installed, the build still runs and uses the original picture.
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow || true
+
+      - name: Build seeds.json and share pages
         run: python3 scripts/build-seeds.py
 
       - name: Commit if changed
         run: |
-          if [ -n "$(git status --porcelain seeds/seeds.json)" ]; then
+          if [ -n "$(git status --porcelain seeds/seeds.json seeds/s zh/seeds/s)" ]; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add seeds/seeds.json
+            git add seeds/seeds.json seeds/s zh/seeds/s
             git commit -m "chore: auto-rebuild seeds.json [skip ci]"
             git push
           else
-            echo "seeds.json unchanged — nothing to commit"
+            echo "nothing changed — nothing to commit"
           fi

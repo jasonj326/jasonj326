@@ -6,6 +6,7 @@ Reads:
 
 Writes:
   seeds/seeds.json (sorted desc by ts; full data + derived fields)
+  seeds/s/<id>.html, zh/seeds/s/<id>.html (share pages: picture and text for chat previews)
 
 Derived fields (frontend treats read-only):
   word_count   — CJK chars + Latin word tokens
@@ -22,6 +23,7 @@ Usage:
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import sys
@@ -423,6 +425,155 @@ def build_seed(fm: dict, body: str, file_id: str, known_previews: dict) -> dict:
     return seed
 
 
+# ─── Share pages ─────────────────────────────────────────────
+# Chat apps never see the part of a link after "#", so /seeds/#<id> can only show the wall's
+# own picture. /seeds/s/<id> is a real page: it carries the seed's picture and words for the
+# preview, and sends a reader straight on to the wall.
+SITE = "https://jasonjlai.net"
+SHARE_DEFAULT_IMAGE = f"{SITE}/seeds/og-seeds.png"
+SHARE_MAX_BYTES = 600_000  # some chat apps skip larger pictures
+SHARE_WALLS = {
+    "en": {
+        "dir": "seeds", "lang": "en", "site": "Jason J. Lai · Seeds", "untitled": "A seed from {date}",
+        "blurb": "Small thoughts. Some sprout, most don't. Only time can tell.", "open": "Open this seed",
+    },
+    "zh": {
+        "dir": "zh/seeds", "lang": "zh-Hant", "site": "賴建順 · 種子", "untitled": "{date} 的種子",
+        "blurb": "念頭想法，有的在心裡發芽、有的始終沉睡。", "open": "打開這顆種子",
+    },
+}
+YOUTUBE_ID_RE = re.compile(r"(?:youtube\.com/(?:watch\?(?:[^\s)]*&)?v=|shorts/|embed/|live/)|youtu\.be/)([\w-]{11})")
+
+
+def plain_lines(text: str) -> list[str]:
+    """Markdown to plain text lines. Lines that hold only a link or hashtags are dropped."""
+    out = []
+    for line in text.split("\n"):
+        s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", line)
+        s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", s)
+        s = re.sub(r"https?://\S+|\[\^\w+\]:?|<[^>]+>", "", s)
+        s = re.sub(r"^\s*(?:>\s*)*(?:#{1,6}\s+|[-*+]\s+|\d+[.)]\s+)?", "", s)
+        s = re.sub(r"\*\*|__|~~|`|(?<!\w)[*_]|[*_](?!\w)", "", s)
+        s = re.sub(r"\s+", " ", s).strip()
+        if re.search(r"\w", s) and not re.fullmatch(r"(?:[#＃]\S+\s*)+", s):
+            out.append(s)
+    return out
+
+
+def split_at(text: str, width: int) -> tuple[str, str]:
+    """Split text at a display width (a CJK character counts as two), at a natural break if one is near."""
+    used = cut = 0
+    for cut, ch in enumerate(text):
+        used += 2 if ord(ch) > 0x2E7F else 1
+        if used > width:
+            break
+    else:
+        return text, ""
+    head = text[:cut]
+    breaks = [m.end() for m in re.finditer(r"[。！？!?；;，,、：:]|\s", head)]
+    if breaks and breaks[-1] > cut * 0.5:
+        cut = breaks[-1]
+    return text[:cut].strip(), text[cut:].strip()
+
+
+def shorten(text: str, width: int) -> str:
+    head, tail = split_at(text, width)
+    if not tail or head[-1] in "。！？!?…":
+        return head
+    return head.rstrip(" ，,、；;：:—-") + "…"
+
+
+def share_text(seed: dict, wall: dict) -> tuple[str, str]:
+    """Title and description of the preview: the seed's first line, then what follows it."""
+    lines = plain_lines(seed["body_text"]) or plain_lines("\n".join(q["text"] for q in seed["ocr_quotes"]))
+    if not lines:
+        return wall["untitled"].format(date=seed["ts"][:10]), wall["blurb"]
+    rest = " ".join([split_at(lines[0], 64)[1]] + lines[1:]).strip()
+    return shorten(lines[0], 64), shorten(rest, 180) or wall["blurb"]
+
+
+def share_image(seed: dict) -> str:
+    """The seed's own picture, else its video or link picture, else the garden."""
+    if seed.get("media"):
+        url = seed["media"][0]["url"]
+        local = REPO_ROOT / url.lstrip("/")
+        if url.startswith("/") and local.is_file():
+            if local.suffix.lower() == ".gif" or local.stat().st_size > SHARE_MAX_BYTES:
+                url = light_copy(local, seed["id"]) or url
+            return SITE + url
+        if url.startswith("https://"):
+            return url
+    video = YOUTUBE_ID_RE.search(seed["body_text"])
+    if video:
+        return f"https://i.ytimg.com/vi/{video.group(1)}/hqdefault.jpg"
+    if seed.get("link_previews"):
+        image = seed["link_previews"][0]["image"]
+        return SITE + image if image.startswith("/") else image
+    return SHARE_DEFAULT_IMAGE
+
+
+def light_copy(src: Path, seed_id: str) -> str | None:
+    """A small JPEG for an animation or a heavy picture. Needs Pillow; without it the original stays."""
+    out = REPO_ROOT / "seeds" / "s" / "img" / f"{seed_id}.jpg"
+    if not out.is_file():
+        try:
+            from PIL import Image
+        except ImportError:
+            print(f"  ·  Pillow is not installed, the preview uses the original: {src.name}")
+            return None
+        with Image.open(src) as im:
+            im = im.convert("RGBA")
+            flat = Image.new("RGB", im.size, "white")
+            flat.paste(im, mask=im.split()[3])
+        flat.thumbnail((1200, 1200))
+        out.parent.mkdir(parents=True, exist_ok=True)
+        flat.save(out, quality=82, optimize=True)
+    return "/" + out.relative_to(REPO_ROOT).as_posix()
+
+
+def write_share_pages(seeds: list[dict]) -> int:
+    """Write the pages that changed, and remove pages of seeds that no longer exist."""
+    changed = 0
+    images = {s["id"]: share_image(s) for s in seeds}
+    for wall in SHARE_WALLS.values():
+        folder = REPO_ROOT / wall["dir"] / "s"
+        folder.mkdir(parents=True, exist_ok=True)
+        for s in seeds:
+            title, desc = share_text(s, wall)
+            e = lambda v: html.escape(v, quote=True)
+            target = f"/{wall['dir']}/#{s['id']}"
+            page = f"""<!DOCTYPE html>
+<html lang="{wall['lang']}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{e(wall['site'])}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{e(images[s['id']])}">
+<meta property="og:url" content="{SITE}/{wall['dir']}/s/{e(s['id'])}">
+<meta name="twitter:card" content="summary_large_image">
+<script>if (!/bot|externalhit|preview/i.test(navigator.userAgent)) location.replace({json.dumps(target)})</script>
+</head>
+<body><a href="{e(target)}">{e(wall['open'])}</a></body>
+</html>
+"""
+            path = folder / f"{s['id']}.html"
+            if not path.is_file() or path.read_text(encoding="utf-8") != page:
+                path.write_text(page, encoding="utf-8")
+                changed += 1
+        known = {s["id"] for s in seeds}
+        for path in folder.glob("*.html"):
+            if path.stem not in known:
+                path.unlink()
+                changed += 1
+    return changed
+
+
 def main() -> int:
     if not POSTS_DIR.is_dir():
         print(f"❌ Posts dir not found: {POSTS_DIR}", file=sys.stderr)
@@ -449,8 +600,8 @@ def main() -> int:
         if df is None:
             continue
         parents = df if isinstance(df, list) else [df]
-        # A pasted seed link (…/seeds/#<id>) counts as its id
-        parents = [str(p).rsplit("/seeds/#", 1)[-1] for p in parents]
+        # A pasted seed link (…/seeds/#<id> or …/seeds/s/<id>) counts as its id
+        parents = [re.split(r"/seeds/(?:#|s/)", str(p))[-1] for p in parents]
         s["derived_from"] = parents
         for parent_id in parents:
             if parent_id == s["id"]:
@@ -469,11 +620,14 @@ def main() -> int:
 
     OUTPUT.write_text(json.dumps(seeds, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    changed = write_share_pages(seeds)
+
     size = OUTPUT.stat().st_size
     avg_wc = sum(s["word_count"] for s in seeds) / max(len(seeds), 1)
     print()
     print(f"✅ Wrote {OUTPUT.relative_to(REPO_ROOT)}")
     print(f"   Seeds:           {len(seeds)}")
+    print(f"   Share pages:     {changed} written or removed")
     print(f"   Size:            {size:,} bytes ({size / 1024:.1f} KB)")
     print(f"   Avg word count:  {avg_wc:.0f}")
     print(f"   OCR pending:     {sum(1 for s in seeds if s['ocr_pending'])}")

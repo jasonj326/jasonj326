@@ -8,7 +8,10 @@
   <meta name="description" content="Small thoughts that may or may not grow. Some sprout into articles, podcasts, talks. Most stay seeds. Some petrify. Only time can tell.">
   <meta property="og:title" content="Seeds — Jason J. Lai">
   <meta property="og:description" content="Small thoughts. Some sprout, most don't. Only time can tell.">
-  <meta property="og:image" content="https://jasonjlai.net/og-cover.jpeg">
+  <meta property="og:image" content="https://jasonjlai.net/seeds/og-seeds.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://jasonjlai.net/seeds/">
   <meta property="og:type" content="website">
 
@@ -997,7 +1000,8 @@
     }
 
     async function copyPermalink(seedId) {
-      const url = `${location.origin}/seeds/#${seedId}`;
+      // A real page per seed, so chat apps can show its own picture and words (built by build-seeds.py)
+      const url = `${location.origin}/seeds/s/${seedId}`;
       try {
         await navigator.clipboard.writeText(url);
         showToast('Link copied');

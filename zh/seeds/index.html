@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Seeds — Jason J. Lai</title>
+  <title>種子 — 賴建順</title>
 
-  <meta name="description" content="Small thoughts that may or may not grow. Some sprout into articles, podcasts, talks. Most stay seeds. Some petrify. Only time can tell.">
-  <meta property="og:title" content="Seeds — Jason J. Lai">
-  <meta property="og:description" content="Small thoughts. Some sprout, most don't. Only time can tell.">
-  <meta property="og:image" content="https://jasonjlai.net/og-cover.jpeg">
+  <meta name="description" content="念頭想法，有的在心裡發芽、有的始終沉睡。有些長成文章、演講、專案；多數仍是種子，偶而石化，總是治癒。">
+  <meta property="og:title" content="種子 — 賴建順">
+  <meta property="og:description" content="念頭想法，有的在心裡發芽、有的始終沉睡。有些長成文章、演講、專案；多數仍是種子，偶而石化，總是治癒。">
+  <meta property="og:image" content="https://jasonjlai.net/seeds/og-seeds.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://jasonjlai.net/zh/seeds/">
   <meta property="og:type" content="website">
 
@@ -999,7 +1002,8 @@
     }
 
     async function copyPermalink(seedId) {
-      const url = `${location.origin}/zh/seeds/#${seedId}`;
+      // A real page per seed, so chat apps can show its own picture and words (built by build-seeds.py)
+      const url = `${location.origin}/zh/seeds/s/${seedId}`;
       try {
         await navigator.clipboard.writeText(url);
         showToast('Link copied');
